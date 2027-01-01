@@ -45,7 +45,7 @@ QuestRow    { id, name, known, group: "story"|"side"|"operational", trader: { id
               source: "log"|"manual"|"none", since, objectivesDone, objectivesTotal, pinCount,
               gameProgress: { percent, seenAt }|null }                // from a Tasks screenshot
 QuestDetail QuestRow + { description|null, imageUrl|null, wikiUrl|null, objectives: Objective[],
-              requirements: [{ kind, text, met: true|false|null, questId|null }],
+              requirements: [{ kind, text, met: true|false|null, questId|null, counted: [{ id, name, done }] }],
               requiredKeys: Item[], startItems: Item[], rewards: [{ kind, text, item: Item|null }] }
 Objective   { id, type, text, optional, done, doneSource: "manual"|"screenshot"|null, count|null, target|null, foundInRaid, maps: string[],
               items: Item[], anyItem: bool, pinIds: string[] }        // anyItem: any one of the items counts
@@ -168,6 +168,18 @@ As built: `guide.screenshots` lists the raid screenshots that fit a step; the gu
 
 Saved spots are objective pins on the map too; Pin gets `mine: bool`. The WIKI screen gets two tabs per quest, GUIDE (ours, opens first) and WIKI PAGE (the live page).
 
+Quest details (branch `details`): what the data knows beyond the step's text
+
+```
+GuideStep + { conditions: [{ kind, text, items: Item[] }],   // weapon, mods, wear, notWear, distance, time, bodyPart, effect, exit, dogTag, durability
+              build: { weapon: Item, needs: Item[], needsAnyOf: string[], specs: [{ name, compare, value }] }|null }
+Guide     + { fails: string[],            // what makes the quest fail, in plain words
+              unlock: string[],           // what opens it besides quests and level: talk to a trader, wait time
+              restartable, otherMode: string|null }   // otherMode: taken from another game mode's data, and which
+```
+
+Tips come from every file in `src/TarkovApp.App/Guides/tips/`. Mistakes of the data are put right by `src/TarkovApp.Data/corrections.json`, each with its reason and sources.
+
 Main story (branch `story`)
 
 | Method | Params | Result |
@@ -230,3 +242,17 @@ Data (no log knowledge):
 - Never store or log other players' names, ids or messages, session tokens or addresses.
 - Dot-source `env.ps1` first. App data goes in `local\appdata` during development.
 - Our own code only: no code from TarkovMonitor, TarkovTracker, TarkovPilot or TarkovQuestie. tarkov-dev code is MIT and may be ported with its notice.
+
+Quests the data has too many of, or too few (branch `extra`)
+
+```
+Quest row and Guide + { removed: bool }   // probably no longer in the game (src/TarkovApp.Data/removed-quests.json)
+Quest row + { fromGuides: bool, likelyNames: string[] }   // steps from extra-quests.json; names to offer for a nameless quest
+GuideStep + { confirmed }, source "guides"; a requirement added by hand has kind "other"
+```
+
+A removed quest is never available, suggested, pinned or counted in needed items, and stands in a group of its own at the end of the lists. When the logs, a screenshot or the player say it is active, it behaves like any other, with a note. `corrections.json` may add a requirement to a quest as a whole (`field: "unlock"`). Quests the data lacks come from `src/TarkovApp.App/Guides/extra-quests.json`: name, trader, order, steps in our own words, sources, and the game's id only where it is known; they join an unknown quest of the logs by id or by the name the player or a screenshot gives it.
+
+Quests from guides are found before they are started (branch `findable`): those of `extra-quests.json` that no quest of the logs has joined and the data does not have stand in the wiki with id `guide:<key>` and status `notSeen` ("not in your logs"). They are not in the quest lists, counts, needed items or pins, and give way as soon as a quest joins them or the data has one of that name.
+
+"Finish N quests" conditions name their loyalty level (branch `levels`) from `src/TarkovApp.Data/quest-counters.json`: the game's counter id, trader, level, confirmed, sources.

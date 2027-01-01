@@ -34,7 +34,7 @@ public sealed class StoryTests
         var need = Assert.Single(falling.List("requires"));
         Assert.Equal(("tour", "Tour", true), (need.Text("id"), need.Text("name"), need.Flag("met")));
         Assert.False(Met(chapters[2]));
-        Assert.False(chapters[2].Flag("startConfirmed"));
+        Assert.True(chapters[2].Flag("startConfirmed"));
 
         // this data knows none of the keys, and the area of a spot that cannot be placed is said
         var labyrinth = chapters.Single(c => c.Text("id") == "the-labyrinth");

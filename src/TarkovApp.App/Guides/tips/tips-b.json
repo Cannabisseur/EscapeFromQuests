@@ -1,0 +1,2690 @@
+{
+  "about": "Tips for quests of Prapor, Peacekeeper, Skier, Ragman and Lightkeeper, in this project's own words. \"checked\": false means nobody has tried it in the game. \"sources\" are the pages that were opened to support it; none of them is fandom.com, though some of them say they used its wiki as a reference. A tip without an \"objective\" belongs to the quest as a whole.",
+  "tips": [
+    {
+      "quest": "5c0d4e61d09282029f53920e",
+      "text": "A Run Through keeps the chain, but that raid does not count: stay 7 minutes or earn 200 XP before leaving.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-guide/",
+        "https://www.tarkovhead.com/en/quest/regular/the-guide"
+      ]
+    },
+    {
+      "quest": "5a27bc6986f7741c7358402b",
+      "objective": "5a2e958d86f77416be092111",
+      "text": "In room 328, check the PC under the table below the TV: the hard drive lies on top of it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wet-job-part-5/",
+        "https://www.tarkovhead.com/en/quest/regular/wet-job-part-5"
+      ]
+    },
+    {
+      "quest": "5a27bc6986f7741c7358402b",
+      "objective": "5a2e958d86f77416be092111",
+      "text": "No 328 key? It can spawn on a Scav Island table by an outboard motor, in the power station, or on key racks in the resort.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wet-job-part-5/",
+        "https://wiki.biligame.com/eft/East_wing_room_328_key"
+      ]
+    },
+    {
+      "quest": "5c0bd01e86f7747cdd799e56",
+      "objective": "5c1242fa86f7742aa04fed52",
+      "text": "Pick the night time on the map screen: only kills while the in-raid clock is between 21:00 and 06:00 count.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/insomnia-bear/"
+      ]
+    },
+    {
+      "quest": "5c0d4c12d09282029f539173",
+      "text": "Died in the kit? Peacekeeper sells spare UNTAR helmets and MF-UNTAR vests, so keep a second set ready.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-peacekeeping-mission-quest-guide"
+      ]
+    },
+    {
+      "quest": "60e71ce009d7c801eb0c0ec6",
+      "objective": "60e7436675131b4e61703b7b",
+      "text": "Also craftable at Intelligence Center level 2 (counts as found in raid); each craft uses up a VPX module you also need.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/intelligence-center",
+        "https://tarkov.aquapado.com/guide/en/quest/special-equipment/"
+      ]
+    },
+    {
+      "quest": "60e71ce009d7c801eb0c0ec6",
+      "objective": "60e7439975131b4e61703b7c",
+      "text": "Also craftable at Intelligence Center level 2; crafted ones count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/intelligence-center",
+        "https://tarkov.aquapado.com/guide/en/quest/special-equipment/"
+      ]
+    },
+    {
+      "quest": "60e71ce009d7c801eb0c0ec6",
+      "objective": "62a70191a9a0ea77981b57d9",
+      "text": "Also craftable at Intelligence Center level 3, but each craft uses a Virtex processor you also need.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/intelligence-center",
+        "https://tarkov.aquapado.com/guide/en/quest/special-equipment/"
+      ]
+    },
+    {
+      "quest": "6179aff8f57fb279792c60a1",
+      "objective": "617bf4e152e86c73d372a95d",
+      "text": "Patch 1.1.5 made the chalets the Rogues' base, so expect heavy resistance. Rogues count toward your kills.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "6179aff8f57fb279792c60a1",
+      "objective": "6a5cd4d03a5504087ed636d3",
+      "text": "All three can be crafted in the Intelligence Center (maps level 1, Blue Folders 2, Intelligence folder 3), and crafts count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/intelligence-center",
+        "https://tarkov.aquapado.com/guide/en/quest/overpopulation/"
+      ]
+    },
+    {
+      "quest": "61958c366726521dd96828ec",
+      "objective": "61958d54aa0f643f9a0aed73",
+      "text": "The cargo is a wooden crate beside a grey container on the western beach, about halfway down the map.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/gifts-from-tarkov/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/cargaison-x-partie-4/"
+      ]
+    },
+    {
+      "quest": "61958c366726521dd96828ec",
+      "objective": "6a5cd57d36c4fb654692787c",
+      "text": "Accepting this quest already unlocks the M203 launcher (a barter) and its M386 grenades at Peacekeeper loyalty 3.",
+      "checked": false,
+      "sources": [
+        "https://json.tarkov.dev/pve/tasks",
+        "https://json.tarkov.dev/pve/barters"
+      ]
+    },
+    {
+      "quest": "639135534b15ca31f76bc317",
+      "objective": "639135534b15ca31f76bc318",
+      "text": "The drive lies on the desk in the director's office, on the second floor of LexOs.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/your-car-needs-a-service/",
+        "https://www.tarkovhead.com/en/quest/regular/your-car-needs-a-service",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/votre-voiture-a-besoin-de-reparation/"
+      ]
+    },
+    {
+      "quest": "639135534b15ca31f76bc317",
+      "objective": "639135534b15ca31f76bc318",
+      "text": "You get the office key with the quest, not the closed section key: Kaban can drop it, and jackets or Scav bags rarely hold it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/your-car-needs-a-service/",
+        "https://timesaver.gg/blog/tarkov-kaban-boss-guide",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/votre-voiture-a-besoin-de-reparation/"
+      ]
+    },
+    {
+      "quest": "639135534b15ca31f76bc317",
+      "objective": "639135534b15ca31f76bc318",
+      "text": "Kaban's group guards LexOs and Claymores are set around it: go in slowly and watch the ground.",
+      "checked": false,
+      "sources": [
+        "https://www.tarkovhead.com/en/quest/regular/your-car-needs-a-service",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/votre-voiture-a-besoin-de-reparation/",
+        "https://timesaver.gg/blog/tarkov-kaban-boss-guide"
+      ]
+    },
+    {
+      "quest": "666314b2a9290f9e0806cca3",
+      "objective": "66632deea5607d352f3aa844",
+      "text": "Cultists only come out in night raids. Customs, Woods and Shoreline give the best odds; Night Factory and Ground Zero are long shots.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/bosses/cultist-priest",
+        "https://timesaver.gg/blog/tarkov-cultist-priest-boss-guide",
+        "https://tarkov.aquapado.com/guide/en/quest/hell-on-earth-part-2/"
+      ]
+    },
+    {
+      "quest": "666314b2a9290f9e0806cca3",
+      "objective": "66632deea5607d352f3aa844",
+      "text": "Their knives poison you, so bring an antidote or strong meds, and get close before using your two shells.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/bosses/cultist-priest",
+        "https://timesaver.gg/blog/tarkov-cultist-priest-boss-guide",
+        "https://tarkov.aquapado.com/guide/en/quest/hell-on-earth-part-2/"
+      ]
+    },
+    {
+      "quest": "5d4bec3486f7743cac246665",
+      "objective": "5d4bfe4b86f7744a9d4fe032",
+      "text": "Look on and around the tanks on Reserve; Lighthouse has spawns too. The battery takes 4x2 slots, so bring a big backpack.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/regulated-materials/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/tarkov-quests-regulated-items/"
+      ]
+    },
+    {
+      "quest": "5d4bec3486f7743cac246665",
+      "objective": "5d4c020a86f77449c463ced6",
+      "text": "On Reserve, check tables and shelves and the ground behind the tanks for the shells.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/regulated-materials/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/tarkov-quests-regulated-items/"
+      ]
+    },
+    {
+      "quest": "67b45467814ab0ffa000c7e7",
+      "objective": "67b45467814ab0ffa000c7ea",
+      "text": "Buckshot 40mm rounds (M576) and the mounted AGS-30 do not count: use hand grenades or explosive launcher rounds.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-art-of-explosion/",
+        "https://www.tarkovhead.com/en/quest/regular/the-art-of-explosion"
+      ]
+    },
+    {
+      "quest": "59ca264786f77445a80ed044",
+      "objective": "59ca293c86f91445a80ed047",
+      "text": "Take the knives from dead Scavs. The near-identical Bars A-2607 Damascus knife does not count.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-punisher-part-4/",
+        "https://consolepcgaming.com/eft-the-punisher-part-4"
+      ]
+    },
+    {
+      "quest": "6179b5b06e9dd54ac275e409",
+      "objective": "6193dc1e6623e330c82e0be9",
+      "text": "Older guides send you to the water treatment plant: since patch 1.1.5 the Rogues are based at the chalets instead.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "6179b5b06e9dd54ac275e409",
+      "objective": "6193dc1e6623e330c82e0be9",
+      "text": "The Goons count as Rogues too: Knight, Big Pipe and Birdeye all add to the ten.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/our-own-land-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/our-own-land-bear"
+      ]
+    },
+    {
+      "quest": "6179b5b06e9dd54ac275e409",
+      "objective": "6193dc1e6623e330c82e0be9",
+      "text": "Accepting this quest already unlocks the GP-25 launcher (a barter) and VOG-25 rounds at Prapor loyalty 3, so get them there for these kills.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-our-own-land-ironclad-proof-gp25-guide",
+        "https://tarkov.aquapado.com/guide/en/quest/our-own-land-bear/"
+      ]
+    },
+    {
+      "quest": "66ab970848ddbe9d4a0c49a8",
+      "objective": "66ab9c7ea3a7219e87d4b75e",
+      "text": "Climb the slope beside the warehouse with the row of arched doors: the sandbags are up on top, close to the Hermetic Door exit.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/special-comms/",
+        "https://www.tarkovhead.com/en/quest/regular/special-comms"
+      ]
+    },
+    {
+      "quest": "60e71dc67fcf9c556f325056",
+      "objective": "60e73333465ea8368012cc5b",
+      "text": "Nutrition Unit level 3 crafts 10 vodka from 1 moonshine and 5 water, and crafts count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/nutrition-unit",
+        "https://tarkov.aquapado.com/guide/en/quest/booze/"
+      ]
+    },
+    {
+      "quest": "60e71dc67fcf9c556f325056",
+      "objective": "60e733590367e10a450f7805",
+      "text": "The whiskey craft makes 3 bottles from 2 vodka and a few extras, so brew a second batch of vodka to feed it.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/nutrition-unit"
+      ]
+    },
+    {
+      "quest": "60e71dc67fcf9c556f325056",
+      "objective": "60f028268b669d08a35bfad8",
+      "text": "Purified water can be crafted in the Water Collector at level 3, and Pevko beer in the Nutrition Unit at level 3.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/water-collector",
+        "https://tarkovforge.com/hideout/nutrition-unit",
+        "https://tarkov.aquapado.com/guide/en/quest/booze/"
+      ]
+    },
+    {
+      "quest": "6613f3007f6666d56807c929",
+      "objective": "6613f36ca4dc044e13e02295",
+      "text": "On Reserve, Raiders hold the underground bunkers from the start, and more appear when you switch on the D-2 power.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/drip-out-part-1-bear/",
+        "https://timesaver.gg/blog/tarkov-reserve-map-guide"
+      ]
+    },
+    {
+      "quest": "6613f3007f6666d56807c929",
+      "objective": "6613f36ca4dc044e13e02295",
+      "text": "On The Lab, starting an extract (switch or lever) can bring Raiders to that spot, so use switches to draw them in.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/drip-out-part-1-bear/",
+        "https://wiki.biligame.com/eft/The_Lab"
+      ]
+    },
+    {
+      "quest": "66aa61663aa37705c5024277",
+      "objective": "66aa61663aa37705c502427c",
+      "text": "The Interchange transit is south-west of the Concordia flats and opens a minute into the raid: get your five Streets kills first.",
+      "checked": false,
+      "sources": [
+        "https://www.tarkovhead.com/en/quest/regular/know-your-place",
+        "https://tarkov.aquapado.com/guide/en/quest/know-your-place/"
+      ]
+    },
+    {
+      "quest": "5ae449d986f774453a54a7e1",
+      "objective": "6a60ac2aa92d3737a04f252c",
+      "text": "The key can spawn on a front seat of the white bus outside the IDEA store.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/supervisor/",
+        "https://www.thelostgamer.com/interchange-map-guide/"
+      ]
+    },
+    {
+      "quest": "5ae449d986f774453a54a7e1",
+      "objective": "6a60af31011aff00946731a7",
+      "text": "The key can spawn on a table in the office at the back of the OLI store.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/supervisor/",
+        "https://www.thelostgamer.com/interchange-map-guide/"
+      ]
+    },
+    {
+      "quest": "5c112d7e86f7740d6f647486",
+      "objective": "6a575543bb648e3e317d5bbf",
+      "text": "Lavatory level 1 can craft the 6B47 helmet cheaply, and crafts count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/lavatory",
+        "https://tarkov.aquapado.com/guide/en/quest/scavenger/"
+      ]
+    },
+    {
+      "quest": "5c112d7e86f7740d6f647486",
+      "objective": "6a575575a7263e4961397d13",
+      "text": "Lavatory level 1 crafts the Module-3M and Zhuk armours, and crafted ones count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/lavatory",
+        "https://tarkov.aquapado.com/guide/en/quest/scavenger/"
+      ]
+    },
+    {
+      "quest": "608974af4b05530f55550c21",
+      "objective": "608bd0c20637f21f9934b6e4",
+      "text": "RB-ORB3 key: try the passenger seat of the UN vehicle nearest the bridge on Customs. Jackets and Scav bags can hold it too.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/reserve-expert/",
+        "https://wiki.biligame.com/eft/RB-ORB3_key"
+      ]
+    },
+    {
+      "quest": "608974af4b05530f55550c21",
+      "objective": "608bd136c61c4b541b381da3",
+      "text": "RB-ORB1 key: one spawns at the bottom of the shower-room tunnel on Reserve, in a key case on the wall by the door.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/reserve-expert/",
+        "https://wiki.biligame.com/eft/RB-ORB1_key"
+      ]
+    },
+    {
+      "quest": "608974af4b05530f55550c21",
+      "objective": "608bd149f597ad0a33574d74",
+      "text": "RB-ORB2 key: try the table by the tank at the RUAF roadblock on Woods, or a locker near the radar station tunnel on Reserve.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/reserve-expert/",
+        "https://wiki.biligame.com/eft/RB-ORB2_key"
+      ]
+    },
+    {
+      "quest": "657315e270bb0b8dba00cc48",
+      "objective": "65733e571b7e7ed95fcd2f0c",
+      "text": "The quest hands you 20,000 roubles, but the driver's fee moves with your Scav karma, so carry some spare.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/burning-rubber/",
+        "https://www.tarkovhead.com/en/quest/regular/burning-rubber"
+      ]
+    },
+    {
+      "quest": "6a763df2161e4b45b1015663",
+      "objective": "6a763e19bd8de85aeadb9ae9",
+      "text": "The train pulls in with about 15 to 20 minutes of raid left and waits about 7, with a horn on arrival and departure.",
+      "checked": false,
+      "sources": [
+        "https://guided.news/guide/escape-from-tarkov-guide-lighhouse-map-spawns-exits-loot/",
+        "https://www.ginx.tv/en/?p=47361"
+      ]
+    },
+    {
+      "quest": "6a763df2161e4b45b1015663",
+      "objective": "6a763e19bd8de85aeadb9ae9",
+      "text": "The armour only needs to be on when you leave, so you can carry it and swap just before boarding.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/a-familiar-face/",
+        "https://www.tarkovhead.com/en/quest/regular/a-familiar-face"
+      ]
+    },
+    {
+      "quest": "5c0bbaa886f7746941031d82",
+      "objective": "5c0bc32986f7743e4d1002d2",
+      "text": "The AXMC does not have to work: strip it down and stash just the bare rifle.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/bullshit/",
+        "https://www.tarkovhead.com/en/quest/regular/bullshit"
+      ]
+    },
+    {
+      "quest": "5c0bbaa886f7746941031d82",
+      "text": "Since patch 1.1.5 the Rogues live at the chalets around the tennis court, so plan a quiet way in and out and hold your fire.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "671a59e43d73dac1360765cc",
+      "objective": "671ac68e30609eb2c7e9a7f7",
+      "text": "Lost the issued AA-12? Irresistible, which you did before this, unlocks the Gen 1 at Skier loyalty 3.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/irresistible/",
+        "https://tarkov.aquapado.com/guide/en/quest/dangerous-props/"
+      ]
+    },
+    {
+      "quest": "6089743983426423753cd58a",
+      "objective": "608ab22755f4ac386d7e7fdc",
+      "text": "Scavs killed on the ramps leading down to the warehouse count too, not only those inside.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/safe-corridor/",
+        "https://www.tarkovhead.com/en/quest/regular/safe-corridor"
+      ]
+    },
+    {
+      "quest": "626bd75d5bef5d7d590bd415",
+      "objective": "63ac19f9de609574d97adf78",
+      "text": "The radar station is on Lightkeeper's island: cross the bridge only with an encoded DSP transmitter, or you will be killed.",
+      "checked": false,
+      "sources": [
+        "https://www.tarkovhead.com/en/quest/regular/top-secret",
+        "https://gaming-st.com/pc-games/tarkov-lighthouse-lightkeeper-island-bridge-guide/"
+      ]
+    },
+    {
+      "quest": "626bd75d5bef5d7d590bd415",
+      "objective": "62863b9ae5b4f5010e0d30c8",
+      "text": "The office is on the first floor, marked by a red sign; the drive lies on the desk at the back.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/top-secret/",
+        "https://www.tarkovhead.com/en/quest/regular/top-secret",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/top-secret/"
+      ]
+    },
+    {
+      "quest": "63966faeea19ac7ed845db2c",
+      "text": "Each of the seven cars costs 20,000 roubles, so take that much cash on every one of these raids.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/information-source/"
+      ]
+    },
+    {
+      "quest": "63966faeea19ac7ed845db2c",
+      "objective": "6a8731e6baeab185affc4b4a",
+      "text": "On Lighthouse the car shows in raid as Road to Reserve V-Ex, although this step calls it Road to Military Base.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/information-source/"
+      ]
+    },
+    {
+      "quest": "5a03173786f77451cb427172",
+      "text": "Bring two MS2000 markers: the helicopter and the safe passage are close together, so one trip covers both.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/spa-tour-part-2/"
+      ]
+    },
+    {
+      "quest": "5a27bb5986f7741dfb660900",
+      "objective": "5a3ba7db86f7744f0e568c9c",
+      "text": "It is down in the west wing basement by the swimming pool; the central stairs take you to the pool.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/cargo-x-part-3/",
+        "https://www.tarkovhead.com/en/quest/regular/cargo-x-part-3"
+      ]
+    },
+    {
+      "quest": "639282134ed9512be67647ed",
+      "text": "The LexOs dealership grounds are full of claymore mines. Move slowly there and watch your step near the ambush spot.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/road-closed-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/road-closed-usec"
+      ]
+    },
+    {
+      "quest": "5ede567cfa6dc072ce15d6e3",
+      "text": "All five doors have to be visited in the same raid, and you must then get out alive.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-bunker-part-2/",
+        "https://www.tarkovhead.com/en/quest/regular/the-bunker-part-2"
+      ]
+    },
+    {
+      "quest": "6179acbdc760af5ad2053585",
+      "objective": "617bd94c5a52d2390a2630c7",
+      "text": "Only kills inside the helicopter area count. Rogues left the plant in the Lighthouse rework, so expect Scavs and PMCs there.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/easy-job-part-2/",
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "60e71b62a0beca400d69efc4",
+      "text": "One death, disconnect or MIA is forgiven; the second resets the whole quest, so play your later maps with extra care.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/escort/",
+        "https://www.tarkovhead.com/en/quest/regular/escort"
+      ]
+    },
+    {
+      "quest": "5967725e86f774601a446662",
+      "objective": "5968981986f7740d1648df42",
+      "text": "The case is under the bed in room 203, on the second floor of the three-storey dorm block.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/shaking-up-the-teller-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/shaking-up-the-teller-usec"
+      ]
+    },
+    {
+      "quest": "59ca1a6286f774509a270942",
+      "objective": "59ca1b4f86f774509a270943",
+      "text": "You can craft them: Workbench 1 turns out 6 RGD-5, Workbench 2 makes VOG-17s, and crafted grenades count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/workbench",
+        "https://tarkov.aquapado.com/guide/en/quest/ironclad-proof-usec/"
+      ]
+    },
+    {
+      "quest": "59ca1a6286f774509a270942",
+      "objective": "6a5f44d815430d6a5b5161b1",
+      "text": "Accepting this quest already unlocks the GP-25 launcher (a barter) and VOG-25 rounds at Prapor loyalty 3, so get them there for these kills.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-our-own-land-ironclad-proof-gp25-guide",
+        "https://tarkov.aquapado.com/guide/en/quest/ironclad-proof-usec/"
+      ]
+    },
+    {
+      "quest": "6391359b9444fb141f4e6ee6",
+      "objective": "6391359b9444fb141f4e6ee7",
+      "text": "In the Post Office, check behind the counter (cabinet drawer, floor, shelf below) and the storage room next to it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/youve-got-mail-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/youve-got-mail-usec"
+      ]
+    },
+    {
+      "quest": "68ee1c18b4e5bc9a68018cd7",
+      "objective": "68ee1cc7e8b13097f525e6f2",
+      "text": "Shturman on Woods may carry one or keep it in his stash, and large weapon boxes can hold one as well.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/special-order/",
+        "https://guided.news/spiele/escape-from-tarkov-icepick-location/"
+      ]
+    },
+    {
+      "quest": "69ce1de03e15cd80bd06f6c9",
+      "objective": "69ce1e2614b1a16885f61da4",
+      "text": "This is the ordinary AMG-10, not the story chapter item found on Reserve. Look on Icebreaker, e.g. the engine room under the helipad.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/oil-change/",
+        "https://www.tarkovhead.com/en/quest/regular/oil-change",
+        "https://tarkovforge.com/story-guide/boreas"
+      ]
+    },
+    {
+      "quest": "5b47876e86f7744d1c353205",
+      "objective": "5b47884886f7744d1c35327d",
+      "text": "On Interchange, check the Techlight store, the storage behind Goshan, the power substation and the generators outside.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-blood-of-war-part-2/",
+        "https://wiki.biligame.com/eft/Fuel_conditioner"
+      ]
+    },
+    {
+      "quest": "66151401efb0539ae10875ae",
+      "objective": "66151401efb0539ae10875af",
+      "text": "On Reserve, Raiders hold the underground bunkers from the start, and more appear when you switch on the D-2 power.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/drip-out-part-1-bear/",
+        "https://timesaver.gg/blog/tarkov-reserve-map-guide"
+      ]
+    },
+    {
+      "quest": "66151401efb0539ae10875ae",
+      "objective": "66151401efb0539ae10875af",
+      "text": "On The Lab, starting an extract (switch or lever) can bring Raiders to that spot, so use switches to draw them in.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/drip-out-part-1-bear/",
+        "https://wiki.biligame.com/eft/The_Lab"
+      ]
+    },
+    {
+      "quest": "5e381b0286f77420e3417a74",
+      "objective": "5e382b6986f7741b72695045",
+      "text": "Lavatory crafts count as found in raid: level 1 makes 2 Ripstop from a Scav Vest or 2 Aramid from a PACA, level 2 makes Paracord.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/textile-part-1-bear/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "5e383a6386f77465910ce1f3",
+      "objective": "5e383a6386f77465910ce1f6",
+      "text": "Lavatory crafts count as found in raid: level 1 makes 2 Ripstop from a Scav Vest or 2 Aramid from a PACA, level 2 makes Paracord.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/textile-part-1-bear/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "6613f307fca4f2f386029409",
+      "objective": "6615127fd998c5f2aaa4a8a0",
+      "text": "Knight, Big Pipe and Birdeye count too, so every fight with the Goons adds to your 100 Rogue kills.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/drip-out-part-2-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/drip-out-part-2-bear"
+      ]
+    },
+    {
+      "quest": "6613f307fca4f2f386029409",
+      "objective": "6615127fd998c5f2aaa4a8a0",
+      "text": "On Lighthouse look for Rogues at the chalets: since patch 1.1.5 they no longer hold the water treatment plant.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "6615141bfda04449120269a7",
+      "objective": "6615141bfda04449120269a8",
+      "text": "Knight, Big Pipe and Birdeye count too, so every fight with the Goons adds to your 100 Rogue kills.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/drip-out-part-2-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/drip-out-part-2-bear"
+      ]
+    },
+    {
+      "quest": "6615141bfda04449120269a7",
+      "objective": "6615141bfda04449120269a8",
+      "text": "On Lighthouse look for Rogues at the chalets: since patch 1.1.5 they no longer hold the water treatment plant.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "6663149cfd5ca9577902e037",
+      "objective": "66696cd3997231debad40d19",
+      "text": "Bags with 20 slots qualify, for example the Scav backpack, the WARTECH Berkut and the LBT-8005A Day Pack.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-invisible-hand/",
+        "https://tarkovforge.com/backpacks/scav-backpack",
+        "https://tarkovforge.com/backpacks/lbt-8005a-day-pack-backpack-multicam-black"
+      ]
+    },
+    {
+      "quest": "5ae4493d86f7744b8e15aa8f",
+      "objective": "5ae9b5bd86f774307c29df37",
+      "text": "Inside the OLI office the papers are on the left-hand shelves: look for a clipboard.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/a-big-loss-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/a-big-loss-usec"
+      ]
+    },
+    {
+      "quest": "5ae4499a86f77449783815db",
+      "objective": "5ae9c29386f77427153c7fb0",
+      "text": "You need Charisma level 10. It mostly rises as Attention, Perception and Intellect level up; insurance and Scav Case runs add a bit.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/skills/charisma",
+        "https://consolepcgaming.com/eft-charisma-brings-success",
+        "https://www.ginx.tv/en/level-up-charisma"
+      ]
+    },
+    {
+      "quest": "69ce21e990144e437802b1e0",
+      "objective": "69ce21e990144e437802b1e2",
+      "text": "Black Division fighters wear these carriers; look for them on Icebreaker.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-black-division-guide",
+        "https://tarkov.aquapado.com/guide/en/quest/fresh-stock/"
+      ]
+    },
+    {
+      "quest": "6a7af2e48fddc3979d0510b8",
+      "text": "Take both calibers as your two primaries on the same run. Each set of 3 has to be completed within a single raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/akimbo/",
+        "https://www.tarkovhead.com/en/quest/regular/akimbo"
+      ]
+    },
+    {
+      "quest": "6a7b0df31ea00c9a980e2742",
+      "objective": "6a7b0e6d485bcb39de7288de",
+      "text": "Leave it at the wooden planks beside the guard booth, across the tracks, west of the train depot.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/sisyphus/",
+        "https://www.tarkovhead.com/en/quest/regular/sisyphus"
+      ]
+    },
+    {
+      "quest": "6a7b0df31ea00c9a980e2742",
+      "objective": "6a7b0f2bd9debb2dc2a4841f",
+      "text": "The train pulls in late in the raid, sounds its horn and leaves a few minutes later, so be close by before it goes.",
+      "checked": false,
+      "sources": [
+        "https://wiki.biligame.com/eft/Reserve",
+        "https://win.gg/news/all-the-lighthouse-extracts-in-escape-from-tarkov/"
+      ]
+    },
+    {
+      "quest": "5c0bdb5286f774166e38eed4",
+      "objective": "5c0bdbb586f774166e38eed5",
+      "text": "You need Stress Resistance level 5. It grows while you are hurt: fractures, pain and low health count, so don't rush to heal.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/skills/stress-resistance",
+        "https://gameslikefinder.com/article/tarkov-how-to-level-stress-resistance/"
+      ]
+    },
+    {
+      "quest": "67af4c1405c58dc6f7056667",
+      "objective": "67af6dd0f5685508d9050158",
+      "text": "Not found-in-raid, so trade for them: Mechanic and Skier barter REAP-IRs, one per restock. Gunsmith Master - Part 11 adds an offer.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/profitable-venture-usec/"
+      ]
+    },
+    {
+      "quest": "67af4c169d95ad16e004fd86",
+      "objective": "67af6f1d268fd33c21524a02",
+      "text": "None of this gear needs to be found in raid. Ragman LL4 barters one black Vulkan-5 per restock for a Ragman figurine, so start early.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/safety-guarantee-bear/",
+        "https://json.tarkov.dev/pve/barters"
+      ]
+    },
+    {
+      "quest": "5b478ff486f7744d184ecbbf",
+      "objective": "5ec1388d83b69d213d3c2ee0",
+      "text": "You can craft these instead: Medstation level 2 makes 2 at a time, and crafted ones count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/supplements-usec/",
+        "https://tarkovforge.com/hideout/medstation"
+      ]
+    },
+    {
+      "quest": "5b478ff486f7744d184ecbbf",
+      "objective": "6a5ab1920a2a6d86771ee14a",
+      "text": "The vial is in the experiments area on the second floor of the lab: check the corner tables, by the pinboards or the screen.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/supplements-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/supplements-usec"
+      ]
+    },
+    {
+      "quest": "60e71c11d54b755a3b53eb65",
+      "objective": "6a5abd63b45ef5b1a87b8273",
+      "text": "The hooded men are Cultists. They only come out at night, about 22:00 to 07:00, so pick night raids.",
+      "checked": false,
+      "sources": [
+        "https://www.ginx.tv/en/cultist-guide",
+        "https://lfcarry.com/guides/tarkov-night-sweep-cultist-knives-guide"
+      ]
+    },
+    {
+      "quest": "60e71c11d54b755a3b53eb65",
+      "objective": "60e82c12fd1bf4491c4e4547",
+      "text": "The knives come off Cultists. Their blades can poison you, so carry an xTG-12 injector.",
+      "checked": false,
+      "sources": [
+        "https://www.ginx.tv/en/cultist-guide",
+        "https://lfcarry.com/guides/tarkov-night-sweep-cultist-knives-guide"
+      ]
+    },
+    {
+      "quest": "639135c3744e452011470807",
+      "objective": "63a7d767f32fa1316250c3da",
+      "text": "The cell is on the third floor of Chekannaya 15, and only the western staircase leads up to it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/house-arrest-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/house-arrest-usec"
+      ]
+    },
+    {
+      "quest": "639135c3744e452011470807",
+      "objective": "6a5a95f70cfa2d5efcf39d77",
+      "text": "The debtor is in room 206 on the second floor of the north Pinewood Hotel building; the room needs no key.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/house-arrest-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/house-arrest-usec"
+      ]
+    },
+    {
+      "quest": "6764174c86addd02bc033d68",
+      "objective": "676418a60b9bcbe280972288",
+      "text": "The night or thermal sight only has to be mounted on the rifle; you do not need to aim through it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/connections-up-north/",
+        "https://www.tarkovhead.com/en/quest/regular/connections-up-north"
+      ]
+    },
+    {
+      "quest": "6764174c86addd02bc033d68",
+      "objective": "676418a60b9bcbe280972288",
+      "text": "A Vulcan MG 3.5x with a small reflex sight on top also gives you a quick close-range option.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/connections-up-north/",
+        "https://www.tarkovhead.com/en/quest/regular/connections-up-north"
+      ]
+    },
+    {
+      "quest": "67af4c1d8c9482eca103e477",
+      "objective": "67af727750e1b6f21d9f5511",
+      "text": "A Run Through does not count: stay at least 7 minutes or earn 200 XP before each extract.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/consolation-prize/",
+        "https://www.switchbladegaming.com/escape-from-tarkov/beginners-guide-first-10-raids/"
+      ]
+    },
+    {
+      "quest": "683427418f5b18d29a05d9e3",
+      "objective": "683427418f5b18d29a05d9e5",
+      "text": "The champion's room is on the second floor of the three-storey dorm, between rooms 209 and 211.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/surprise-gift-pve-zone/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/cadeau-surprise/"
+      ]
+    },
+    {
+      "quest": "63966fbeea19ac7ed845db2e",
+      "objective": "63a7cee004d3dc28a52a20f8",
+      "text": "The key spawns every raid in a sports bag in the electrical room behind the small cinema, so one trip can do it all.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/missing-informant/",
+        "https://www.tarkovhead.com/en/quest/regular/missing-informant"
+      ]
+    },
+    {
+      "quest": "63966fccac6f8f3c677b9d89",
+      "objective": "6399b45d98e4ed53fa4632db",
+      "text": "Check the blue and green containers near the western entrance of the water treatment plant.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/snatch/",
+        "https://www.tarkovhead.com/en/quest/regular/snatch"
+      ]
+    },
+    {
+      "quest": "63966fccac6f8f3c677b9d89",
+      "objective": "6399c929d65735732c6ba766",
+      "text": "It lies in the right-hand tracks of a BMP-2, in the locked room of the bigger garage at the White Knight repair center.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/snatch/",
+        "https://www.tarkovhead.com/en/quest/regular/snatch"
+      ]
+    },
+    {
+      "quest": "63966fd9ea19ac7ed845db30",
+      "text": "Safest done in one raid, though the step texts no longer ask for it: take the yellow flare and the gear for the exit with you.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/payback/",
+        "https://www.tarkovhead.com/en/quest/regular/payback"
+      ]
+    },
+    {
+      "quest": "63966fd9ea19ac7ed845db30",
+      "objective": "63a9ad4cc31b00242d28a99d",
+      "text": "Send the flare high: a low shot does not count, and one aimed too steeply comes down behind you.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/payback/",
+        "https://www.tarkovhead.com/en/quest/regular/payback"
+      ]
+    },
+    {
+      "quest": "63966fd9ea19ac7ed845db30",
+      "objective": "6397af5cf376f0344e457120",
+      "text": "Cliff Descent needs a Red Rebel ice pick and a Paracord, and you cannot wear a body armor vest when you use it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/payback/",
+        "https://www.tarkovhead.com/en/quest/regular/payback"
+      ]
+    },
+    {
+      "quest": "63966fe7ea74a47c2d3fc0e6",
+      "objective": "639915f339cb4711771bedc6",
+      "text": "The USEC camp has mines on its west and north-west sides, so come in from another direction.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/return-the-favor/",
+        "https://www.tarkovhead.com/en/quest/regular/return-the-favor"
+      ]
+    },
+    {
+      "quest": "63966fe7ea74a47c2d3fc0e6",
+      "objective": "639915f339cb4711771bedc6",
+      "text": "Short of Blue Folders? The Intelligence Center can craft one at level 2.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/intelligence-center"
+      ]
+    },
+    {
+      "quest": "63966ff54c3ef01b6f3ffad8",
+      "text": "All three hiding spots need the Interchange power on, so switch it on at the power station first.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/provocation/",
+        "https://www.tarkovhead.com/en/quest/regular/provocation"
+      ]
+    },
+    {
+      "quest": "63966ff54c3ef01b6f3ffad8",
+      "objective": "639a78046402c537c15d012f",
+      "text": "To open the Saferoom, swipe the #11SR keycard at the urinal in the Burger Spot restroom. It is also an exit, so do it last.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/provocation/",
+        "https://www.tarkovhead.com/en/quest/regular/provocation"
+      ]
+    },
+    {
+      "quest": "639670029113f06a7c3b2377",
+      "objective": "639ae49a5e3c9b787264d675",
+      "text": "Most tape spots are in the conference room and need no key; only 3 of the 8 are behind the manager's office door.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/following-the-bread-crumbs/",
+        "https://www.tarkovhead.com/en/quest/regular/following-the-bread-crumbs"
+      ]
+    },
+    {
+      "quest": "6396700fea19ac7ed845db32",
+      "objective": "639c359f0a20a7001f00c7a8",
+      "text": "Go to apartment 8 on the third floor of the Concordia building; the suppressor goes on the red table in the kitchen.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/spotter/",
+        "https://www.tarkovhead.com/en/quest/regular/spotter"
+      ]
+    },
+    {
+      "quest": "6396700fea19ac7ed845db32",
+      "objective": "63a7d315f32fa1316250c3d2",
+      "text": "Apartment 10 on the fourth floor of Primorsky 48 is reached only across the skybridge from the Primorsky 46 stairs.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/spotter/",
+        "https://www.tarkovhead.com/en/quest/regular/spotter"
+      ]
+    },
+    {
+      "quest": "6396701b9113f06a7c3b2379",
+      "objective": "639a169e6cd47c525121a116",
+      "text": "You need Bolt-action Rifles level 10.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/make-an-impression/",
+        "https://www.tarkovhead.com/en/quest/regular/make-an-impression"
+      ]
+    },
+    {
+      "quest": "63967028c4a91c5cb76abd81",
+      "objective": "63bd64552803ffbfad0e3e48",
+      "text": "The LexOs dealership next to the convoy is full of claymores, so take care where you walk.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/trouble-in-the-big-city/",
+        "https://www.tarkovhead.com/en/quest/regular/road-closed-usec"
+      ]
+    },
+    {
+      "quest": "63967028c4a91c5cb76abd81",
+      "objective": "639aea2228d8a21b593a3491",
+      "text": "Put the marker on the grate door inside the trailer of the cargo truck.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/trouble-in-the-big-city/",
+        "https://www.tarkovhead.com/en/quest/regular/trouble-in-the-big-city"
+      ]
+    },
+    {
+      "quest": "63967028c4a91c5cb76abd81",
+      "objective": "63bd64ba3d34b0e64b0d0a17",
+      "text": "Fire it from the convoy area, high but not so steeply that it lands behind you; a low shot will not count.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/trouble-in-the-big-city/",
+        "https://www.tarkovhead.com/en/quest/regular/trouble-in-the-big-city"
+      ]
+    },
+    {
+      "quest": "673f61a066e6a521aa04b62b",
+      "objective": "673f61d9c2bc3dc676297fde",
+      "text": "Search the ground-floor storage room: behind the green crates, under the table, or in the green crate in the other corner.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/order-from-outside/",
+        "https://www.tarkovhead.com/en/quest/regular/order-from-outside"
+      ]
+    },
+    {
+      "quest": "6a764462e432ba0a190a7fe9",
+      "objective": "6a7644d7cd5859d2bae67b94",
+      "text": "This stash has three possible spots and the next has two, so check each. Bring three MS2000 markers in all.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/ease-the-move/",
+        "https://www.tarkovhead.com/en/quest/regular/ease-the-move"
+      ]
+    },
+    {
+      "quest": "67a09724972c11a3f5077324",
+      "objective": "67a0dd7a2519959b187db47f",
+      "text": "The module turns up around the prototype weapon in the assembly workshop, on a table, trolley or pallet.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/confidential-info/",
+        "https://www.tarkovhead.com/en/quest/regular/confidential-info"
+      ]
+    },
+    {
+      "quest": "67a09724972c11a3f5077324",
+      "objective": "67a0de2750fdff39d267ea16",
+      "text": "A reduced-delay F-1 is not accepted here, so bring a plain F-1, an RGD-5 or an M67.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/confidential-info/",
+        "https://www.tarkovhead.com/en/quest/regular/confidential-info"
+      ]
+    },
+    {
+      "quest": "669fa38fad7f1eac2607ed46",
+      "objective": "669faeb6a6e02d00c47ad812",
+      "text": "It is in the second-floor laboratory: one room has it on a trolley or chest of drawers, the other in the small fridge or on a shelf or desk.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/one-less-loose-end/",
+        "https://www.tarkovhead.com/en/quest/regular/one-less-loose-end"
+      ]
+    },
+    {
+      "quest": "69ce1f84ebbdbf36a200627c",
+      "objective": "69ce1f84ebbdbf36a200627e",
+      "text": "The log can be in the central control station, in the engine room's overseeing cabin, or in the automation room below it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/peaceful-atom/",
+        "https://www.tarkovhead.com/en/quest/regular/peaceful-atom"
+      ]
+    },
+    {
+      "quest": "69ce1f84ebbdbf36a200627c",
+      "objective": "69ce1f84ebbdbf36a200627e",
+      "text": "That lower automation room needs a code; it is written on a pinboard in the nearby overseeing cabin.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/peaceful-atom/",
+        "https://www.tarkovhead.com/en/quest/regular/peaceful-atom"
+      ]
+    },
+    {
+      "quest": "666314bafd5ca9577902e03a",
+      "objective": "6663389aa257916ad3c89529",
+      "text": "If you lose the golden TT, killing Reshala on Customs can get you another one.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-good-times-part-2/",
+        "https://www.tarkovhead.com/en/quest/regular/the-good-times-part-2"
+      ]
+    },
+    {
+      "quest": "666314bd920800278d0f6748",
+      "text": "Mechanic sells all three WI-FI Cameras at loyalty level 1, once you have taken The Door or Informed Means Armed.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/viewer/",
+        "https://www.tarkovhead.com/en/quest/regular/viewer"
+      ]
+    },
+    {
+      "quest": "666314bd920800278d0f6748",
+      "objective": "66d07fa69d373d977f437fe0",
+      "text": "Do it in a day raid, not night Factory: the spot is on the wall by a broken chair at the top of the office stairs, Gate 3 side.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/viewer/",
+        "https://www.tarkovhead.com/en/quest/regular/viewer"
+      ]
+    },
+    {
+      "quest": "639135b04ed9512be67647d7",
+      "objective": "63a7db4a3e491955e65fb88b",
+      "text": "Take the western staircase of Chekannaya 15 to the third floor, then drop through the hole in the floor of cell 5.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/glory-to-cpsu-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/glory-to-cpsu-part-1"
+      ]
+    },
+    {
+      "quest": "59ca29fb86f77445ab465c87",
+      "objective": "59ca293c86f77445a80ed147",
+      "text": "A crafted AK should count as found in raid: Workbench makes the AK-74N at level 1 and the AK-74M at level 2.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/workbench",
+        "https://tarkov.aquapado.com/guide/en/quest/the-punisher-part-5/"
+      ]
+    },
+    {
+      "quest": "59ca29fb86f77445ab465c87",
+      "objective": "59ca2c9e86f77428ea721232",
+      "text": "Scavs often carry PM pistols, so check their bodies for your two.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-punisher-part-5/"
+      ]
+    },
+    {
+      "quest": "59ca2eb686f77445a80ed049",
+      "objective": "6a57a60057699da0521e1c7b",
+      "text": "Big Pipe and Birdeye count as bosses here, but Partisan and Zryachiy do not.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-punisher-part-6/",
+        "https://www.tarkovhead.com/en/quest/regular/the-punisher-part-6"
+      ]
+    },
+    {
+      "quest": "6740a15566e6a521aa051b15",
+      "objective": "6740a202086cf3dbf687279a",
+      "text": "Search the office block at the pier: left room table, behind the counter, storeroom crate, or upstairs behind a wardrobe or under a desk.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/forge-a-friendship/",
+        "https://www.tarkovhead.com/en/quest/regular/forge-a-friendship"
+      ]
+    },
+    {
+      "quest": "666314c5a9290f9e0806cca5",
+      "objective": "6679884cef969161e3e9d64d",
+      "text": "In the museum, check the first-floor display cases, then the hallway cabinet, kitchen desk and bedroom bookshelf upstairs.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/key-to-the-city/",
+        "https://www.tarkovhead.com/en/quest/regular/key-to-the-city"
+      ]
+    },
+    {
+      "quest": "5e4d4ac186f774264f758336",
+      "objective": "5e4d4ac186f774264f758337",
+      "text": "Lavatory crafts count as found in raid: level 1 makes 2 Cordura, and level 2 makes Fleece and KEKTAPE.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/textile-part-2-bear/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "5e4d515e86f77438b2195244",
+      "objective": "5e4d515e86f77438b2195245",
+      "text": "Lavatory crafts count as found in raid: level 1 makes 2 Cordura, and level 2 makes Fleece and KEKTAPE.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/textile-part-2-bear/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "6663149f1d3ec95634095e75",
+      "objective": "666973ee1d80fbbbfeaf46c9",
+      "text": "Cheap bags and rigs bought from traders count. The sold counter can lag, so restart the game before buying more.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/circulate/",
+        "https://www.tarkovhead.com/en/quest/regular/circulate"
+      ]
+    },
+    {
+      "quest": "666314a1920800278d0f6746",
+      "text": "Sanitar drops his bag, Tagilla the AVS, Knight the CPC, and Birdeye both the Goons chest rig and the NICE COMM 3 frame.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/special-offer/",
+        "https://www.tarkovhead.com/en/quest/regular/special-offer"
+      ]
+    },
+    {
+      "quest": "666314a1920800278d0f6746",
+      "text": "Items from the hideout Cultist Circle count as well.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/special-offer/",
+        "https://www.tarkovhead.com/en/quest/regular/special-offer"
+      ]
+    },
+    {
+      "quest": "666314a50aa5c7436c00908a",
+      "objective": "6669acb8c4d34bd547a4d2ac",
+      "text": "These need not be found in raid: the Bitcoin Farm makes them slowly, so start early. Mechanic also barters one at LL2.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/old-patterns/",
+        "https://tarkovforge.com/hideout/bitcoin-farm"
+      ]
+    },
+    {
+      "quest": "6740b60c60a98cad1b0e0aa0",
+      "objective": "6740b64f024f0e44fbed2c48",
+      "text": "He is by a burnt-out car at the gate; walk through the gate and the visit counts.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/another-shipping-delay/",
+        "https://www.tarkovhead.com/en/quest/regular/another-shipping-delay"
+      ]
+    },
+    {
+      "quest": "6a763f35ce9a947b4d0918b6",
+      "text": "Take three WI-FI Cameras: Mechanic sells them at loyalty level 1 once you have taken The Door or Informed Means Armed.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/scope-the-clearing/",
+        "https://www.tarkovhead.com/en/quest/regular/scope-the-clearing"
+      ]
+    },
+    {
+      "quest": "666314bc1d3ec95634095e77",
+      "objective": "667a958eb30fe2e2938a6387",
+      "text": "In the Museum of History bookshop check the billiard tables, men's toilet bin, band room floor, train table and shelves.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/minute-of-fame/",
+        "https://www.tarkovhead.com/en/quest/regular/minute-of-fame"
+      ]
+    },
+    {
+      "quest": "666314bf1cd52e3d040a2e78",
+      "objective": "667571ad6889d3af44af7be2",
+      "text": "Try the swamp village houses first (9 of the 13 spots), then the house west of the cottages; one spot is a rock to the south-east.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/serious-allegations/",
+        "https://www.tarkovhead.com/en/quest/regular/serious-allegations"
+      ]
+    },
+    {
+      "quest": "666314c3acf8442f8b0531a3",
+      "objective": "66d080533a3c33d823a3477d",
+      "text": "Plant in a day raid, not Night Factory. The spot is at the top of the office stairs on the Gate 3 side, opposite the catwalk door.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/proper-comeback/",
+        "https://www.tarkovhead.com/en/quest/regular/proper-comeback"
+      ]
+    },
+    {
+      "quest": "666314c3acf8442f8b0531a3",
+      "objective": "667442da875be5fb415df535",
+      "text": "On Woods, the camera is next to a tree on a rock ledge up the mountain.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/proper-comeback/",
+        "https://www.tarkovhead.com/en/quest/regular/proper-comeback"
+      ]
+    },
+    {
+      "quest": "666314c3acf8442f8b0531a3",
+      "objective": "6682873d755938fa4cb73073",
+      "text": "On Shoreline, climb to the top of the lighthouse by the pier.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/proper-comeback/",
+        "https://www.tarkovhead.com/en/quest/regular/proper-comeback"
+      ]
+    },
+    {
+      "quest": "67a097379f2068e74603c6ac",
+      "objective": "67a0df7f2cd4d4413cd29b45",
+      "text": "Vengeful Killa counts toward these six kills, along with the ordinary Labyrinth guards.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/indisputable-authority/",
+        "https://www.tarkovhead.com/en/quest/regular/indisputable-authority"
+      ]
+    },
+    {
+      "quest": "639135cd8ba6894d155e77cb",
+      "objective": "63a7dbefee7b4d0d5507baf8",
+      "text": "The warden lies in the eastern staircase at ground level: from the hole in the wall, go left and through the double doors on the right.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/house-arrest-part-2/",
+        "https://www.tarkovhead.com/en/quest/regular/house-arrest-part-2"
+      ]
+    },
+    {
+      "quest": "639135cd8ba6894d155e77cb",
+      "objective": "63a7dbc31943b749b5021ec3",
+      "text": "From the western stairs, third floor, drop through the hole in cell 5, then go prone past the debris to the easternmost flat.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/house-arrest-part-2/",
+        "https://www.tarkovhead.com/en/quest/regular/house-arrest-part-2"
+      ]
+    },
+    {
+      "quest": "67af4c17f4f1fb58a907f8f6",
+      "objective": "67af7037f7937389517f0569",
+      "text": "Only the black HK 416A5 counts. The tan or green-brown RAL 8000 version is rejected.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/never-too-late-to-learn-usec/",
+        "https://www.tarkovhead.com/en/quest/regular/never-too-late-to-learn-usec"
+      ]
+    },
+    {
+      "quest": "67af4c17f4f1fb58a907f8f6",
+      "objective": "67af7055a7ffd02753b8c5bd",
+      "text": "Start early if you craft these: Workbench level 2 makes 90 rounds at a time, so 4,500 takes 50 crafts.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/never-too-late-to-learn-usec/",
+        "https://tarkovforge.com/hideout/workbench"
+      ]
+    },
+    {
+      "quest": "67af4c1991ee75c6d7060a16",
+      "text": "Medstation crafts help: level 2 makes M.U.L.E. and eTG-change, level 3 makes Propital (4 a craft) and SJ6 (2 a craft).",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/medstation"
+      ]
+    },
+    {
+      "quest": "67af4c1a6c3ebfd8e6034916",
+      "objective": "67af7178ea4fed9c667abb17",
+      "text": "Start the Bitcoin Farm early, as each coin takes days. Mechanic also barters one at loyalty level 2.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/profit-retention-bear/",
+        "https://tarkovforge.com/hideout/bitcoin-farm"
+      ]
+    },
+    {
+      "quest": "67af4c1cc0e59d55e2010b97",
+      "text": "All three can be made: the Booze Generator brews the moonshine, and Nutrition Unit level 3 makes vodka (10 a craft) and whiskey (3).",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/booze-generator",
+        "https://tarkovforge.com/hideout/nutrition-unit"
+      ]
+    },
+    {
+      "quest": "674602307e3818d5bb069489",
+      "text": "Bring unopened ammo packs of a listed type, not loose rounds.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/hindsight-2020/",
+        "https://www.tarkovhead.com/en/quest/regular/hindsight-2020"
+      ]
+    },
+    {
+      "quest": "674605df60a98cad1b0ec799",
+      "objective": "6746061983996c4aa4765025",
+      "text": "Search all around the Scav house near Outskirts, not only inside: the case can also spawn outdoors.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/killer-argument/",
+        "https://www.tarkovhead.com/en/quest/regular/killer-argument"
+      ]
+    },
+    {
+      "quest": "67460662d0fbbc74ca0f7229",
+      "text": "Make it one chain: transit Customs to Reserve to Woods to Lighthouse in a single run, then extract. Transits open a minute into a raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/choose-your-friends-wisely/",
+        "https://www.tarkovhead.com/en/quest/regular/choose-your-friends-wisely"
+      ]
+    },
+    {
+      "quest": "67460662d0fbbc74ca0f7229",
+      "objective": "674606bac840f707bea6242f",
+      "text": "On Customs, the transit to Reserve is right beside the Reserve Checkpoint exit.",
+      "checked": false,
+      "sources": [
+        "https://thetarkovhandbook.com/Customs.html",
+        "https://tarkov.help/en/map/customs/extractions/military-base-cp-extraction-point"
+      ]
+    },
+    {
+      "quest": "67460662d0fbbc74ca0f7229",
+      "objective": "674606ccff406a9f6a28e26f",
+      "text": "On Reserve, the transit to Woods is at the map border northwest of the train yard.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/choose-your-friends-wisely/",
+        "https://www.tarkovhead.com/en/quest/regular/choose-your-friends-wisely"
+      ]
+    },
+    {
+      "quest": "5a27b75b86f7742e97191958",
+      "text": "Put the Leatherman in a special slot, so you keep it if you die on the way to the boat.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/fishing-gear/",
+        "https://www.tarkovhead.com/en/quest/regular/fishing-gear"
+      ]
+    },
+    {
+      "quest": "5a27b75b86f7742e97191958",
+      "objective": "5a27d81a86f774472a6e0456",
+      "text": "Lost the MF-UNTAR after a death? Peacekeeper sells one at loyalty 2, and Ragman barters one at loyalty 1.",
+      "checked": false,
+      "sources": [
+        "https://timesaver.gg/blog/tarkov-peacekeeping-mission-quest-guide"
+      ]
+    },
+    {
+      "quest": "5a27b9de86f77464e5044585",
+      "objective": "5a3ba51d86f7743af1475c3a",
+      "text": "Find the church in the swamp and follow the blood trail from it: the informant is in a ruined house there.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-cult/",
+        "https://www.tarkovhead.com/en/quest/regular/the-cult"
+      ]
+    },
+    {
+      "quest": "5a27bb3d86f77411ea361a21",
+      "objective": "5a2819c886f77460ba564f38",
+      "text": "In room 108 of the east wing, the folder lies on top of the blue barrels.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/tracker/",
+        "https://www.tarkovhead.com/en/quest/regular/tracker"
+      ]
+    },
+    {
+      "quest": "5a27bb3d86f77411ea361a21",
+      "objective": "6a5cd1942858d1ede4317068",
+      "text": "The TerraGroup cargo is in the west wing basement: take the central stairs down to the swimming pool.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/tracker/",
+        "https://www.tarkovhead.com/en/quest/regular/tracker"
+      ]
+    },
+    {
+      "quest": "6086c852c945025d41566124",
+      "objective": "60882695949eb1096c454fcd",
+      "text": "The second BMP-2 is indoors, inside the White Knight building, so look in there rather than around it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/revision-reserve/",
+        "https://www.tarkovhead.com/en/quest/regular/revision-reserve"
+      ]
+    },
+    {
+      "quest": "6179b4d1bca27a099552e04e",
+      "text": "The three pins per vehicle are alternatives: you need one BRDM and one Stryker, and if a spot is empty, check the next one.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/revision-lighthouse/",
+        "https://www.tarkovhead.com/en/quest/regular/revision-lighthouse"
+      ]
+    },
+    {
+      "quest": "5a27bc1586f7741f6d40fa2f",
+      "objective": "5a3baa2586f7745b791b72fa",
+      "text": "Artyom's car is the yellow one on the shore road, parked next to a yellow bus and a police car.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wet-job-part-3/",
+        "https://www.tarkovhead.com/en/quest/regular/wet-job-part-3"
+      ]
+    },
+    {
+      "quest": "5a27bc3686f7741c73584026",
+      "objective": "5a28221e86f7741d5b719624",
+      "text": "The flash drive lies on a desk in an office on the east side of the admin building's top floor.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wet-job-part-4/",
+        "https://www.tarkovhead.com/en/quest/regular/wet-job-part-4"
+      ]
+    },
+    {
+      "quest": "5edac020218d181e29451446",
+      "text": "Medstation level 2 crafts M.U.L.E. (needs a Therapist quest first) and AHF1-M; crafted ones count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/medstation",
+        "https://tarkov.aquapado.com/guide/en/quest/samples/"
+      ]
+    },
+    {
+      "quest": "5edac020218d181e29451446",
+      "text": "For the rest, search The Lab, or without a Lab card try the Rogue chalets on Lighthouse, which spawn several of these.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/samples/",
+        "https://www.tarkovhead.com/en/quest/regular/samples"
+      ]
+    },
+    {
+      "quest": "5a03296886f774569778596a",
+      "objective": "5a3ba62786f7742c9d4f5ee9",
+      "text": "The east wing generator is in room 220 on the second floor, which needs no key.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/i-need-more-power/",
+        "https://www.tarkovhead.com/en/quest/regular/i-need-more-power"
+      ]
+    },
+    {
+      "quest": "5a03296886f774569778596a",
+      "objective": "5a3ba65f86f7743af1475f11",
+      "text": "With only the west wing 220 key, go through that room to the shared balcony and look into room 219 from there.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/i-need-more-power/",
+        "https://www.tarkovhead.com/en/quest/regular/i-need-more-power"
+      ]
+    },
+    {
+      "quest": "5a0449d586f77474e66227b7",
+      "objective": "5a044a6c86f7747370402d91",
+      "text": "Inside the bunker north of the resort, the key lies on a chair.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/master-key/",
+        "https://www.tarkovhead.com/en/quest/regular/master-key"
+      ]
+    },
+    {
+      "quest": "5a0449d586f77474e66227b7",
+      "text": "Scrap Metal's first T-90 stands right by this bunker, so do both in one visit if you have them open.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/scrap-metal-bear/",
+        "https://tarkov.aquapado.com/guide/en/quest/master-key/"
+      ]
+    },
+    {
+      "quest": "5a27b7d686f77460d847e6a6",
+      "objective": "5a37e8ae86f77415076b401d",
+      "text": "This tank is by the bunker where Master Key's key lies, so take both quests there together.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/scrap-metal-bear/",
+        "https://tarkov.aquapado.com/guide/en/quest/master-key/"
+      ]
+    },
+    {
+      "quest": "5a27b80086f774429a5d7e20",
+      "text": "Each SAS disk is behind a side panel of its drone: open the panel to reach it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/eagle-eye/",
+        "https://www.tarkovhead.com/en/quest/regular/eagle-eye"
+      ]
+    },
+    {
+      "quest": "5a27b87686f77460de0252a8",
+      "objective": "5cb5fd3d86f7746ef64ca33c",
+      "text": "MREs need not be found in raid: Nutrition Unit level 1 crafts two from tushonka, 2 crackers and a Slickers.",
+      "checked": false,
+      "sources": [
+        "https://tarkovforge.com/hideout/nutrition-unit",
+        "https://tarkov.aquapado.com/guide/en/quest/humanitarian-supplies/"
+      ]
+    },
+    {
+      "quest": "5a27ba1c86f77461ea5a3c56",
+      "objective": "5a2806f886f774513d3e69f5",
+      "text": "The resort spot is room 321 on the third floor of the east wing: mark by the bathtub with the dead Scav.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/weapons-circulation/",
+        "https://www.tarkovhead.com/en/quest/regular/weapons-circulation"
+      ]
+    },
+    {
+      "quest": "5a27ba1c86f77461ea5a3c56",
+      "text": "I Need More Power (room 220) and Tracker (room 108) use the same east wing: if they are open, do them on one visit.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/i-need-more-power/",
+        "https://tarkov.aquapado.com/guide/en/quest/tracker/",
+        "https://tarkov.aquapado.com/guide/en/quest/weapons-circulation/"
+      ]
+    },
+    {
+      "quest": "5a27bafb86f7741c73584017",
+      "objective": "6a5c10e883a51e292d11b976",
+      "text": "The hose need not be found in raid: Lavatory level 1 crafts two from a silicone tube, 3 wires and 3 insulating tape.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-experiments/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "5a27bb1e86f7741f27621b7e",
+      "objective": "5a28183186f774398675d127",
+      "text": "The laptop sits on a chair in room 306. With only the 308 key, go over the shared balcony from 308.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/cargo-x/",
+        "https://www.tarkovhead.com/en/quest/regular/cargo-x"
+      ]
+    },
+    {
+      "quest": "5a27bb1e86f7741f27621b7e",
+      "objective": "5a28183186f774398675d127",
+      "text": "No 306 or 308 key? A 306 key can lie on the desk in the Tarcone director's office on Customs; Private Clinic rewards one too.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/cargo-x/",
+        "https://wiki.biligame.com/eft/East_wing_room_306_key"
+      ]
+    },
+    {
+      "quest": "5b4794cb86f774598100d5d4",
+      "objective": "66d078aadf338e6c13578080",
+      "text": "The motor controller is on the center console of a black SUV at the USEC checkpoint west of the sawmill.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/metal-birds/",
+        "https://www.tarkovhead.com/en/quest/regular/metal-birds"
+      ]
+    },
+    {
+      "quest": "5b4794cb86f774598100d5d4",
+      "objective": "5b47958e86f774598100d5e2",
+      "text": "The gyroscope is in an open weapon box in the back of a blue pickup at the sawmill.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/metal-birds/",
+        "https://www.tarkovhead.com/en/quest/regular/metal-birds"
+      ]
+    },
+    {
+      "quest": "5edac63b930f5454f51e128b",
+      "objective": "5eff5674befb6436ce3bbaf7",
+      "text": "Sanitar's room is across from lab block G22; the drive is plugged into the laptop on the left desk as you enter.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/terragroup-employee/",
+        "https://www.tarkovhead.com/en/quest/regular/terragroup-employee"
+      ]
+    },
+    {
+      "quest": "60e71c9ad54b755a3b53eb66",
+      "objective": "60e745d6479eef59b01b0bdc",
+      "text": "On Reserve, check the underground command bunker early; the D-2 power switch or hermetic door lever can bring more raiders.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-cleaner/",
+        "https://www.tarkovhead.com/en/quest/regular/the-cleaner"
+      ]
+    },
+    {
+      "quest": "66aa58245ab22944110db6e9",
+      "text": "Scout the intersection and the passage first, then take the transit next to the Mira Ave exit; it opens a minute in.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/new-paths-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/new-paths-bear"
+      ]
+    },
+    {
+      "quest": "675c1d6d59b0575973008fc7",
+      "objective": "675c1d6d59b0575973008fc9",
+      "text": "The Shoreline transit is inside the bus on the south side of Customs, usable from one minute into the raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/seizing-the-initiative/",
+        "https://thetarkovhandbook.com/Customs.html"
+      ]
+    },
+    {
+      "quest": "657315df034d76585f032e01",
+      "objective": "657333fee3fbaa77d3b5cd7c",
+      "text": "The machine gun is in an office (the one marked 5) on the third floor of the Tarbank building.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/shooting-cans/",
+        "https://www.tarkovhead.com/en/quest/regular/shooting-cans"
+      ]
+    },
+    {
+      "quest": "657315df034d76585f032e01",
+      "objective": "6573340403f471fb2bb12df1",
+      "text": "The grenade launcher is in the back office on the third floor of the Capital Insight building.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/shooting-cans/",
+        "https://www.tarkovhead.com/en/quest/regular/shooting-cans"
+      ]
+    },
+    {
+      "quest": "59675d6c86f7740a842fc482",
+      "objective": "5968ed3186f77420d2328013",
+      "text": "Lavatory level 1 crafts them, and crafts count; or check weapon boxes, green wooden crates and the locked ZB-014 bunker.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/ice-cream-cones/",
+        "https://www.tarkovhead.com/en/quest/regular/ice-cream-cones"
+      ]
+    },
+    {
+      "quest": "59675d6c86f7740a842fc482",
+      "objective": "5967938c86f77468cf5f9f54",
+      "text": "The ZB-014 key lies on the desk in dorm room 220 on Customs (3-storey dorm); that room has its own key.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/ice-cream-cones/",
+        "https://tarkovforge.com/keys/zb-014-key"
+      ]
+    },
+    {
+      "quest": "64f5aac4b63b74469b6c14c2",
+      "objective": "64f5b876a2a5bb727b61c5ad",
+      "text": "In the second-floor museum room, check the kitchen drawer, behind the teddy bear, the glass cabinet and the bottom of the bookshelf.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/glory-to-cpsu/",
+        "https://www.tarkovhead.com/en/quest/regular/glory-to-cpsu"
+      ]
+    },
+    {
+      "quest": "597a171586f77405ba6887d3",
+      "text": "Only one of this, Chemical - Part 4 or Out of Curiosity can be finished. Part 4 pays a key case, a magazine case and 2 Lab cards.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-4/",
+        "https://www.tarkovhead.com/en/quest/regular/big-customer"
+      ]
+    },
+    {
+      "quest": "666314b0acf8442f8b0531a1",
+      "objective": "66632cf3fbd7dedfa6153a9f",
+      "text": "Fit the 510mm barrel to the stock shotgun (Jaeger LL1 sells both). Use a new trader gun: a worn one can miss durability 80.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/hell-on-earth-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/hell-on-earth-part-1"
+      ]
+    },
+    {
+      "quest": "5ede55112c95834b583f052a",
+      "text": "All the locate steps have to be done in one raid, so go down early and work through the doors in one run.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-bunker/",
+        "https://www.tarkovhead.com/en/quest/regular/the-bunker"
+      ]
+    },
+    {
+      "quest": "60896bca6ee58f38c417d4f2",
+      "objective": "608bffeee0cc9c2d4d2ccb29",
+      "text": "No Raiders in the command bunker at raid start? Pull the D-2 power switch there and wait for more.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/no-place-for-renegades/",
+        "https://www.tarkovhead.com/en/quest/regular/no-place-for-renegades"
+      ]
+    },
+    {
+      "quest": "60896bca6ee58f38c417d4f2",
+      "objective": "608bffeee0cc9c2d4d2ccb29",
+      "text": "These Raiders also count for Peacekeeper's The Cleaner, so keep both quests active.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/no-place-for-renegades/",
+        "https://tarkov.aquapado.com/guide/en/quest/the-cleaner/"
+      ]
+    },
+    {
+      "quest": "6179ac7511973d018217d0b9",
+      "objective": "6a32a392e606f585c978ef38",
+      "text": "Only kills inside the plant area count. Rogues left the plant in the Lighthouse rework, so expect Scavs and PMCs there.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/easy-job/",
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "5936da9e86f7742d65037edf",
+      "objective": "5975de1f86f7744ca53b7c82",
+      "text": "The key has a fixed spot: the blue jacket by the wardrobe in room 205 of the 3-storey dorm. Climb the hall debris to get in.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/background-check/",
+        "https://www.tarkovhead.com/en/quest/regular/background-check"
+      ]
+    },
+    {
+      "quest": "5936da9e86f7742d65037edf",
+      "objective": "5968ec9986f7741ddd6c1012",
+      "text": "The watch lies on the cab floor in front of the driver's seat, so open the driver's door.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/background-check/",
+        "https://www.tarkovhead.com/en/quest/regular/background-check"
+      ]
+    },
+    {
+      "quest": "59674eb386f774539f14813a",
+      "objective": "5968929e86f7740d121082d3",
+      "text": "The office key opens only the first door; breach the second room. The folder sits under the desk top, on the drawers.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/delivery-from-the-past/",
+        "https://www.tarkovhead.com/en/quest/regular/delivery-from-the-past"
+      ]
+    },
+    {
+      "quest": "59674eb386f774539f14813a",
+      "objective": "59674fe586f7744f4e358aa2",
+      "text": "The break room is the sheet-metal room up the short metal stairs left of Gate 3; lie down for the 10-second plant.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/delivery-from-the-past/",
+        "https://www.tarkovhead.com/en/quest/regular/delivery-from-the-past"
+      ]
+    },
+    {
+      "quest": "59674eb386f774539f14813a",
+      "objective": "5968929e86f7740d121082d3",
+      "text": "No office key? Therapist has a barter for it, and it can also turn up in drawers or on Scavs.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/delivery-from-the-past/",
+        "https://www.tarkovhead.com/en/quest/regular/delivery-from-the-past"
+      ]
+    },
+    {
+      "quest": "5967530a86f77462ba22226b",
+      "objective": "5968943f86f7740d137ebfc2",
+      "text": "You can skip the bunkhouse key: the folder is on an upstairs table and can be taken through the window.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/bad-rep-evidence/",
+        "https://www.tarkovhead.com/en/quest/regular/bad-rep-evidence"
+      ]
+    },
+    {
+      "quest": "59675ea386f77414b32bded2",
+      "objective": "596895f986f7740d14064722",
+      "text": "The messenger is in the bunker with 1986 painted on the wall; the letter lies on the ground beside him.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/postman-pat-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/postman-pat-part-1"
+      ]
+    },
+    {
+      "quest": "5eda19f0edce541157209cee",
+      "text": "Rigged Game uses these same three spots, so with both quests open take 6 markers and clear them in one trip.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/rigged-game/",
+        "https://www.tarkovhead.com/en/quest/regular/rigged-game"
+      ]
+    },
+    {
+      "quest": "5fd9fad9c1ce6b1a3b486d00",
+      "objective": "5fd9fad9c1ce6b1a3b486d05",
+      "text": "Don't approach the USEC camp from the west or northwest: those sides are mined.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/search-mission/",
+        "https://www.tarkovhead.com/en/quest/regular/search-mission"
+      ]
+    },
+    {
+      "quest": "60896b7bfa70fc097863b8f5",
+      "objective": "60916aeac49cf53e4772cc3c",
+      "text": "Folder one lies on a desk in the glassed-in command room, reached from the room with the D-2 power lever.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/documents/",
+        "https://www.tarkovhead.com/en/quest/regular/documents"
+      ]
+    },
+    {
+      "quest": "60896b7bfa70fc097863b8f5",
+      "objective": "60ae0dfe2d6a8320983d19ba",
+      "text": "Folder two is in the bottom compartment of a corner shelf in the room joined to the command room.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/documents/",
+        "https://www.tarkovhead.com/en/quest/regular/documents"
+      ]
+    },
+    {
+      "quest": "60896b7bfa70fc097863b8f5",
+      "objective": "60ae0e2c79e83a2cf96f35ce",
+      "text": "Folder three is inside a wardrobe in the large central hallway.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/documents/",
+        "https://www.tarkovhead.com/en/quest/regular/documents"
+      ]
+    },
+    {
+      "quest": "626bd75c71bd851e971b82a5",
+      "objective": "63ac1b741b5c95746621ddb4",
+      "text": "Use the outside stairs to the roof of one of the three office buildings, then go to the outside ladder so it registers.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/reconnaissance/",
+        "https://www.tarkovhead.com/en/quest/regular/reconnaissance"
+      ]
+    },
+    {
+      "quest": "639136d68ba6894d155e77cf",
+      "objective": "63a7d58004d3dc28a52a2102",
+      "text": "The ambush spot is on the LexOs grounds behind the dealership, which are full of Claymores: watch for tripwires.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/green-corridor-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/green-corridor-bear"
+      ]
+    },
+    {
+      "quest": "639136f086e646067c176a8b",
+      "objective": "63929224744e45201147081a",
+      "text": "Kaban's sniper guards count too. Rooftop snipers tend to shoot first from range, so bring a magnified scope.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/kings-of-the-rooftops/",
+        "https://www.tarkovhead.com/en/quest/regular/kings-of-the-rooftops"
+      ]
+    },
+    {
+      "quest": "63a5cf262964a7488f5243ce",
+      "objective": "63a5cf262964a7488f5243d1",
+      "text": "The MP5 you get is no SD: fit the MP5SD upper, handguard and suppressor. Peacekeeper sells all three at loyalty 2.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/power-of-persuasion/",
+        "https://www.tarkovhead.com/en/quest/regular/power-of-persuasion"
+      ]
+    },
+    {
+      "quest": "657315e1dccd301f1301416a",
+      "objective": "65817cabba2ba6ef71fc72ca",
+      "text": "Check the shelves around the long bar counter in ASAP winery, then the storage room behind it; the bottle's spot varies.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/luxurious-life/",
+        "https://www.tarkovhead.com/en/quest/regular/luxurious-life"
+      ]
+    },
+    {
+      "quest": "6573397ef3f8344c4575cd87",
+      "objective": "6581676e7a18ff402fd23e68",
+      "text": "Four of the six spots need no key (1st floor left office, 2nd floor right office): check those before finding the key.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/properties-all-around/",
+        "https://www.tarkovhead.com/en/quest/regular/properties-all-around"
+      ]
+    },
+    {
+      "quest": "669fa399033a3ce9870338a8",
+      "objective": "669fb4a56e66d3d79183a5c9",
+      "text": "The logbook is under the pilot's seat of the crashed helicopter up in the rafters; its red light shows from the floor.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/possessor/",
+        "https://www.tarkovhead.com/en/quest/regular/possessor"
+      ]
+    },
+    {
+      "quest": "673f348dd3346c21670217e7",
+      "objective": "673f34c674ec5bf80ea69eee",
+      "text": "Only the BTR takes you to the depot. The package is in its north-west building, under the table by the bed or on a desk.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/shipping-delay-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/shipping-delay-part-1"
+      ]
+    },
+    {
+      "quest": "673f348dd3346c21670217e7",
+      "objective": "673f34c674ec5bf80ea69eee",
+      "text": "Leave the depot over the top of the western train and stay in the middle: snipers and mines wait at the sides.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/shipping-delay-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/shipping-delay-part-1"
+      ]
+    },
+    {
+      "quest": "675c3507a06634b5110e3c18",
+      "objective": "675c3507a06634b5110e3c1a",
+      "text": "Fire the green flare (the RSP-30 you get, or a 26x75mm one) up from the signal area. Aimed too steeply, the RSP-30 lands behind you, too low to open the exit.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/belka-and-strelka/",
+        "https://www.tarkovhead.com/en/quest/regular/belka-and-strelka"
+      ]
+    },
+    {
+      "quest": "638fcd23dc65553116701d33",
+      "objective": "638fd070202cd55bee01ca11",
+      "text": "In the building signed FINANCE, take the first office on the right on the 2nd floor: a red folder lies on the floor.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/audit/",
+        "https://www.tarkovhead.com/en/quest/regular/audit"
+      ]
+    },
+    {
+      "quest": "65734c186dc1e402c80dc19e",
+      "objective": "65734c186dc1e402c80dc1a2",
+      "text": "Wear both items for the kills, then stash that same pair in the barber shop, so one of each is enough.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/dandies/",
+        "https://www.tarkovhead.com/en/quest/regular/dandies"
+      ]
+    },
+    {
+      "quest": "675c085d59b0575973005f52",
+      "text": "All four stash spots are on the scaffolding of the southern industrial building, on floors 2 to 4.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/break-the-deal/",
+        "https://www.tarkovhead.com/en/quest/regular/break-the-deal"
+      ]
+    },
+    {
+      "quest": "675c085d59b0575973005f52",
+      "objective": "675c14f54662a2fae349dbb9",
+      "text": "The DVL-10 need not work, so you can strip parts off it before you stash it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/break-the-deal/",
+        "https://www.tarkovhead.com/en/quest/regular/break-the-deal"
+      ]
+    },
+    {
+      "quest": "639135bbc115f907b14700a6",
+      "objective": "63a7d8f404d3dc28a52a2104",
+      "text": "The skybridge key has a spawn behind the bar counter in the Brodion pub.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/audiophile/",
+        "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-ballet-lover-apartment-key-location/"
+      ]
+    },
+    {
+      "quest": "639135bbc115f907b14700a6",
+      "objective": "639135bbc115f907b14700a7",
+      "text": "Bring a flashlight: the rooms are dark and the pick is small.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/audiophile/",
+        "https://www.tarkovhead.com/en/quest/regular/audiophile"
+      ]
+    },
+    {
+      "quest": "639135bbc115f907b14700a6",
+      "text": "The skybridge key breaks after one use, and Ballet Lover is the same apartment (10): if both are open, do them in one raid.",
+      "checked": false,
+      "sources": [
+        "https://xgamingserver.com/tools/escape-from-tarkov/item/primorsky-46-48-skybridge-key",
+        "https://tarkovforge.com/keys/primorsky-46-48-skybridge-key",
+        "https://www.tarkovhead.com/en/quest/regular/audiophile",
+        "https://www.tarkovhead.com/en/quest/regular/ballet-lover"
+      ]
+    },
+    {
+      "quest": "5ae4490786f7744ca822adcc",
+      "text": "Scavs wear both kinds of hat, so check their heads when you loot them.",
+      "checked": false,
+      "sources": [
+        "https://diamondlobby.com/escape-from-tarkov/where-to-get-cowboy-hats-eft/",
+        "https://www.altchar.com/guides/escape-from-tarkov-how-to-complete-ragmans-dress-to-kill-task-an7Bi3A70NcC",
+        "https://diamondlobby.com/escape-from-tarkov/where-to-get-ushanka-hats-eft/"
+      ]
+    },
+    {
+      "quest": "5ae4493486f7744efa289417",
+      "objective": "5ae9b3b186f7745bbc722762",
+      "text": "Go into the IDEA office, left just past the main entrance: the manifest is on a desk in its computer room.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/inventory-files-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/inventory-files-bear"
+      ]
+    },
+    {
+      "quest": "5ae4493486f7744efa289417",
+      "objective": "5ae9b32486f7745bbc72275a",
+      "text": "The Goshan manifest is on a desk in the computer room on the store's north side, down a small corridor.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/inventory-files-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/inventory-files-bear"
+      ]
+    },
+    {
+      "quest": "5ae4493486f7744efa289417",
+      "objective": "5ae9b36c86f774307c29df04",
+      "text": "The OLI manifest is on a desk in the information booth on the west side of OLI.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/inventory-files-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/inventory-files-bear"
+      ]
+    },
+    {
+      "quest": "5ae4495086f77443c122bc40",
+      "objective": "5ae455fb86f7744dd8242380",
+      "text": "Lavatory level 3 crafts the Pilgrim backpack and the craft counts; the ski hat has no craft, so bring one out of a raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/sew-it-good-part-1/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "5ae4497b86f7744cf402ed00",
+      "objective": "5af079e486f77434693ad7f8",
+      "text": "Lavatory level 2 crafts the BlackRock rig and the craft counts; the TV-109 + TV-106 has no craft.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/sew-it-good-part-2/",
+        "https://tarkovforge.com/hideout/lavatory"
+      ]
+    },
+    {
+      "quest": "5ae4498786f7744bde357695",
+      "objective": "5ae9c0a686f774703201f143",
+      "text": "The first book is in a pile of books on the floor of the Museum of History store, on the second floor.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-key-to-success/",
+        "https://www.tarkovhead.com/en/quest/regular/the-key-to-success"
+      ]
+    },
+    {
+      "quest": "5ae4498786f7744bde357695",
+      "objective": "5ae9c0e186f7746419683c5e",
+      "text": "In the first-floor bookstore, look on the middle shelf of the lowest row that holds books.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-key-to-success/",
+        "https://www.tarkovhead.com/en/quest/regular/the-key-to-success"
+      ]
+    },
+    {
+      "quest": "5ae449b386f77446d8741719",
+      "text": "Informed Means Armed puts a camera at the same sawmill pier, so one trip can cover both.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/gratitude/",
+        "https://tarkov.aquapado.com/guide/en/quest/informed-means-armed/",
+        "https://www.tarkovhead.com/en/quest/regular/informed-means-armed"
+      ]
+    },
+    {
+      "quest": "5ae449c386f7744bde357697",
+      "text": "Reaching each exit is enough: you need not leave through it or pay for the Power Station car.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/pathfinder/",
+        "https://www.tarkovhead.com/en/quest/regular/pathfinder"
+      ]
+    },
+    {
+      "quest": "5b47891f86f7744d1b23c571",
+      "text": "Check the furniture displays inside IDEA on Interchange for the figurines; safes can hold all these, egg and watch too.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/living-high-is-not-a-crime/",
+        "https://www.tarkovhead.com/en/quest/regular/living-high-is-not-a-crime"
+      ]
+    },
+    {
+      "quest": "5b478b1886f7744d1b23c57d",
+      "text": "Easiest to buy: Ragman (LL2) sells the ComTac II, Prapor (LL2) the olive 6B47, and Ragman barters the Gzhel-K at LL3.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/hot-delivery/"
+      ]
+    },
+    {
+      "quest": "639135a7e705511c8a4a1b78",
+      "objective": "63a7da6f5199ab1f7d4a774a",
+      "text": "Apartment 10 is on the 4th floor of Primorsky 48: go up the Primorsky 46 stairs and cross the skybridge.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/ballet-lover/",
+        "https://www.tarkovhead.com/en/quest/regular/ballet-lover"
+      ]
+    },
+    {
+      "quest": "639135a7e705511c8a4a1b78",
+      "objective": "63a7da6f5199ab1f7d4a774a",
+      "text": "The skybridge key has a spawn behind the bar counter in the Brodion pub.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/ballet-lover/",
+        "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-ballet-lover-apartment-key-location/"
+      ]
+    },
+    {
+      "quest": "639135a7e705511c8a4a1b78",
+      "text": "The skybridge key breaks after one use, and Audiophile's pick is in the same apartment: if both are open, do them in one raid.",
+      "checked": false,
+      "sources": [
+        "https://xgamingserver.com/tools/escape-from-tarkov/item/primorsky-46-48-skybridge-key",
+        "https://tarkovforge.com/keys/primorsky-46-48-skybridge-key",
+        "https://www.tarkovhead.com/en/quest/regular/audiophile",
+        "https://www.tarkovhead.com/en/quest/regular/ballet-lover"
+      ]
+    },
+    {
+      "quest": "5b4795fb86f7745876267770",
+      "objective": "5b4796c086f7745877352c2c",
+      "text": "The microwave is in the kitchen on the 3rd floor of the 3-storey dorm.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chumming/",
+        "https://www.tarkovhead.com/en/quest/regular/chumming"
+      ]
+    },
+    {
+      "quest": "5b4795fb86f7745876267770",
+      "text": "The quest gives you only 4 of the 6 gold chains, so bring 2 more of your own.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chumming/"
+      ]
+    },
+    {
+      "quest": "64f5e20652fc01298e2c61e3",
+      "objective": "64f6a9e6dd44b6417729b535",
+      "text": "Four spots: the oval bar shelf on floor 2, under the 3rd floor bar, the kitchen cabinet by the sinks, the director's shelf.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beyond-the-red-meat/",
+        "https://www.tarkovhead.com/en/quest/regular/beyond-the-red-meat"
+      ]
+    },
+    {
+      "quest": "64f5e20652fc01298e2c61e3",
+      "objective": "64f6a9e6dd44b6417729b535",
+      "text": "Check the three open spots first: the director key is only needed if the diary is in his room.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beyond-the-red-meat/",
+        "https://www.tarkovhead.com/en/quest/regular/beyond-the-red-meat"
+      ]
+    },
+    {
+      "quest": "669fa395c4c5c04798002497",
+      "objective": "669fb12eb01ceef19a5b4ebc",
+      "text": "A Run Through does not count: stay 7 minutes or earn 200 XP before you leave.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/exit-here/",
+        "https://www.tarkovhead.com/en/quest/regular/exit-here"
+      ]
+    },
+    {
+      "quest": "597a0e5786f77426d66c0636",
+      "objective": "597a15b386f774799e5cd152",
+      "text": "No key needed: kick in the closed room on the 3rd floor of the offices. The syringe's spot varies, so search the room.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-3/",
+        "https://www.tarkovhead.com/en/quest/regular/chemical-part-3"
+      ]
+    },
+    {
+      "quest": "665eec1f5e47a79f8605565a",
+      "objective": "665ef4d93bd11acd294ac48c",
+      "text": "Interchange is a good place for them: check the store shelves in OLI.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/thirsty-breadwinner/",
+        "https://allthings.how/escape-from-tarkov-propane-tank-5l-spawns-quests-and-trades/"
+      ]
+    },
+    {
+      "quest": "60896888e4a85c72ef3fa300",
+      "objective": "60929ad46342771d851b827a",
+      "text": "In the underground workshop on the way to D-2, the package is on the floor behind a dismantled rusty pipe.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/classified-technologies/",
+        "https://www.tarkovhead.com/en/quest/regular/classified-technologies"
+      ]
+    },
+    {
+      "quest": "6179b4f16e9dd54ac275e407",
+      "objective": "61a00eff2d708d41a34f19b4",
+      "text": "The folder is on the first floor of the southern (black) chalet on the hill. The chalets are Rogue ground, so expect a fight.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/missing-cargo/",
+        "https://www.tarkovhead.com/en/quest/regular/missing-cargo",
+        "https://tarkov.aquapado.com/guide/en/quest/stimulating-demand/",
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "6179b4f16e9dd54ac275e407",
+      "text": "Stimulating Demand's box is in the basement of the same chalet, so take both on one visit if both are open.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/stimulating-demand/",
+        "https://www.tarkovhead.com/en/quest/regular/stimulating-demand",
+        "https://tarkov.aquapado.com/guide/en/quest/missing-cargo/"
+      ]
+    },
+    {
+      "quest": "671a49f77d49aea42c029b5f",
+      "objective": "671a5941cb557f8656561a12",
+      "text": "Turn on the power station first, or the red container with the case will not open.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/irresistible/",
+        "https://www.tarkovhead.com/en/quest/regular/irresistible"
+      ]
+    },
+    {
+      "quest": "596b43fb86f77457ca186186",
+      "objective": "596b44b686f77457cb50ecca",
+      "text": "The Unknown key is on a dead Scav, the messenger, lying in the bushes behind the garages.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-extortionist/",
+        "https://www.tarkovhead.com/en/quest/regular/the-extortionist"
+      ]
+    },
+    {
+      "quest": "596b43fb86f77457ca186186",
+      "objective": "596b44b686f77457cb50ecca",
+      "text": "Inside the locked cabin, the folder lies on the floor under a jacket.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-extortionist/",
+        "https://www.tarkovhead.com/en/quest/regular/the-extortionist"
+      ]
+    },
+    {
+      "quest": "5979ed3886f77431307dc512",
+      "objective": "5979ee2986f7743ec214c7a4",
+      "text": "Intelligence Center level 1 crafts three at a time, and crafted drives count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/whats-on-the-flash-drive/",
+        "https://www.tarkovhead.com/en/quest/regular/whats-on-the-flash-drive",
+        "https://tarkovforge.com/hideout/intelligence-center"
+      ]
+    },
+    {
+      "quest": "5979ed3886f77431307dc512",
+      "objective": "5979ee2986f7743ec214c7a4",
+      "text": "Fixed spots: Customs dorm room 110, the tent by the Woods lumber camp, and office PCs in OLI, IDEA and Goshan.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/whats-on-the-flash-drive/",
+        "https://www.tarkovhead.com/en/quest/regular/whats-on-the-flash-drive"
+      ]
+    },
+    {
+      "quest": "5979eee086f774311955e614",
+      "objective": "5979ef4586f77431307dc513",
+      "text": "The golden lighter is on the desk in room 303. Bring a regular Zibbo and stash it on the same visit.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/golden-swag/",
+        "https://www.tarkovhead.com/en/quest/regular/golden-swag"
+      ]
+    },
+    {
+      "quest": "5979eee086f774311955e614",
+      "objective": "5979ef4586f77431307dc513",
+      "text": "No 303 key? Therapist barters one at loyalty 1; it can also turn up in jackets and drawers or on Scavs.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/golden-swag/",
+        "https://allthings.how/tarkov-golden-swag/"
+      ]
+    },
+    {
+      "quest": "5979f9ba86f7740f6c3fe9f2",
+      "objective": "5979fc2686f77426d702a0f2",
+      "text": "The folder is in a train car on the west side of Customs: check under and between the pallets.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/chemical-part-1"
+      ]
+    },
+    {
+      "quest": "5979f9ba86f7740f6c3fe9f2",
+      "objective": "5979fc5386f77426d702a0f3",
+      "text": "The 220 key can spawn in that western train car area and around the ZB-1011 warehouses.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-1/",
+        "https://tarkovforge.com/keys/dorm-room-220-key"
+      ]
+    },
+    {
+      "quest": "5979f9ba86f7740f6c3fe9f2",
+      "objective": "5979fc9286f77426d702a0f5",
+      "text": "Skier sends you a room 220 key when you accept Part 2, so handing this one in will not lock you out.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-2/"
+      ]
+    },
+    {
+      "quest": "597a0b2986f77426d66c0633",
+      "objective": "597a0be986f774273b74f673",
+      "text": "The flash drive is plugged into the laptop on the desk.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-2/",
+        "https://www.tarkovhead.com/en/quest/regular/chemical-part-2"
+      ]
+    },
+    {
+      "quest": "597a0b2986f77426d66c0633",
+      "objective": "597a0bb486f77426d66c0634",
+      "text": "The sealed letter is tucked between the binders on the metal shelf.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-2/",
+        "https://www.tarkovhead.com/en/quest/regular/chemical-part-2"
+      ]
+    },
+    {
+      "quest": "5b478eca86f7744642012254",
+      "objective": "5b478f6886f774464201225a",
+      "text": "On Factory, look on the second floor of the laboratory.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/vitamins-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/vitamins-bear"
+      ]
+    },
+    {
+      "quest": "5b478eca86f7744642012254",
+      "objective": "6a5a996dff83204d8658461e",
+      "text": "Medstation level 2 crafts medical bloodsets two at a time, and crafted ones count as found in raid.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/vitamins-bear/",
+        "https://tarkovforge.com/hideout/medstation"
+      ]
+    },
+    {
+      "quest": "5b47926a86f7747ccc057c15",
+      "text": "Each camera takes 20 seconds of standing still, so clear the area first. Mechanic sells them at loyalty 1.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/informed-means-armed/",
+        "https://www.tarkovhead.com/en/quest/regular/informed-means-armed"
+      ]
+    },
+    {
+      "quest": "5b47926a86f7747ccc057c15",
+      "objective": "5b47932586f7747cc908b5dd",
+      "text": "Gratitude's drop is at the same sawmill pier, so do both on one visit if you have them.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/informed-means-armed/",
+        "https://tarkov.aquapado.com/guide/en/quest/gratitude/"
+      ]
+    },
+    {
+      "quest": "5c0d0f1886f77457b8210226",
+      "objective": "6a64ac7ac5943cb1fead70c9",
+      "text": "Neither item needs to be found in raid; Intelligence Center level 2 crafts the Virtex.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/from-hand-to-hand/",
+        "https://tarkovforge.com/hideout/intelligence-center"
+      ]
+    },
+    {
+      "quest": "5c1234c286f77406fa13baeb",
+      "objective": "5c1fa9c986f7740de474cb3d",
+      "text": "Pick the Tac-Kek JayPC over the Scav Vest: it takes armor plates.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/setup/"
+      ]
+    },
+    {
+      "quest": "5edabd13218d181e29451442",
+      "text": "These are the spots from Anesthesia's trading posts: with both quests open, take 6 markers and do them in one trip.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/rigged-game/",
+        "https://www.tarkovhead.com/en/quest/regular/rigged-game"
+      ]
+    },
+    {
+      "quest": "639dbaf17c898a131e1cffff",
+      "objective": "63a7cd3aee7b4d0d5507baee",
+      "text": "The debtor is in room 206 on the 2nd floor of the northern Pinewood Hotel building; no key needed.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/debtor-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/debtor-bear"
+      ]
+    },
+    {
+      "quest": "639dbaf17c898a131e1cffff",
+      "objective": "6a5a9710671cbfe928bbfde2",
+      "text": "In Chekannaya 15, take the western stairs to the 3rd floor and drop through the floor hole in cell 5 to the warden's flat.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/debtor-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/debtor-bear"
+      ]
+    },
+    {
+      "quest": "64f6aafd67e11a7c6206e0d0",
+      "objective": "64f6aafd67e11a7c6206e0d1",
+      "text": "Only the meeting room spot needs the key: check the other spots in the TerraGroup office and security post first.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-secret-recipe/",
+        "https://www.tarkovhead.com/en/quest/regular/the-secret-recipe"
+      ]
+    },
+    {
+      "quest": "6572e876dc0d635f633a5714",
+      "objective": "6a5b8db01dc53f0f3ec7f0d9",
+      "text": "Go for the ATM inside the Unity Credit Bank branch in the Cardinal complex: the map pin and guides agree on it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/pyramid-scheme/",
+        "https://www.tarkovhead.com/en/quest/regular/pyramid-scheme"
+      ]
+    },
+    {
+      "quest": "669fa39c64ea11e84c0642a6",
+      "text": "There is no way up from the floor: take the rafter catwalks and get into each crane cockpit from above.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-walls-have-eyes/",
+        "https://www.tarkovhead.com/en/quest/regular/the-walls-have-eyes"
+      ]
+    },
+    {
+      "quest": "669fa39c64ea11e84c0642a6",
+      "text": "Each camera takes about 40 seconds of standing still in view from below, so clear Factory first.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/the-walls-have-eyes/",
+        "https://www.tarkovhead.com/en/quest/regular/the-walls-have-eyes"
+      ]
+    },
+    {
+      "quest": "675c3582f6ddc329a90f9c6d",
+      "objective": "675c37d2da4b531ba8daaadd",
+      "text": "Search the second-floor room well: the wallet can be under the door shelf, on or under the table, or behind the TV.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/private-club/",
+        "https://www.tarkovhead.com/en/quest/regular/private-club"
+      ]
+    },
+    {
+      "quest": "6a7aef2360157cb5e3029a5f",
+      "objective": "6a7af0a1ab2c638179e73c4c",
+      "text": "The box is in the basement of the black (southern) chalet, under a green metal table.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/stimulating-demand/",
+        "https://www.tarkovhead.com/en/quest/regular/stimulating-demand"
+      ]
+    },
+    {
+      "quest": "6a7aef2360157cb5e3029a5f",
+      "text": "The chalets are where the Rogues are now, so pick up the box in the same raids as your kills.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/stimulating-demand/",
+        "https://timesaver.gg/blog/tarkov-lighthouse-rogues-guide",
+        "https://allthings.how/escape-from-tarkov-1-1-5-0-what-changed-on-the-reworked-lighthouse/"
+      ]
+    },
+    {
+      "quest": "6a7aef2360157cb5e3029a5f",
+      "text": "Missing Cargo's folder is upstairs in the same chalet, so take both on one visit if both are open.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/missing-cargo/",
+        "https://www.tarkovhead.com/en/quest/regular/missing-cargo",
+        "https://tarkov.aquapado.com/guide/en/quest/stimulating-demand/"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
     "mapdata": { "group": "tarkov-dev", "url": "https://json.tarkov.dev/", "note": "loose loot positions in the maps data" },
     "wiki": { "group": "wiki", "url": "https://escapefromtarkov.fandom.com/wiki/Escape_from_Tarkov_Wiki", "date": "2026-12-30", "note": "the chapter table, taken from the Escape from Tarkov wiki" },
     "timesaver-ticket": { "group": "wiki", "url": "https://timesaver.gg/blog/tarkov-the-ticket-quest-guide", "date": "2026-10-23", "note": "cites the wiki" },
-    "timesaver-tour": { "group": "timesaver", "url": "https://timesaver.gg/blog/tarkov-tour-quest-guide", "date": "2026-10-02" },
+    "timesaver-tour": { "group": "wiki", "url": "https://timesaver.gg/blog/tarkov-tour-quest-guide", "date": "2026-10-02" },
     "forge-tour": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/tour" },
     "forge-falling": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/falling-skies" },
     "forge-ticket": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/the-ticket" },
@@ -33,7 +33,26 @@
     "tarkovhead-batya": { "group": "tarkovhead", "url": "https://www.tarkovhead.com/en/quest/regular/batya" },
     "blazingboost": { "group": "blazingboost", "url": "https://blazingboost.com/escape-from-tarkov-boost/story-chapters-guide" },
     "lfcarry": { "group": "lfcarry", "url": "https://lfcarry.com/guides/tarkov-story-chapters", "date": "2026-12-02" },
-    "games-boreas": { "group": "games-gg", "url": "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-icebreaker-unlock-guide-full-boreas-walkthrough/", "date": "2026-12-29" }
+    "games-boreas": { "group": "games-gg", "url": "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-icebreaker-unlock-guide-full-boreas-walkthrough/", "date": "2026-12-29" },
+    "aquapado-tour": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/tour/", "date": "2027-01-01" },
+    "party-tour": { "group": "wiki", "url": "https://escapefromtarkov.party/en/guides/tour-quest-walkthrough/", "date": "2026-09-15", "note": "cites the wiki" },
+    "tarkovhelp-falling": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/falling-skies" },
+    "games-falling": { "group": "games-gg", "url": "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-falling-skies-guide-case-choice/", "date": "2026-12-12" },
+    "alucare-ticket": { "group": "alucare", "url": "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/le-ticket/" },
+    "tarkovhelp-ticket": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/the-ticket-prapor" },
+    "aquapado-ticket": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/the-ticket/", "date": "2027-01-01" },
+    "tarkovhelp-batya": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/batya" },
+    "tarkov101-batya": { "group": "wiki", "url": "https://tarkov101.com/batya", "date": "2026-12-08" },
+    "aquapado-batya": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/batya/", "date": "2027-01-01" },
+    "tarkovhelp-taah": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/they-are-already-here" },
+    "tarkovhead-taah": { "group": "tarkovhead", "url": "https://www.tarkovhead.com/en/quest/regular/they-are-already-here" },
+    "aquapado-taah": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/they-are-already-here/", "date": "2027-01-01" },
+    "tarkov101-bluefire": { "group": "wiki", "url": "https://tarkov101.com/blue-fire", "date": "2026-12-08" },
+    "aquapado-bluefire": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/blue-fire/", "date": "2027-01-01" },
+    "aquapado-unheard": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/the-unheard/", "date": "2027-01-01" },
+    "aquapado-witness": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/accidental-witness/", "date": "2027-01-01" },
+    "aquapado-labyrinth": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/the-labyrinth/", "date": "2027-01-01" },
+    "aquapado-boreas": { "group": "aquapado", "url": "https://tarkov.aquapado.com/guide/en/story/boreas/", "date": "2027-01-01" }
   },
 
   "chapters": [
@@ -54,7 +73,7 @@
       "steps": [
         { "id": "ground-zero", "text": "Get out of the opening raid on Ground Zero.", "map": "ground-zero", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
         { "id": "streets", "text": "Pay Therapist 250,000 roubles to open Streets of Tarkov.", "map": "streets-of-tarkov", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
-        { "id": "interchange", "text": "Get into Interchange and back out to open Skier and Customs.", "map": "interchange", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "interchange", "text": "Survive a raid on Interchange, or visit it three times, then tell Ragman what you found. That opens Skier and Customs.", "map": "interchange", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour", "aquapado-tour", "party-tour"], "confirmed": true },
         { "id": "customs", "text": "Bring Skier five building materials found in raid and get through Customs to open Mechanic and Factory.", "map": "customs", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
         { "id": "factory", "text": "Get through Factory and bring Mechanic weapons found in raid to open Woods.", "map": "factory", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
         { "id": "woods", "text": "Kill three targets on Woods and get out, which opens Shoreline and Peacekeeper.", "map": "woods", "sources": ["forge-tour", "tarkovhelp-tour"], "confirmed": true },
@@ -71,8 +90,8 @@
       "automatic": false,
       "requires": [ { "id": "tour", "when": "started" } ],
       "howToStart": {
-        "text": "While doing Tour, ask Mechanic about the plane that came down.",
-        "sources": ["wiki", "cpg-falling", "slayer-start", "blazingboost"],
+        "text": "Comes up while doing Tour: ask Mechanic about the plane that came down, or walk up to the wreck on Woods yourself.",
+        "sources": ["wiki", "cpg-falling", "slayer-start", "blazingboost", "tarkovhelp-falling", "games-falling"],
         "confirmed": true
       },
       "keys": [],
@@ -83,7 +102,7 @@
         { "id": "g-wagon", "text": "Take the flash drive from the G-Wagon on the Shoreline coast road near the Tunnel exit, and give it to Prapor.", "map": "shoreline", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
         { "id": "recorder", "text": "Recover the flight recorder from the wreck on Woods.", "map": "woods", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
         { "id": "stash", "text": "Stash the recorder in the ruined house on the small island off Shoreline. Do not hand it to a trader.", "map": "shoreline", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
-        { "id": "parts", "text": "Give Prapor two toolsets, three rechargeable batteries and five printed circuit boards, then wait a few hours.", "map": null, "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "parts", "text": "Give Prapor two toolsets, three rechargeable batteries and five printed circuit boards, all found in raid (crafted ones count), then wait a few hours.", "map": null, "sources": ["forge-falling", "cpg-falling", "games-falling", "tarkovhelp-falling"], "confirmed": true },
         { "id": "chairman", "text": "Collect the crew transcript and the second flash drive in the Chairman's House on Shoreline, and hand both to Prapor.", "map": "shoreline", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
         { "id": "case", "text": "Take the armoured case from behind the pilot's seat in the wreck.", "map": "woods", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
         { "id": "choice", "text": "Decide whether to keep the case or hand it to Prapor. This changes The Ticket.", "map": null, "sources": ["forge-falling", "cpg-falling"], "confirmed": true }
@@ -96,9 +115,9 @@
       "automatic": false,
       "requires": [ { "id": "falling-skies", "when": "done" } ],
       "howToStart": {
-        "text": "Follows Falling Skies. Build the Intelligence Center in your hideout; guides say Mr. Kerman then gets in touch through it. What exactly starts the chapter is not confirmed.",
-        "sources": ["wiki", "forge-ticket", "timesaver-ticket", "blazingboost"],
-        "confirmed": false
+        "text": "Follows Falling Skies: finish it, whether you keep the armoured case or hand it to Prapor. To talk to Mr. Kerman you need the Intelligence Center (level 1) in your hideout.",
+        "sources": ["alucare-ticket", "tarkovhelp-ticket", "forge-ticket", "aquapado-ticket"],
+        "confirmed": true
       },
       "keys": [
         { "item": "5c94bbff86f7747ee735c08f", "name": "TerraGroup Labs access keycard", "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true }
@@ -108,9 +127,9 @@
         { "id": "intel", "text": "Build the Intelligence Center (level 1).", "map": null, "sources": ["wiki", "forge-ticket", "blazingboost"], "confirmed": true },
         { "id": "kerman", "text": "Talk to Mr. Kerman on the Intelligence Center laptop, then wait a few hours for him to come back to you.", "map": null, "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
         { "id": "prapor", "text": "Ask Prapor, then tell Mr. Kerman what he said.", "map": null, "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
-        { "id": "camp", "text": "If Prapor has the case: find his people's camp on Lighthouse and read the note there.", "map": "lighthouse", "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
-        { "id": "lightkeeper", "text": "If Prapor has the case: win it back through Lightkeeper. This includes a yellow flare and kills in one raid on Interchange.", "map": "interchange", "sources": ["forge-ticket"], "confirmed": false },
-        { "id": "open", "text": "Get the experimental signal jammer in The Lab and open the case with it at the Workbench.", "map": "the-lab", "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
+        { "id": "camp", "text": "If Prapor has the case: find his people's camp on Lighthouse and read the note there.", "map": "lighthouse", "sources": ["forge-ticket", "timesaver-ticket", "aquapado-ticket"], "confirmed": true },
+        { "id": "lightkeeper", "text": "If Prapor has the case: win it back through Lightkeeper. This includes a yellow flare and kills in one raid on Interchange.", "map": "interchange", "sources": ["forge-ticket", "aquapado-ticket"], "confirmed": true },
+        { "id": "open", "text": "Get the experimental signal jammer in The Lab and open the case with it at the Workbench.", "map": "the-lab", "sources": ["forge-ticket", "timesaver-ticket", "aquapado-ticket"], "confirmed": true },
         { "id": "decide", "text": "Read the keycard manual and answer Mr. Kerman's offer. This decides which ending you head for.", "map": null, "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true }
       ]
     },
@@ -139,6 +158,7 @@
         { "id": "outposts", "text": "Search the two outposts on Interchange: Carousel inside the mall and Gnezdo outside it.", "map": "interchange", "sources": ["forge-batya", "cpg-batya", "slayer-batya"], "confirmed": true },
         { "id": "grave", "text": "Find Moreman's grave in the east of Woods, near the ZB-016 exit.", "map": "woods", "sources": ["forge-batya", "cpg-batya", "slayer-batya"], "confirmed": true },
         { "id": "radio", "text": "With the Intelligence Center at level 3, use its radio to contact the squad.", "map": null, "sources": ["forge-batya", "cpg-batya"], "confirmed": true },
+        { "id": "test", "text": "The squad's Voevoda then sets a test: Strength 15, Stress Resistance 10, Assault Rifles 10, Light Machine Guns 5, and, without dying, 4 PMCs and 15 targets of any kind.", "map": null, "sources": ["tarkovhelp-batya", "tarkov101-batya", "aquapado-batya"], "confirmed": true },
         { "id": "lightkeeper", "text": "Take the squad's belongings to Lightkeeper. You need an encoded DSP radio transmitter to get to him.", "map": "lighthouse", "sources": ["forge-batya", "cpg-batya"], "confirmed": true },
         { "id": "leads", "text": "Follow the last leads: the note about Prapor at the Lighthouse BEAR camp, and Lightkeeper's documents.", "map": "lighthouse", "sources": ["forge-batya", "tarkovhead-batya"], "confirmed": true }
       ]
@@ -150,8 +170,8 @@
       "automatic": false,
       "requires": [],
       "howToStart": {
-        "text": "Read the note about the Eye of the World. It lies in marked rooms on Customs and Reserve, at a cultist circle on Woods, or in the house on a small Shoreline island.",
-        "sources": ["wiki", "cpg-taah", "forge-taah"],
+        "text": "Read the note about the Eye of the World. It lies in marked rooms on Customs and Reserve, at a cultist circle on Woods, or in the house on a small Shoreline island. Killing a cultist starts it too.",
+        "sources": ["wiki", "cpg-taah", "forge-taah", "tarkovhelp-taah", "tarkovhead-taah"],
         "confirmed": true
       },
       "keys": [
@@ -180,7 +200,7 @@
         { "id": "tower", "text": "Take the programmer's note at the Shoreline radio tower and repair the tower with a toolset.", "map": "shoreline", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
         { "id": "pass", "text": "Restore the KORD pass at the Intelligence Center.", "map": null, "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
         { "id": "power-station", "text": "Take the restored pass to the basement of the Interchange power station.", "map": "interchange", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
-        { "id": "arrs", "text": "Go back to Interchange, reset the radio station, and take its flash drive to Mechanic.", "map": "interchange", "sources": ["cpg-taah"], "confirmed": false }
+        { "id": "arrs", "text": "Back on Interchange, restore the ARRS radio station to its backup settings, take the flash drive with the data and give it to Mechanic.", "map": "interchange", "sources": ["cpg-taah", "aquapado-taah"], "confirmed": true }
       ]
     },
 
@@ -191,7 +211,7 @@
       "requires": [],
       "howToStart": {
         "text": "Read an EMERCOM leaflet on Woods or Interchange, or the note by Item #1156 in The Labyrinth.",
-        "sources": ["wiki", "cpg-bluefire", "forge-bluefire"],
+        "sources": ["wiki", "cpg-bluefire", "forge-bluefire", "tarkov101-bluefire"],
         "confirmed": true
       },
       "keys": [
@@ -208,11 +228,11 @@
         { "id": "bluefire-labyrinth", "map": "the-labyrinth", "title": "Prototype weapon area", "text": "Read the note on the table by the prototype weapon. Getting in takes a Labrys access keycard; The Labyrinth chapter shows the way in.", "at": [-8, 1, 30], "radius": 10, "floor": "base", "anchor": "the zone of the task that locates the lab area with the prototype weapon", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true }
       ],
       "steps": [
-        { "id": "mechanic", "text": "Ask Mechanic about the EMP blast.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "mechanic", "text": "Ask Mechanic about the EMP blast.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire", "aquapado-bluefire"], "confirmed": true },
         { "id": "fragment", "text": "Take the device fragment on Streets, from the LexOs closed section or the marked room at Chekannaya 13, and give it to Mechanic.", "map": "streets-of-tarkov", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
-        { "id": "server", "text": "Plant the hacking device in a server room of The Lab.", "map": "the-lab", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "server", "text": "Plant the hacking device in a server room of The Lab.", "map": "the-lab", "sources": ["cpg-bluefire", "forge-bluefire", "aquapado-bluefire"], "confirmed": true },
         { "id": "choice", "text": "Decide whether to keep the fragment or hand it over for money.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
-        { "id": "lead", "text": "Find a note on Item #1156 in the Ground Zero science office, the Lighthouse blue chalet or The Lab.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "lead", "text": "Find a note on Item #1156 in the Ground Zero science office, the Lighthouse blue chalet or The Lab.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire", "aquapado-bluefire"], "confirmed": true },
         { "id": "tapes", "text": "Listen to the three tapes at the post office on Streets.", "map": "streets-of-tarkov", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
         { "id": "car", "text": "Open the post office car (its key lies by a back wheel) and read the Item #1156 papers inside.", "map": "streets-of-tarkov", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true }
       ]
@@ -239,7 +259,7 @@
         { "id": "unheard-ground-zero", "map": "ground-zero", "title": "Science office in the TerraGroup building", "text": "On Ground Zero for level 21 and up, open office 4 on the second floor (TerraGroup science office key).", "at": [-18, 31, 59], "radius": 8, "floor": "2nd Floor", "anchor": "the door the TerraGroup science office key opens", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true }
       ],
       "steps": [
-        { "id": "lab-documents", "text": "Collect TerraGroup documents in The Lab.", "map": "the-lab", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "lab-documents", "text": "Collect TerraGroup documents in The Lab.", "map": "the-lab", "sources": ["cpg-unheard", "forge-unheard", "aquapado-unheard"], "confirmed": true },
         { "id": "factory-log", "text": "Take the transport log on Factory.", "map": "factory", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
         { "id": "hard-drive", "text": "Take the hard drive from the car near LexOs on Streets and print its contents at the Intelligence Center.", "map": "streets-of-tarkov", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
         { "id": "storage", "text": "Open the TerraGroup storage room under Factory and take the two reports inside.", "map": "factory", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
@@ -276,7 +296,7 @@
         { "id": "mailbox", "text": "Check the mailbox at Anastasia's building, Chekannaya 13 on Streets.", "map": "streets-of-tarkov", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
         { "id": "bicycle", "text": "Read the envelope by the bicycle next to the two-storey dorms.", "map": "customs", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
         { "id": "bunkhouse", "text": "Open Reshala's bunkhouse and read the notes inside.", "map": "customs", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
-        { "id": "tape", "text": "Take the audio tape from house 3 in the West Village on Shoreline and listen to it.", "map": "shoreline", "sources": ["cpg-witness", "forge-witness"], "confirmed": true }
+        { "id": "tape", "text": "Take the audio tape from house 3 in the West Village on Shoreline and listen to it.", "map": "shoreline", "sources": ["cpg-witness", "forge-witness", "aquapado-witness"], "confirmed": true }
       ]
     },
 
@@ -299,11 +319,11 @@
         { "id": "labyrinth-shoreline", "map": "shoreline", "title": "Basement door in the west wing", "text": "Go down to the basement of the west wing and open the door with the Knossos LLC facility key.", "at": [-196, -8, -81], "radius": 8, "floor": "Underground", "anchor": "the transit to The Labyrinth and the door the Knossos LLC facility key opens", "sources": ["wiki", "slayer-start", "cpg-labyrinth", "forge-labyrinth"], "confirmed": true }
       ],
       "steps": [
-        { "id": "jaeger", "text": "Ask Jaeger about the underground facility.", "map": null, "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
-        { "id": "keycards", "text": "Wait half a day to a day, and Jaeger sends two Labrys keycards.", "map": null, "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "jaeger", "text": "Ask Jaeger about the underground facility.", "map": null, "sources": ["cpg-labyrinth", "forge-labyrinth", "aquapado-labyrinth"], "confirmed": true },
+        { "id": "keycards", "text": "Wait half a day to a day, and Jaeger sends two Labrys keycards.", "map": null, "sources": ["cpg-labyrinth", "forge-labyrinth", "aquapado-labyrinth"], "confirmed": true },
         { "id": "enter", "text": "Go in through the basement door with a keycard.", "map": "shoreline", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
         { "id": "squad", "text": "Look for the missing BEAR squad: their orders, the prototype weapon area and the torture room.", "map": "the-labyrinth", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
-        { "id": "tape", "text": "Read the staff notes, listen to the tape in the observation room and take it to Jaeger.", "map": "the-labyrinth", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "tape", "text": "Read the staff notes, listen to the tape in the observation room and take it to Jaeger.", "map": "the-labyrinth", "sources": ["cpg-labyrinth", "forge-labyrinth", "aquapado-labyrinth"], "confirmed": true },
         { "id": "report", "text": "Read the research report at the drain outlet by the Shoreline pier.", "map": "shoreline", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true }
       ]
     },
@@ -314,7 +334,7 @@
       "automatic": false,
       "requires": [],
       "howToStart": {
-        "text": "Pick up a Paradigm Shipping poster in a raid (one guide says you must get out with it), or check the distress signal on the radio once the Intelligence Center is at level 3. Guides name Ground Zero, Customs and Lighthouse for the posters; the map data also has spawn points for them on Streets and The Lab. One guide says Falling Skies and BTR Driver tasks have to be done first; that is not confirmed.",
+        "text": "Pick up a Paradigm Shipping poster in a raid (one guide says you must get out with it), or check the distress signal on the radio once the Intelligence Center is at level 3. Guides name Ground Zero, Customs and Lighthouse for the posters; the map data also has spawn points for them on Streets and The Lab.",
         "sources": ["wiki", "forge-boreas", "games-boreas", "lfcarry", "mapdata"],
         "confirmed": true
       },
@@ -326,7 +346,7 @@
         { "id": "directive", "text": "Read the Paradigm Shipping directive in a warehouse by the Lighthouse freight yard.", "map": "lighthouse", "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
         { "id": "passage", "text": "Arrange the trip with the BTR driver and Prapor. What they ask depends on your earlier choices.", "map": null, "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
         { "id": "hovercraft", "text": "Board the smugglers' hovercraft at the Shoreline pier to reach the icebreaker.", "map": "shoreline", "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
-        { "id": "aboard", "text": "Aboard, reach the scientist and work up through the ship to the captain.", "map": "icebreaker", "sources": ["forge-boreas"], "confirmed": false },
+        { "id": "aboard", "text": "Aboard, find the surviving scientist and work up through the ship to rescue the captain.", "map": "icebreaker", "sources": ["forge-boreas", "aquapado-boreas"], "confirmed": true },
         { "id": "leave", "text": "To leave, bring 2,500 euros and a green flare for the helipad.", "map": "icebreaker", "sources": ["forge-boreas", "games-boreas"], "confirmed": true }
       ]
     }

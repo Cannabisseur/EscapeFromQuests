@@ -329,7 +329,8 @@ public sealed class PinBuilder
         Bottom = position.Bottom,
         Outline = position.Outline,
         Title = quest.Name,
-        Subtitle = objective.Optional ? objective.Text + " (optional)" : objective.Text,
+        Subtitle = (objective.Optional ? objective.Text + " (optional)" : objective.Text)
+            + (position.Radius is { } radius ? $" · Placed by hand, within about {radius:0} m" : ""),
         QuestId = quest.Id,
         ObjectiveId = objective.Id,
         ObjectiveType = objective.Type,

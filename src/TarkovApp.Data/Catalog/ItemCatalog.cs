@@ -4,7 +4,11 @@ using TarkovApp.Data.Payloads;
 
 namespace TarkovApp.Data;
 
-public sealed record ItemInfo(string Id, string Name, string ShortName, string? IconUrl);
+public sealed record ItemInfo(string Id, string Name, string ShortName, string? IconUrl)
+{
+    /// <summary>The handbook groups the item is in, by name, the nearest first; empty where the data has none.</summary>
+    public IReadOnlyList<string> Groups { get; init; } = [];
+}
 
 /// <summary>A station. <paramref name="StartLevel"/> is what every character has from the start.</summary>
 public sealed record HideoutStation(
@@ -27,6 +31,9 @@ public sealed class ItemCatalog
 
     public ItemInfo? Find(string id) => _items.GetValueOrDefault(id);
 
+    /// <summary>The handbook groups of an item, the nearest first.</summary>
+    public IReadOnlyList<string> GroupsOf(string id) => Find(id)?.Groups ?? [];
+
     /// <summary>The contract's Item for an id. Never null: an unknown id gives "Unknown item".</summary>
     public Item Get(string id, int count = 1, bool foundInRaid = false) =>
         Find(id) is { } info
@@ -44,7 +51,10 @@ public sealed class ItemCatalog
             {
                 var name = Words.Find(english, item.Name) ?? Words.Prettify(item.NormalizedName);
                 catalog._items[id] = new ItemInfo(
-                    id, name, Words.Find(english, item.ShortName) ?? name, UrlPolicy.Image(item.IconLink));
+                    id, name, Words.Find(english, item.ShortName) ?? name, UrlPolicy.Image(item.IconLink))
+                {
+                    Groups = [.. (item.HandbookCategories ?? []).Select(group => Words.Find(english, group)).OfType<string>()],
+                };
             }
         }
 

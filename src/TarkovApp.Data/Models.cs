@@ -56,8 +56,22 @@ public sealed record Quest
     public int Experience { get; init; }
     public bool Restartable { get; init; }
 
+    /// <summary>
+    /// "pvp-season", "regular" or "pve" for a quest the mode's own list lacks, taken from that one's; otherwise null.
+    /// </summary>
+    public string? OtherMode { get; init; }
+
+    /// <summary>Probably no longer in the game (removed-quests.json), unless something says it is active.</summary>
+    public bool Removed { get; init; }
+
     /// <summary>Quests whose completion fails this one: the two sides of a branch.</summary>
     public IReadOnlyList<string> FailsWhenComplete { get; init; } = [];
+
+    /// <summary>What makes the quest fail, in plain words.</summary>
+    public IReadOnlyList<string> Fails { get; init; } = [];
+
+    /// <summary>Names of quests lost by finishing this one, besides those that say "only one of".</summary>
+    public IReadOnlyList<string> Closes { get; init; } = [];
 }
 
 public sealed record MapKeys(string Map, IReadOnlyList<string> KeyIds);
@@ -106,6 +120,12 @@ public sealed record Objective
 
     /// <summary>Short description of the conditions, for the list of objectives without a position.</summary>
     public string? Conditions { get; init; }
+
+    /// <summary>What decides whether the step counts, besides its text.</summary>
+    public IReadOnlyList<Condition> Checks { get; init; } = [];
+
+    /// <summary>What a weapon build asks for; null for every other objective.</summary>
+    public WeaponBuild? Build { get; init; }
 }
 
 public sealed record ObjectivePosition(
@@ -115,7 +135,8 @@ public sealed record ObjectivePosition(
     double Z,
     double? Top = null,
     double? Bottom = null,
-    IReadOnlyList<PinPoint>? Outline = null);
+    IReadOnlyList<PinPoint>? Outline = null,
+    double? Radius = null); // set when placed by hand (corrections.json): within this many metres
 
 /// <summary>A reward for finishing a quest, as the contract's { kind, text, item }.</summary>
 public sealed record Reward(string Kind, string Text, Item? Item = null);
@@ -123,7 +144,7 @@ public sealed record Reward(string Kind, string Text, Item? Item = null);
 /// <summary>A condition that unlocks a quest. Turn it into the contract's requirement with <see cref="Requirements"/>.</summary>
 public sealed record UnlockRule
 {
-    /// <summary>level, quest, loyalty, standing, questCount, dialogue, faction or delay.</summary>
+    /// <summary>level, quest, loyalty, standing, questCount, dialogue, faction, delay or other.</summary>
     public required string Kind { get; init; }
 
     public required string Text { get; init; }
@@ -131,6 +152,9 @@ public sealed record UnlockRule
 
     /// <summary>For quest rules: the states of the earlier quest that count ("complete", "active", "failed").</summary>
     public IReadOnlyList<string> Statuses { get; init; } = [];
+
+    /// <summary>For questCount rules: the quests that count, empty when the data does not list them.</summary>
+    public IReadOnlyList<string> Counted { get; init; } = [];
 
     public string? TraderId { get; init; }
     public string Compare { get; init; } = ">=";

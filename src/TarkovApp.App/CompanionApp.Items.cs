@@ -100,7 +100,7 @@ public sealed partial class CompanionApp
         var data = await DataAsync(cancellationToken).ConfigureAwait(false);
         lock (_state)
         {
-            var log = QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual);
+            var log = LogFor(data);
             var stash = Stash.For(_store.LoadOwned(), log.Mode, log.Account, log.ResetAt);
             return new Player(data, log, View(data), stash);
         }
@@ -109,7 +109,11 @@ public sealed partial class CompanionApp
     private static NeededItems Needed(Player player, NeededScope scope)
     {
         var input = player.View.NeededInput(station => player.Stash.Hideout.TryGetValue(station, out var level) ? level : null);
-        var lists = NeededBuilder.Build(player.Data.Quests.All, player.Data.Items.Hideout, input, scope);
+        // a quest borrowed from another mode counts only for who has it, one probably gone only while active
+        var quests = player.Data.Quests.All.Where(q =>
+            (q.OtherMode is null || player.Log.Quests.ContainsKey(q.Id))
+            && (!q.Removed || player.Log.Quests.GetValueOrDefault(q.Id)?.Status == QuestStatus.Active));
+        var lists = NeededBuilder.Build(quests, player.Data.Items.Hideout, input, scope);
 
         IReadOnlyList<NeededItem> WithOwned(IReadOnlyList<NeededRow> rows) =>
             [.. rows.Select(row =>

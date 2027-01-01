@@ -25,7 +25,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Guides\tips.json" LogicalName="guide-tips.json" />
+    <!-- every tip file of the folder (GuideTips.cs) -->
+    <EmbeddedResource Include="Guides\tips\*.json" LogicalName="guide-tips.%(Filename)%(Extension)" />
+    <!-- quests the data does not have yet (ExtraQuests.cs) -->
+    <EmbeddedResource Include="Guides\extra-quests.json" LogicalName="extra-quests.json" />
   </ItemGroup>
 
 </Project>

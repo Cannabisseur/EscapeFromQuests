@@ -296,7 +296,7 @@ export function createMapsScreen(app) {
   async function showQuest(questId, objectiveId, spot = null) {
     const map = ui.map;
     let pins = await pinsOf(questId, objectiveId);
-    const at = spot ? await spotPins(app, pins, { questId, objectiveId, spot }) : null;
+    const at = spot ? await spotPins(app, pins, { questId, objectiveId, spot }, ui.detail?.pins) : null;
     if (map !== ui.map) return;
     ui.extra = at?.extra ?? null;
     pins = at?.pins ?? pins;

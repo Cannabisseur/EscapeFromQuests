@@ -24,6 +24,24 @@ public sealed record Guide(
 
     /// <summary>Tips on the quest as a whole.</summary>
     public IReadOnlyList<Tip> Tips { get; init; } = [];
+
+    /// <summary>What makes the quest fail, in plain words; quests that exclude each other are named.</summary>
+    public IReadOnlyList<string> Fails { get; init; } = [];
+
+    /// <summary>Quests that finishing this one fails, beyond those already named in <see cref="Fails"/>.</summary>
+    public IReadOnlyList<string> Closes { get; init; } = [];
+
+    /// <summary>What opens the quest besides other quests and levels: talking to a trader, a wait.</summary>
+    public IReadOnlyList<string> Unlock { get; init; } = [];
+
+    /// <summary>It can be taken again after failing.</summary>
+    public bool Restartable { get; init; }
+
+    /// <summary>"pvp-season", "regular" or "pve" for a quest taken from that mode's data; otherwise null.</summary>
+    public string? OtherMode { get; init; }
+
+    /// <summary>The quest is probably no longer in the game.</summary>
+    public bool Removed { get; init; }
 }
 
 public sealed record GuideStep
@@ -53,14 +71,27 @@ public sealed record GuideStep
     /// <summary>One key of each group is needed.</summary>
     public IReadOnlyList<IReadOnlyList<Item>> KeyGroups { get; init; } = [];
 
-    /// <summary>"data", or "screenshot" for a step read from a Tasks screenshot.</summary>
+    /// <summary>What decides whether the step counts, beyond what its text says.</summary>
+    public IReadOnlyList<Condition> Conditions { get; init; } = [];
+
+    /// <summary>For a weapon build: what the modded weapon must have and reach.</summary>
+    public WeaponBuild? Build { get; init; }
+
+    /// <summary>
+    /// "data", "screenshot" for a step read from a Tasks screenshot, or "guides" for a quest the data does
+    /// not have yet.
+    /// </summary>
     public string Source { get; init; } = GuideSource.Data;
+
+    /// <summary>For a step from guides: two that do not copy each other say so. Otherwise null.</summary>
+    public bool? Confirmed { get; init; }
 }
 
 internal static class GuideSource
 {
     public const string Data = "data";
     public const string Screenshot = "screenshot";
+    public const string Guides = "guides";
 }
 
 /// <summary>A place of a step. <paramref name="Id"/> is set for a spot the player saved.</summary>

@@ -82,11 +82,12 @@ public sealed class StoryDataTests
     }
 
     [Fact]
-    public void The_trigger_of_The_Ticket_stays_unconfirmed()
+    public void The_Ticket_starts_through_Mr_Kerman_after_Falling_Skies()
     {
         var ticket = Book.Find("the-ticket")!;
-        Assert.False(ticket.HowToStart.Confirmed);
-        Assert.Contains("not confirmed", ticket.HowToStart.Text);
+        Assert.Equal(["falling-skies done"], ticket.Requires.Select(need => need.Id + " " + need.When));
+        Assert.True(ticket.HowToStart.Confirmed);
+        Assert.Contains("Mr. Kerman", ticket.HowToStart.Text);
     }
 
     [Fact]

@@ -8,19 +8,22 @@ import { STATUS_ICON, STATUS_WORD, roman, typeKey } from '../format.js';
 import { icon } from '../icons.js';
 import { recall, remember } from '../app.js';
 import { go, href } from '../router.js';
+import { countedQuests } from '../ui/before.js';
 import { emptyState, errorState, loadingState } from '../ui/states.js';
 import { itemTile, rewardTile } from '../ui/items.js';
-import { questName } from './quest-detail.js';
+import { SET_ASIDE, isSetAside, questName } from './quest-detail.js';
 import { createGuideView } from '../guide/view.js';
 
-const GROUPS = [
+const STATUSES = [
   ['active', 'Active'],
   ['available', 'Available'],
   ['locked', 'Locked'],
   ['complete', 'Completed'],
   ['failed', 'Failed'],
 ];
-const STATUS_FILTERS = [['', 'All statuses'], ['open', 'Active or available'], ...GROUPS];
+const GROUPS = [...STATUSES, ['notSeen', 'Not in your logs']];
+// shorter words for the filter, so that they fit its box in a small window
+const STATUS_FILTERS = [['', 'All statuses'], ['open', 'Active or available'], ...STATUSES, ['notSeen', 'Not in logs']];
 const ANY_LOCATION = '*';
 const REFUSED = 'That link leaves the wiki, so it was not opened.';
 const DIALOGS = 'dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"]';
@@ -39,6 +42,7 @@ export function createWikiScreen(app) {
     filters: recall('wiki-filters', { trader: '', map: '', status: '' }),
     closed: recall('wiki-header-closed', false),
     selected: null, // quest id
+    asideOpen: false, // the group of quests probably gone from the game
     asked: null, // a quest asked for before the list was there
     askedTab: null, // ... and the tab it was asked for with
     tab: 'guide', // or 'wiki'
@@ -47,6 +51,7 @@ export function createWikiScreen(app) {
     view: null, // the last wiki.changed
     note: '',
     details: new Map(), // id -> { data } | { error }
+    replaced: new Map(), // "guide:" id -> the quest that has taken the place of that entry
   };
 
   /* ---- the list ---------------------------------------------------------------------------- */
@@ -190,9 +195,11 @@ export function createWikiScreen(app) {
     const token = ++loadToken;
     if (!quiet) { ui.rows = null; ui.error = null; renderList(); }
     try {
-      const rows = await app.call('quests.list');
+      // the player's quests, and those only player guides know: these are listed here and nowhere else
+      const [rows, guides] = await Promise.all([app.call('quests.list'), app.call('quests.notSeen')]);
       if (token !== loadToken) return;
-      ui.rows = rows;
+      ui.rows = [...rows, ...guides.quests];
+      ui.replaced = new Map(guides.replaced.map(entry => [entry.id, entry.questId]));
       ui.error = null;
     } catch (error) {
       if (token !== loadToken) return;
@@ -200,7 +207,15 @@ export function createWikiScreen(app) {
       else app.toast(`Could not refresh the quests: ${error.message}`, { kind: 'error' });
     }
     ui.loaded = ui.rows !== null;
-    if (ui.selected && ui.rows && !rowById(ui.selected)) clearSelection();
+    if (ui.selected && ui.rows && !rowById(ui.selected)) {
+      // a quest from the guides that has since turned up in the logs: on to that one
+      const next = ui.replaced.get(ui.selected);
+      if (next) {
+        ui.asked = next;
+        ui.askedTab = ui.tab;
+      }
+      clearSelection();
+    }
     renderList();
     renderHead();
     renderPage();
@@ -238,7 +253,8 @@ export function createWikiScreen(app) {
 
   function mark(id) {
     ui.selected = id;
-    history.replaceState(null, '', href('wiki', id));
+    // a quest can join while another screen is on show, and the address is that screen's then
+    if (ui.active) history.replaceState(null, '', href('wiki', id));
     renderList();
     list.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
   }
@@ -247,6 +263,7 @@ export function createWikiScreen(app) {
   async function choose(id, tab) {
     ui.asked = null;
     ui.askedTab = null;
+    id = ui.replaced.get(id) ?? id; // an old link to a quest from the guides
     if (!rowById(id)) {
       app.toast('That quest is not in the list for this mode.', { kind: 'error' });
       return;
@@ -287,7 +304,7 @@ export function createWikiScreen(app) {
     const row = ui.selected ? rowById(ui.selected) : null;
     const onGuide = Boolean(row) && ui.tab === 'guide';
     page.hidden = onGuide;
-    if (onGuide) guide.show(row.id);
+    if (onGuide) guide.show(row.id, row.status);
     else if (row) guide.hide();
     else guide.clear();
   }
@@ -310,7 +327,8 @@ export function createWikiScreen(app) {
   // The player went to another quest's page inside the wiki: the list and the data follow.
   async function follow(ids) {
     const found = ids.map(rowById).filter(Boolean);
-    const next = found.find(row => row.status === 'active') ?? found.find(row => row.status === 'available') ?? found[0];
+    const next = found.find(row => row.status === 'active') ?? found.find(row => row.status === 'available')
+      ?? found.find(row => !isSetAside(row)) ?? found[0];
     if (!next) return;
     mark(next.id);
     await detailFor(next.id);
@@ -328,8 +346,10 @@ export function createWikiScreen(app) {
     element.value = entries.some(([key]) => key === value) ? value : '';
   }
 
-  function matches(row) {
-    const { trader, map, status } = ui.filters;
+  // `anyStatus` for the quests set aside: they stand apart whatever status is picked.
+  function matches(row, { anyStatus = false } = {}) {
+    const { trader, map } = ui.filters;
+    const status = anyStatus ? '' : ui.filters.status;
     if (trader && row.trader.name !== trader) return false;
     if (map === ANY_LOCATION ? row.maps.length : map && !row.maps.some(m => m.map === map)) return false;
     if (status === 'open' ? !['active', 'available'].includes(row.status) : status && row.status !== status) return false;
@@ -371,9 +391,11 @@ export function createWikiScreen(app) {
       return;
     }
     // the open quest stays listed whatever the filters say
-    const found = rows.filter(row => row.id === ui.selected || matches(row));
-    count.textContent = found.length === rows.length ? `${rows.length} quests` : `${found.length} of ${rows.length} quests`;
-    if (!found.length) {
+    const listed = rows.filter(row => !isSetAside(row));
+    const found = listed.filter(row => row.id === ui.selected || matches(row));
+    const aside = rows.filter(row => isSetAside(row) && (row.id === ui.selected || matches(row, { anyStatus: true })));
+    count.textContent = found.length === listed.length ? `${listed.length} quests` : `${found.length} of ${listed.length} quests`;
+    if (!found.length && !aside.length) {
       fill(list, emptyState(rows.length
         ? { iconName: 'search', title: 'Nothing matches', actions: [h('button', { type: 'button', class: 'btn', onclick: showAll }, 'Show all')] }
         : { iconName: 'quests', title: 'No quests yet', text: 'No quests are known for this mode.' }));
@@ -384,9 +406,17 @@ export function createWikiScreen(app) {
       return group.length
         ? h('section', { class: 'wiki-group' }, h('h2', null, `${label} (${group.length})`), h('ul', null, group.map(entry)))
         : null;
-    }));
+    }), aside.length ? asideGroup(aside) : null);
     list.scrollTop = top;
     if (focused) list.querySelector(`[data-id="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function asideGroup(aside) {
+    const group = h('details', { class: 'wiki-group wiki-aside', open: ui.asideOpen || aside.some(row => row.id === ui.selected) },
+      h('summary', null, `${SET_ASIDE} (${aside.length})`),
+      h('ul', null, [...aside].sort(byName).map(entry)));
+    group.addEventListener('toggle', () => { ui.asideOpen = group.open; });
+    return group;
   }
 
   function showAll() {
@@ -401,7 +431,7 @@ export function createWikiScreen(app) {
   function onListKeys(event) {
     const button = event.target.closest('.wiki-quest');
     if (!button || !['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
-    const all = [...list.querySelectorAll('.wiki-quest')];
+    const all = [...list.querySelectorAll('.wiki-quest')].filter(b => !b.closest('details:not([open])'));
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? all.length - 1
       : all.indexOf(button) + (event.key === 'ArrowDown' ? 1 : -1);
     if (next < 0) search.focus();
@@ -420,7 +450,11 @@ export function createWikiScreen(app) {
   // Three stacks: how the quest hangs together, what to do, and what it needs and gives. The guide
   // has its own steps and needs, so under it come only the other quests and the rewards.
   function facts(row, detail, { forGuide = false } = {}) {
-    const needs = detail.requirements.filter(r => r.kind !== 'level' && r.kind !== 'loyalty');
+    // the guide of a quest not started says at its top what it takes to get it
+    const atTop = forGuide && (row.status === 'locked' || row.status === 'available');
+    const fromGuides = row.status === 'notSeen'; // its line is what the guides say, not all there may be
+    const needs = detail.requirements.filter(r => r.kind !== 'level' && r.kind !== 'loyalty'
+      && !(atTop && !r.counted?.length && ['standing', 'questCount', 'dialogue', 'delay', 'other'].includes(r.kind)));
     const keys = detail.requiredKeys ?? [];
     const rewards = detail.rewards ?? [];
     const unlocks = detail.unlocks ?? [];
@@ -429,12 +463,12 @@ export function createWikiScreen(app) {
         ? h('ul', { class: 'wiki-needs' }, needs.map(need => {
           const [markName, word, cls] = need.met === true ? ['check', 'met', 'met']
             : need.met === false ? ['cross', 'not met', 'unmet'] : ['question', 'the app cannot check this', 'unknown'];
-          return h('li', { class: cls }, icon(markName, { title: word }), need.questId ? questLink(need.questId, need.text) : h('span', null, need.text));
+          return h('li', { class: cls }, icon(markName, { title: word }), need.questId ? questLink(need.questId, need.text) : h('span', null, need.text, countedQuests(need, questLink)));
         }))
-        : h('p', { class: 'hint' }, 'No earlier quest is needed.')),
+        : h('p', { class: 'hint' }, fromGuides ? 'No earlier quest is listed.' : 'No earlier quest is needed.')),
       block('Unlocks', unlocks.length
         ? h('ul', { class: 'wiki-unlocks' }, unlocks.map(quest => h('li', null, questLink(quest.id, quest.name))))
-        : h('p', { class: 'hint' }, 'No quest needs this one.')),
+        : h('p', { class: 'hint' }, fromGuides ? 'No later quest is listed.' : 'No quest needs this one.')),
     ];
     const tasks = block('Objectives', detail.objectives.length
       ? h('ul', { class: 'wiki-objectives' }, detail.objectives.map(objective => h('li', { class: objective.done ? 'done' : '' },
@@ -455,6 +489,7 @@ export function createWikiScreen(app) {
     const row = ui.selected ? rowById(ui.selected) : null;
     head.hidden = !row;
     if (!row) return;
+    const unseen = row.status === 'notSeen'; // no pins of it on any map, and nothing kept of it
     const entryFor = ui.details.get(row.id);
     const detail = entryFor?.data;
     const pins = new Set(detail?.objectives.filter(o => o.pinIds.length).flatMap(o => o.maps) ?? []);
@@ -484,9 +519,9 @@ export function createWikiScreen(app) {
         h('div', { class: 'wiki-actions' },
           row.maps.map(map => h('button', {
             type: 'button', class: `btn small${pins.has(map.map) ? ' primary' : ''}`, dataset: { focus: `map:${map.map}` },
-            title: `Show this quest on the ${map.name} map`,
-            onclick: () => go('maps', map.map, { quest: row.id }),
-          }, icon('maps'), `Show on ${map.name}`)),
+            title: unseen ? `Open the ${map.name} map` : `Show this quest on the ${map.name} map`,
+            onclick: () => go('maps', map.map, unseen ? undefined : { quest: row.id }),
+          }, icon('maps'), unseen ? `Open ${map.name} map` : `Show on ${map.name}`)),
           row.known && ui.tab === 'wiki' ? toggle : null)),
       tabs(),
       row.known && !ui.closed && ui.tab === 'wiki'
@@ -494,7 +529,7 @@ export function createWikiScreen(app) {
           : entryFor?.error ? errorState('Could not load this quest', entryFor.error, async () => { await loadDetail(row.id); choose(row.id); })
             : h('p', { class: 'hint', role: 'status' }, 'Loading…'))
         : null);
-    guide.setFooter(detail && row.known ? facts(row, detail, { forGuide: true }) : null);
+    guide.setFooter(detail && (row.known || unseen) ? facts(row, detail, { forGuide: true }) : null);
     if (scrolled) head.querySelector('.wiki-facts')?.scrollTo(0, scrolled);
     if (focused) head.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }

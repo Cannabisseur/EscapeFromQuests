@@ -1,0 +1,509 @@
+{
+  "corrections": [
+    {
+      "quest": "675c1cf4a757ddd00404f0a3",
+      "name": "Work Smarter",
+      "objective": "675c1cf4a757ddd00404f0a6",
+      "field": "maps",
+      "expected": [
+        "customs",
+        "end-of-the-line",
+        "the-labyrinth"
+      ],
+      "value": [
+        "customs"
+      ],
+      "reason": "The step is the secret exit on Customs. The data also pins the secret exits of The Labyrinth and End of the Line, which use the same trigger name; guides send you to Smugglers' Boat or Smugglers' Bunker on Customs.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/work-smarter/",
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "64f5deac39e45b527a7c4232",
+      "name": "Job for a Patriot",
+      "objective": "64f5deac39e45b527a7c4235",
+      "field": "text",
+      "expected": "Eliminate 20 PMCs with AK-12 with the proprietary suppressor and PS-320 scope on Lighthouse, Customs, or Reserve",
+      "value": "Eliminate 10 PMCs with AK-12 with the proprietary suppressor and PS-320 scope on Lighthouse, Customs, or Reserve",
+      "reason": "The step counts to 10 (the data's own count and current guides); the text still says 20.",
+      "sources": [
+        "https://tarkovforge.com/task-guide/job-for-a-patriot",
+        "https://ka-chanblog.com/job-for-a-patriot/"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "name": "Beneath The Streets",
+      "objective": "66aba85403e0ee3101042878",
+      "field": "maps",
+      "expected": [],
+      "value": [
+        "streets-of-tarkov"
+      ],
+      "reason": "The step names Streets of Tarkov, the data no map.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "name": "Beneath The Streets",
+      "objective": "66aba85403e0ee3101042878",
+      "field": "places",
+      "expected": [],
+      "value": [
+        {
+          "map": "streets-of-tarkov",
+          "x": 209.52,
+          "y": -7.38,
+          "z": 82.4,
+          "radius": 10
+        }
+      ],
+      "reason": "The passage is the underground way to The Lab by Klimova 16A, where the maps data has the Streets to Lab transit.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "name": "Beneath The Streets",
+      "objective": "66aba85403e0ee310104287a",
+      "field": "exit",
+      "expected": null,
+      "value": "STR_TRANSIT_5",
+      "reason": "The step is the transit \"Use the transit from Streets of Tarkov to The Lab (In one raid)\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6834233fecd5cf3a440d855b",
+      "name": "Against the Conscience - Part 1 [PVE ZONE]",
+      "objective": "6834233fecd5cf3a440d8567",
+      "field": "maps",
+      "expected": [],
+      "value": [
+        "shoreline"
+      ],
+      "reason": "The step names Shoreline, the data no map.",
+      "sources": [
+        "https://tarkovforge.com/task-guide/against-the-conscience-part-1-pvp-zone"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6391d9144b15ca31f76bc323",
+      "name": "Make Amends",
+      "objective": "63ab6a89e842787ad2135719",
+      "field": "places",
+      "expected": [],
+      "value": [
+        {
+          "map": "lighthouse",
+          "x": 442.23,
+          "y": 24.11,
+          "z": 460.69,
+          "top": 29.97,
+          "bottom": 18.26,
+          "outline": [
+            {
+              "x": 429.81,
+              "z": 447.88
+            },
+            {
+              "x": 429.81,
+              "z": 473.5
+            },
+            {
+              "x": 454.66,
+              "z": 473.5
+            },
+            {
+              "x": 454.66,
+              "z": 447.88
+            }
+          ],
+          "radius": 18
+        }
+      ],
+      "reason": "The other branch of Make Amends has the same step with a place at the Lighthouse building; this one has none.",
+      "sources": [
+        "https://json.tarkov.dev/pve/tasks"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6089736efa70fc097863b8f6",
+      "name": "Back Door",
+      "objective": "608a94ae1a66564e74191fc6",
+      "field": "exit",
+      "expected": null,
+      "value": "EXFIL_Bunker_D2",
+      "reason": "The secret exit of this quest is D-2, the bunker exit the step before it asks you to find; the data names none.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/back-door/",
+        "https://tarkov.help/en/quest/back-door"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "66aa74571e5e199ecd094f18",
+      "name": "Secrets of Polikhim",
+      "objective": "66aa74571e5e199ecd094f1b",
+      "field": "exit",
+      "expected": null,
+      "value": "tr_customs_factory",
+      "reason": "The step is the transit \"Use the transit from Customs to Factory (In one raid)\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "66ab970848ddbe9d4a0c49a8",
+      "name": "Special Comms",
+      "objective": "66ab970848ddbe9d4a0c49ab",
+      "field": "exit",
+      "expected": null,
+      "value": "WOO_TRANSIT_16",
+      "reason": "The step is the transit \"Use the transit from Woods to Reserve\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "66ab9da7eb102b9bcd08591c",
+      "name": "Forester's Duty",
+      "objective": "66ab9da7eb102b9bcd08591f",
+      "field": "exit",
+      "expected": null,
+      "value": "tr_lighthouse_shoreline",
+      "reason": "The step is the transit \"Use the transit from Lighthouse to Shoreline (In one raid)\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "673f6027352b4da8e00322d2",
+      "name": "Inevitable Response",
+      "objective": "67499a4f03b8295863172dea",
+      "field": "exit",
+      "expected": null,
+      "value": "WOO_TRANSIT_16",
+      "reason": "The step is the transit \"Use the transit from Woods to Reserve\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6744af0969a58fceba101fed",
+      "name": "The Price of Independence",
+      "objective": "6745c8ee54d6972417ad7bad",
+      "field": "exit",
+      "expected": null,
+      "value": "tr_customs_reserve",
+      "reason": "The step is the transit \"Use the transit from Customs to Reserve\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6744af0969a58fceba101fed",
+      "name": "The Price of Independence",
+      "objective": "6745c90842db81af412eae97",
+      "field": "exit",
+      "expected": null,
+      "value": "REZ_TRANSIT_19",
+      "reason": "The step is the transit \"Use the transit from Reserve to Woods\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6744af0969a58fceba101fed",
+      "name": "The Price of Independence",
+      "objective": "6745c9623d362cd373b1de93",
+      "field": "exit",
+      "expected": null,
+      "value": "WOO_TRANSIT_17",
+      "reason": "The step is the transit \"Use the transit from Woods to Lighthouse\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6745cbee909d2013670a4a55",
+      "name": "The Price of Independence",
+      "objective": "6745cbee909d2013670a4a61",
+      "field": "exit",
+      "expected": null,
+      "value": "tr_customs_reserve",
+      "reason": "The step is the transit \"Use the transit from Customs to Reserve\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6745cbee909d2013670a4a55",
+      "name": "The Price of Independence",
+      "objective": "6745cbee909d2013670a4a64",
+      "field": "exit",
+      "expected": null,
+      "value": "REZ_TRANSIT_19",
+      "reason": "The step is the transit \"Use the transit from Reserve to Woods\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "6745cbee909d2013670a4a55",
+      "name": "The Price of Independence",
+      "objective": "6745cbee909d2013670a4a68",
+      "field": "exit",
+      "expected": null,
+      "value": "WOO_TRANSIT_17",
+      "reason": "The step is the transit \"Use the transit from Woods to Lighthouse\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "67460662d0fbbc74ca0f7229",
+      "name": "Choose Your Friends Wisely",
+      "objective": "674606bac840f707bea6242f",
+      "field": "exit",
+      "expected": null,
+      "value": "tr_customs_reserve",
+      "reason": "The step is the transit \"Use the transit from Customs to Reserve\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "67460662d0fbbc74ca0f7229",
+      "name": "Choose Your Friends Wisely",
+      "objective": "674606ccff406a9f6a28e26f",
+      "field": "exit",
+      "expected": null,
+      "value": "REZ_TRANSIT_19",
+      "reason": "The step is the transit \"Use the transit from Reserve to Woods\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "67460662d0fbbc74ca0f7229",
+      "name": "Choose Your Friends Wisely",
+      "objective": "674606f1c63637e54bede3a6",
+      "field": "exit",
+      "expected": null,
+      "value": "WOO_TRANSIT_17",
+      "reason": "The step is the transit \"Use the transit from Woods to Lighthouse\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "675c1d6d59b0575973008fc7",
+      "name": "Seizing the Initiative",
+      "objective": "675c1d6d59b0575973008fc9",
+      "field": "exit",
+      "expected": null,
+      "value": "tr_customs_shoreline",
+      "reason": "The step is the transit \"Use the transit from Customs to Shoreline\", but the data names no transit, so no pin shows.",
+      "sources": [
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "675c3507a06634b5110e3c18",
+      "objective": "675c3507a06634b5110e3c1a",
+      "name": "Belka and Strelka",
+      "field": "exit",
+      "expected": "customs_sniper_exit",
+      "value": "ex_customs_pmc_flare",
+      "reason": "In the regular mode the data names an exit no map has; the text and the PvE data say Railroad Passage (Flare).",
+      "sources": [
+        "https://json.tarkov.dev/pve/tasks",
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01",
+      "modes": [
+        "regular"
+      ]
+    },
+    {
+      "quest": "675c3507a06634b5110e3c18",
+      "objective": "675c3507a06634b5110e3c1a",
+      "name": "Belka and Strelka",
+      "field": "maps",
+      "expected": [],
+      "value": [
+        "customs"
+      ],
+      "reason": "The step is an exit of Customs; the regular data names no map.",
+      "sources": [
+        "https://json.tarkov.dev/pve/tasks",
+        "https://json.tarkov.dev/regular/maps"
+      ],
+      "date": "2027-01-01",
+      "modes": [
+        "regular"
+      ]
+    },
+    {
+      "quest": "5979eee086f774311955e614",
+      "name": "Golden Swag",
+      "objective": "5979ef7986f77431307dc514",
+      "field": "keys",
+      "expected": [
+        [
+          "5913611c86f77479e0084092"
+        ]
+      ],
+      "value": [
+        [
+          "593aa4be86f77457f56379f8"
+        ]
+      ],
+      "reason": "The regular lighter is stashed in dorm room 303, where the data has the place too. The trailer park cabin key it names opens a door 518 m away.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/golden-swag/",
+        "https://json.tarkov.dev/pve/tasks"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "5b478eca86f7744642012254",
+      "name": "Vitamins",
+      "objective": "5b478f6886f774464201225a",
+      "field": "maps",
+      "expected": [
+        "factory",
+        "night-factory",
+        "shoreline"
+      ],
+      "value": [
+        "factory",
+        "night-factory"
+      ],
+      "reason": "The container of this step is in the Factory laboratory, as the text says; the data also has an old place in the Shoreline resort.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/vitamins-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/vitamins-bear",
+        "https://json.tarkov.dev/pve/tasks"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "5b478eca86f7744642012254",
+      "name": "Vitamins",
+      "objective": "5b478f6886f774464201225a",
+      "field": "keys",
+      "expected": [
+        [
+          "5a0dc95c86f77452440fc675"
+        ]
+      ],
+      "value": [],
+      "reason": "The key opens a room of the Shoreline resort; the container is on Factory, with no locked door by it.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/vitamins-bear/",
+        "https://www.tarkovhead.com/en/quest/regular/vitamins-bear",
+        "https://json.tarkov.dev/pve/maps"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "5979f9ba86f7740f6c3fe9f2",
+      "name": "Chemical - Part 1",
+      "objective": "5979fc2686f77426d702a0f2",
+      "field": "keys",
+      "expected": [
+        [
+          "5780cfa52459777dfb276eb1"
+        ]
+      ],
+      "value": [],
+      "reason": "The folder is in an open train car, more than 400 m from room 220. The quest needs the key only as the item to hand in.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/chemical-part-1/",
+        "https://www.tarkovhead.com/en/quest/regular/chemical-part-1"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "5a68669a86f774255929b4d4",
+      "name": "Health Care Privacy - Part 5",
+      "objective": "5a6879be86f774284429b1bb",
+      "field": "maps",
+      "expected": [
+        "factory",
+        "night-factory"
+      ],
+      "value": [
+        "night-factory"
+      ],
+      "reason": "The drop spot counts on night-time Factory only, as the quest text and guides say; the data also lists the day map.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/health-care-privacy-part-5/",
+        "https://www.tarkovhead.com/en/quest/regular/health-care-privacy-part-5"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "5a68669a86f774255929b4d4",
+      "name": "Health Care Privacy - Part 5",
+      "objective": "5a687a1c86f7745f2152168c",
+      "field": "maps",
+      "expected": [
+        "factory",
+        "night-factory"
+      ],
+      "value": [
+        "night-factory"
+      ],
+      "reason": "The drop spot counts on night-time Factory only, as the quest text and guides say; the data also lists the day map.",
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/health-care-privacy-part-5/",
+        "https://www.tarkovhead.com/en/quest/regular/health-care-privacy-part-5"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "quest": "666314b4d7f171c4c20226c3",
+      "name": "The Good Times - Part 1",
+      "field": "unlock",
+      "expected": null,
+      "value": "Only for owners of the Edge of Darkness edition",
+      "reason": "The data lists only loyalty levels; the quest line is given to owners of that edition alone.",
+      "sources": [
+        "https://tarkov.help/ru/quest/kak-vstarie-dobrie-1",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/le-bon-vieux-temps-partie-1/"
+      ],
+      "date": "2027-01-01"
+    }
+  ]
+}

@@ -13,14 +13,20 @@ const SHAPES = {
   About: 'name description disclaimer version',
   AppState: 'mode readLogs readScreenshots readTaskScreens autoUpdate blockWikiAds gameFolder screenshotFolder dataUpdated logsReadUntil raid warnings',
   UpdateState: 'version state newVersion notes progress checkedAt message',
-  QuestRow: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount gameProgress',
-  QuestDetail: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount gameProgress description imageUrl wikiUrl objectives requirements requiredKeys startItems rewards unlocks',
+  QuestRow: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount removed gameProgress fromGuides likelyNames',
+  QuestDetail: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount removed gameProgress fromGuides likelyNames description imageUrl wikiUrl objectives requirements requiredKeys startItems rewards unlocks fails closes restartable otherMode',
   QuestRef: 'id name',
+  NotSeenQuests: 'quests replaced',
+  Replaced: 'id questId',
   WikiState: 'url title loading canGoBack canGoForward error questIds',
-  Objective: 'id type text optional done doneSource count target foundInRaid maps items anyItem pinIds',
+  Objective: 'id type text optional done doneSource count target foundInRaid maps items anyItem pinIds conditions build',
+  Condition: 'kind text items',
+  Build: 'weapon needs needsAnyOf specs',
+  BuildSpec: 'name compare value',
   GameProgress: 'percent seenAt',
   Item: 'id name shortName iconUrl count foundInRaid',
-  Requirement: 'kind text met questId',
+  Requirement: 'kind text met questId counted',
+  CountedQuest: 'id name done',
   Reward: 'kind text item',
   Suggestion: 'id name reason',
   MapRow: 'map name drawable activeObjectives pinCount',
@@ -77,12 +83,63 @@ assert.ok(rows.some(r => r.status === 'active' && !r.gameProgress), 'and some do
 for (const row of rows) {
   const detail = await mock.request('quests.get', { id: row.id });
   shape(detail, 'QuestDetail', row.id);
-  detail.objectives.forEach(o => { shape(o, 'Objective', row.id); o.items.forEach(i => shape(i, 'Item', row.id)); });
-  detail.requirements.forEach(r => shape(r, 'Requirement', row.id));
+  detail.objectives.forEach(o => {
+    shape(o, 'Objective', row.id);
+    o.items.forEach(i => shape(i, 'Item', row.id));
+    o.conditions.forEach(c => { shape(c, 'Condition', row.id); c.items.forEach(i => shape(i, 'Item', row.id)); });
+    if (o.build) {
+      shape(o.build, 'Build', row.id);
+      [o.build.weapon, ...o.build.needs].forEach(i => shape(i, 'Item', row.id));
+      o.build.specs.forEach(s => shape(s, 'BuildSpec', row.id));
+    }
+  });
+  detail.requirements.forEach(r => { shape(r, 'Requirement', row.id); r.counted.forEach(q => shape(q, 'CountedQuest', row.id)); });
   detail.rewards.forEach(r => { shape(r, 'Reward', row.id); if (r.item) shape(r.item, 'Item', row.id); });
   [...detail.requiredKeys, ...detail.startItems].forEach(i => shape(i, 'Item', row.id));
   detail.unlocks.forEach(q => shape(q, 'QuestRef', row.id));
 }
+
+// The quests player guides name that are not in the logs: in the wiki and nowhere else, with nothing to keep.
+const guides = await mock.request('quests.notSeen');
+shape(guides, 'NotSeenQuests', 'quests.notSeen');
+guides.quests.forEach(q => shape(q, 'QuestRow', `quests.notSeen ${q.id}`));
+guides.replaced.forEach(r => shape(r, 'Replaced', r.id));
+assert.ok(guides.quests.length > 20);
+assert.ok(guides.quests.every(q => q.status === 'notSeen' && q.id.startsWith('guide:') && q.fromGuides && !q.known));
+assert.ok(rows.every(r => r.status !== 'notSeen' && !r.id.startsWith('guide:')), 'and not in the quest list');
+for (const name of ['Blind Ones', 'Strategic Reserve', 'Trails']) {
+  assert.ok(guides.quests.some(q => q.name.includes(name)), `${name} is found`);
+}
+for (const { id, questId } of guides.replaced) {
+  assert.ok(rows.some(r => r.id === questId), id);
+  assert.equal((await mock.request('quests.get', { id })).id, questId, 'an old link leads to the quest');
+}
+for (const { id, name } of guides.quests) {
+  const detail = await mock.request('quests.get', { id });
+  shape(detail, 'QuestDetail', id);
+  assert.equal(detail.id, id);
+  assert.equal(decodeURIComponent(new URL(detail.wikiUrl).pathname), `/wiki/${name.replaceAll(' ', '_')}`);
+  detail.requirements.forEach(r => shape(r, 'Requirement', id));
+  detail.rewards.forEach(r => shape(r, 'Reward', id));
+  detail.unlocks.forEach(q => shape(q, 'QuestRef', id));
+  for (const other of [...detail.requirements.map(r => r.questId), ...detail.unlocks.map(q => q.id)]) {
+    assert.ok(rows.some(r => r.id === other) || guides.quests.some(q => q.id === other), `${id} links to ${other}`);
+  }
+}
+const unseen = 'guide:blind-ones';
+const [firstStep] = (await mock.request('guide.get', { id: unseen })).steps;
+const refused = [
+  ['objectives.set', { questId: unseen, objectiveId: firstStep.objectiveId, done: true, count: null }],
+  ['quests.override', { id: unseen, status: 'active' }],
+  ['quests.name', { id: unseen, name: 'Mine' }],
+  ['guide.setNote', { questId: unseen, objectiveId: null, text: 'a note' }],
+  ['guide.setNote', { questId: unseen, objectiveId: firstStep.objectiveId, text: 'a note' }],
+  ['guide.addPicture', { questId: unseen, objectiveId: null, screenshot: null }],
+  ['spot.save', { questId: unseen, objectiveId: firstStep.objectiveId, screenshot: 'any' }],
+];
+for (const [method, params] of refused) await assert.rejects(mock.request(method, params), `${method} is refused`);
+const none = createMockTransport({ load, params: new URLSearchParams('state=empty') });
+assert.deepEqual(await none.request('quests.notSeen'), { quests: [], replaced: [] });
 
 // The wiki screen: only wiki pages, only back, forward and reload, and no address in a refusal.
 const told = [];

@@ -95,7 +95,7 @@ internal sealed partial class QuestView
     public IReadOnlyList<QuestRow> Rows()
     {
         var rows = _data.Quests.All
-            .Where(q => _log.Quests.ContainsKey(q.Id) || !OtherFaction(q))
+            .Where(Listed)
             .Select(Row)
             .ToList();
         rows.AddRange(_log.Quests.Values
@@ -114,7 +114,10 @@ internal sealed partial class QuestView
     {
         if (_data.Quests.Find(id) is not { } quest)
         {
-            return Find(id) is { } unknown ? new QuestDetail(unknown) : null;
+            return Find(id) is { } unknown
+                // the data gives no address; a quest the guides name has a page of that name
+                ? new QuestDetail(unknown) { WikiUrl = Extras.For(id) is { } named ? WikiPolicy.PageOf(named.Name) : null }
+                : null;
         }
 
         var row = Row(quest);
@@ -132,6 +135,10 @@ internal sealed partial class QuestView
             StartItems = quest.StartItems,
             Rewards = [.. quest.Rewards.Select(Translate)],
             Unlocks = Unlocks(quest.Id),
+            Fails = quest.Fails,
+            Closes = quest.Closes,
+            Restartable = quest.Restartable,
+            OtherMode = quest.OtherMode,
         };
     }
 
@@ -166,7 +173,8 @@ internal sealed partial class QuestView
 
                 queue.Enqueue((earlier, next.Proof, next.ProofQuest, false));
                 var known = _log.Quests.GetValueOrDefault(earlier.Id);
-                if (known is { Source: QuestSource.Manual } or { Status: QuestStatus.Complete or QuestStatus.Failed })
+                if (earlier.Removed
+                    || known is { Source: QuestSource.Manual } or { Status: QuestStatus.Complete or QuestStatus.Failed })
                 {
                     continue;
                 }
@@ -202,6 +210,12 @@ internal sealed partial class QuestView
             ?? (TarkovApp.Data.Requirements.Availability(Requirements(quest)) == QuestAvailability.Available
                 ? QuestStatus.Available
                 : QuestStatus.Locked);
+        // a quest that is probably gone from the game is never offered, not even when set by hand
+        if (quest.Removed && status == QuestStatus.Available)
+        {
+            status = QuestStatus.Locked;
+        }
+
         var main = quest.Objectives.Where(o => !o.Optional).ToList();
         return new QuestRow
         {
@@ -220,6 +234,7 @@ internal sealed partial class QuestView
             ObjectivesDone = main.Count(o => IsDone(quest.Id, status, o)),
             ObjectivesTotal = main.Count,
             PinCount = status == QuestStatus.Active ? _data.Pins.PinCount(quest.Id, _done) + OnMap(quest: quest.Id).Count() : 0,
+            Removed = quest.Removed,
             GameProgress = Seen(quest.Id, status),
         };
     }
@@ -227,11 +242,15 @@ internal sealed partial class QuestView
     private QuestRow Unknown(QuestState state)
     {
         var name = _names.GetValueOrDefault(state.QuestId);
+        var extra = Extras.For(state.QuestId);
         return new QuestRow
         {
             Id = state.QuestId,
             Name = name ?? UnknownName,
             Known = false,
+            FromGuides = extra is not null,
+            LikelyNames = Extras.Likely(state.QuestId),
+            Maps = extra is null ? [] : MapsOf(extra),
             Trader = _data.FindTrader(state.TraderId) ?? new Trader(state.TraderId ?? "", "Unknown trader", null),
             Status = state.Status,
             Source = state.Source,
@@ -239,6 +258,12 @@ internal sealed partial class QuestView
             GameProgress = Seen(state.QuestId, state.Status),
         };
     }
+
+    private IReadOnlyList<MapRef> MapsOf(ExtraQuests.Quest extra) =>
+        [.. extra.Steps.SelectMany(step => step.Maps).Distinct().Select(MapOf)];
+
+    // a map of an extra quest, by the name the data gives it
+    private MapRef MapOf(string map) => new(map, _data.Maps.Find(map)?.Name ?? map);
 
     private bool IsDone(string questId, QuestStatus status, Objective objective) =>
         _ticks.TryGetValue((questId, objective.Id), out var tick)
@@ -264,6 +289,8 @@ internal sealed partial class QuestView
             Items = objective.Items,
             AnyItem = objective.AnyItem,
             PinIds = pinIds ?? [],
+            Conditions = objective.Checks,
+            Build = objective.Build,
         };
     }
 
@@ -276,6 +303,18 @@ internal sealed partial class QuestView
             if (quest.Rules[i].Kind == "level" && quest.Rules[i].Value <= _levelAtLeast)
             {
                 result[i] = result[i] with { Met = true };
+            }
+
+            if (quest.Rules[i].Counted is { Count: > 0 } counted)
+            {
+                result[i] = result[i] with
+                {
+                    Counted = [.. counted
+                        .Select(_data.Quests.Find)
+                        .OfType<Quest>()
+                        .Where(q => !OtherFaction(q))
+                        .Select(q => new CountedQuest(q.Id, q.Name, Progress(q.Id) == QuestProgress.Complete))],
+                };
             }
         }
 

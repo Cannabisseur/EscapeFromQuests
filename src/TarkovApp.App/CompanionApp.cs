@@ -113,6 +113,7 @@ public sealed partial class CompanionApp : IAsyncDisposable
                 "settings.pickFolder" => await PickFolderAsync(request, token).ConfigureAwait(false),
                 "quests.list" => (await ViewAsync(token).ConfigureAwait(false)).Rows(),
                 "quests.get" => await DetailAsync(request.Text("id"), token).ConfigureAwait(false),
+                "quests.notSeen" => (await ViewAsync(token).ConfigureAwait(false)).NotSeen(),
                 "quests.override" => await OverrideAsync(request, token).ConfigureAwait(false),
                 "objectives.set" => await TickAsync(request, token).ConfigureAwait(false),
                 "quests.name" => await NameAsync(request, token).ConfigureAwait(false),
@@ -209,6 +210,8 @@ public sealed partial class CompanionApp : IAsyncDisposable
 
         screenshots?.Poll();
         await SyncTaskScreensAsync().ConfigureAwait(false);
+        Publish();
+        await _data.SettleAsync().ConfigureAwait(false);
     }
 
     private async Task RunAsync()
@@ -296,7 +299,7 @@ public sealed partial class CompanionApp : IAsyncDisposable
     }
 
     private async Task<QuestDetail> DetailAsync(string id, CancellationToken cancellationToken) =>
-        (await ViewAsync(cancellationToken).ConfigureAwait(false)).Detail(id)
+        (await ViewAsync(cancellationToken).ConfigureAwait(false)).DetailToRead(id)
         ?? throw new ContractException("There is no such quest.");
 
     private async Task<MapDetail> MapAsync(string map, CancellationToken cancellationToken) =>
@@ -441,11 +444,23 @@ public sealed partial class CompanionApp : IAsyncDisposable
             ?? throw new ContractException("The quest data is not there yet. Check the internet connection.");
     }
 
+    /// <summary>
+    /// The quests as the logs and the player's own changes have them, and those probably gone from the game
+    /// that a screenshot shows as open.
+    /// </summary>
+    private QuestLog LogFor(TarkovData data) => ScreenProgress.Revive(
+        QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual),
+        _screenReads,
+        id => data.Quests.Find(id) is { Removed: true });
+
     private QuestView View(TarkovData data)
     {
-        var log = QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual);
-        return new QuestView(data, log, _names, ScreenProgress.From(_screenReads, log, _names), DismissedIn(log, data.Mode.ApiName()))
+        var log = LogFor(data);
+        var extras = ExtraJoin.From(data, log, _names);
+        return new QuestView(
+            data, log, extras.Names, ScreenProgress.From(_screenReads, log, extras.Names), DismissedIn(log, data.Mode.ApiName()))
         {
+            Extras = extras,
             Saved = Spots,
             Notes = Notes,
             Pictures = Pictures,
@@ -658,10 +673,18 @@ public sealed partial class CompanionApp : IAsyncDisposable
         {
             var state = BuildState();
             var json = Messages.Serialize(state);
-            var quests = QuestKey();
+            var log = QuestStateBuilder.Build(_events, _settings.Mode, manual: _manual);
+            var quests = QuestKey(log);
             if (state.Raid is not null)
             {
                 _ = _updateCancel?.CancelAsync(); // nothing is downloaded during a raid
+            }
+
+            if (_data.Current(_settings.GameMode) is { } data)
+            {
+                // quests of the logs that the mode's own list does not have, also those borrowed for it already
+                _data.Borrow(
+                    data.Mode, [.. log.Quests.Keys.Where(id => data.Quests.Find(id) is not { OtherMode: null })], Now);
             }
 
             if (state.Raid != _sentRaid)
@@ -789,9 +812,8 @@ public sealed partial class CompanionApp : IAsyncDisposable
     }
 
     /// <summary>Changes when quests.list or maps.* would answer differently.</summary>
-    private string QuestKey()
+    private string QuestKey(QuestLog log)
     {
-        var log = QuestStateBuilder.Build(_events, _settings.Mode, manual: _manual);
         var key = new StringBuilder(_settings.Mode)
             .Append('|').Append(RuntimeHelpers.GetHashCode(_data.Current(_settings.GameMode)))
             .Append('|').Append(log.Repeatables.Count); // a completed daily or weekly task is news too

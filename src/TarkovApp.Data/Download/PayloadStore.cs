@@ -28,7 +28,7 @@ internal sealed class StoredHeader
 internal static class PayloadStore
 {
     /// <summary>Raise this when the trimmed form changes, so that every endpoint is downloaded again.</summary>
-    public const int FormatVersion = 5;
+    public const int FormatVersion = 7;
 
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {

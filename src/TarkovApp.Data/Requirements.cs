@@ -37,8 +37,17 @@ public sealed record PlayerFacts
     public IReadOnlyDictionary<string, double>? Standing { get; init; }
 }
 
-/// <summary>The contract's requirement: { kind, text, met, questId }. Met is null when it cannot be checked.</summary>
-public sealed record Requirement(string Kind, string Text, bool? Met, string? QuestId = null);
+/// <summary>
+/// The contract's requirement: { kind, text, met, questId, counted }. Met is null when it cannot be checked.
+/// </summary>
+public sealed record Requirement(string Kind, string Text, bool? Met, string? QuestId = null)
+{
+    /// <summary>For a number of finished quests: those that count. Filled in by who knows the quests' names.</summary>
+    public IReadOnlyList<CountedQuest> Counted { get; init; } = [];
+}
+
+/// <summary>A quest that counts towards a requirement. Done is false as well when nothing is known of it.</summary>
+public sealed record CountedQuest(string Id, string Name, bool Done);
 
 public static class Requirements
 {
@@ -69,8 +78,24 @@ public static class Requirements
         "standing" => rule.TraderId is { } trader && facts.Standing?.TryGetValue(trader, out var standing) == true
             ? Compare(standing, rule.Compare, rule.Value)
             : null,
-        _ => null, // Quest counts, dialogues and delays cannot be checked.
+        "questCount" => MetByCount(rule, facts),
+        _ => null, // Dialogues and delays cannot be checked.
     };
+
+    // Enough finished quests meet it. Too few do not fail it while the state of others is unknown.
+    private static bool? MetByCount(UnlockRule rule, PlayerFacts facts)
+    {
+        if (rule.Counted.Count == 0 || rule.Compare != ">=" || facts.Quest is not { } progress)
+        {
+            return null;
+        }
+
+        var states = rule.Counted.Select(progress).ToList();
+        var done = states.Count(state => state == QuestProgress.Complete);
+        return done >= rule.Value ? true
+            : done + states.Count(state => state is null) < rule.Value ? false
+            : null;
+    }
 
     private static bool? MetBy(IReadOnlyList<string> statuses, QuestProgress progress)
     {

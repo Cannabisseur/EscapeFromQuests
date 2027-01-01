@@ -32,6 +32,12 @@ internal static class Q
     public const string Marker = "5991b51486f77447b112d44f";
 }
 
+/// <summary>A quest added to the fake data by <see cref="FakeData.ServeMore"/>.</summary>
+internal sealed record MoreQuest(string Id, string Name, object[] Requirements, object[] Objectives)
+{
+    public string Trader { get; init; } = Ids.Trader;
+}
+
 /// <summary>Payloads in the shape of json.tarkov.dev, served by the stand-in server.</summary>
 internal static class FakeData
 {
@@ -53,13 +59,49 @@ internal static class FakeData
         return server;
     }
 
+    /// <summary>The seasonal list that quests the mode's own lacks are borrowed from, with one quest.</summary>
+    public static void ServeSeason(FakeServer server, string id, string name)
+    {
+        server.Serve("https://json.tarkov.dev/pvp-season/tasks", Data(new
+        {
+            tasks = new Dictionary<string, object>
+            {
+                [id] = Task(id, Ids.Trader, "m-customs", 0, "Any", [], [Visit(id + "-step", "m-customs")]),
+            },
+            questItems = new Dictionary<string, object>(),
+            achievements = new Dictionary<string, object>(),
+        }), "W/\"season\"");
+        server.Serve("https://json.tarkov.dev/pvp-season/tasks_en", Data(new Dictionary<string, string>
+        {
+            [id + " name"] = name,
+            [id + "-step"] = "Visit the stall",
+        }), "W/\"season-words\"");
+    }
+
+    /// <summary>
+    /// The mode's list with quests added, each with no map, for any faction and level: such as ones the app takes
+    /// to be gone from the game, which it knows by their real ids.
+    /// </summary>
+    public static void ServeMore(FakeServer server, params MoreQuest[] more)
+    {
+        foreach (var (name, body) in Files("pve", more).Where(file => file.Name is "tasks" or "tasks_en"))
+        {
+            server.Serve($"https://json.tarkov.dev/pve/{name}", body, $"W/\"more-{name}\"");
+        }
+    }
+
     private static string Json(object value) => JsonSerializer.Serialize(value);
 
     private static string Data(object value) => Json(new { data = value });
 
-    private static IEnumerable<(string Name, string Body)> Files(string mode)
+    private static IEnumerable<(string Name, string Body)> Files(string mode, MoreQuest[]? more = null)
     {
         var tasks = Tasks();
+        foreach (var quest in more ?? [])
+        {
+            tasks[quest.Id] = Task(quest.Id, quest.Trader, null, 0, "Any", quest.Requirements, quest.Objectives);
+        }
+
         if (mode == "regular")
         {
             tasks = new Dictionary<string, object>
@@ -77,7 +119,7 @@ internal static class FakeData
             },
             achievements = new Dictionary<string, object>(),
         }));
-        yield return ("tasks_en", Data(new Dictionary<string, string>
+        yield return ("tasks_en", Data(new Dictionary<string, string>((more ?? []).Select(q => KeyValuePair.Create(q.Id + " name", q.Name)))
         {
             [Q.Delivery + " name"] = "Delivery",
             [Q.Hunter + " name"] = "Hunter",
@@ -137,7 +179,10 @@ internal static class FakeData
         yield return ("hideout_en", Data(new Dictionary<string, string> { ["h1 Name"] = "Workbench" }));
     }
 
-    private static object Visit(string id, string map) => new
+    public static object HandIn(string id, string item, int count) =>
+        new { id, type = "giveItem", description = id, count, items = new[] { item } };
+
+    public static object Visit(string id, string map) => new
     {
         id,
         type = "visit",
@@ -167,7 +212,7 @@ internal static class FakeData
             finishRewards = rewards ?? new { },
         };
 
-    private static object Needs(string task, string status) => new { task, status = new[] { status } };
+    public static object Needs(string task, string status) => new { task, status = new[] { status } };
 
     private static Dictionary<string, object> Tasks() => new()
     {

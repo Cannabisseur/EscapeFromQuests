@@ -63,6 +63,20 @@
   letter-spacing: 0.05em;
 }
 
+.wiki-aside summary {
+  padding: 0.35rem 0.6rem;
+  background: #10100f;
+  border-bottom: 1px solid #2c2c29;
+  color: #b9b8aa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.wiki-aside summary:hover {
+  color: #f0efe0;
+}
+
 .wiki-group ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -134,6 +148,10 @@
 
 .wiki-status.available {
   color: #bfdc9f;
+}
+
+.wiki-status.notSeen {
+  color: var(--text-dim);
 }
 
 .wiki-quest[aria-current='true'] {

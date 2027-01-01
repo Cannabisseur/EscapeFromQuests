@@ -145,6 +145,8 @@
   z-index: 2;
   padding: 0;
   background: #090909;
+  /* the gaps between the cells too, or a row that spans them shows through */
+  box-shadow: -3px 0 #090909, 3px 0 #090909;
   font-weight: 400;
   text-align: center;
 }
@@ -207,6 +209,31 @@ th[aria-sort='descending'] .sort {
 .quest {
   cursor: pointer;
   scroll-margin-top: 2.5rem;
+}
+
+/* The closed group at the end of the list, and the empty state that stands before it. */
+.quest-table .group-row td,
+.quest-table .empty-row td {
+  height: auto;
+  padding: 0;
+  background: #10100f;
+  text-align: left;
+}
+
+.group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  color: #b9b8aa;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.group-toggle:hover {
+  color: #f0efe0;
 }
 
 .quest:hover td {
@@ -892,6 +919,18 @@ th[aria-sort='descending'] .sort {
   max-width: 34rem;
 }
 
+.likely-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  max-width: 52rem;
+}
+
+.likely-names .hint {
+  flex-basis: 100%;
+  color: var(--text-dim);
+}
+
 /* Probably finished */
 
 .suggestions {
@@ -1021,4 +1060,41 @@ th[aria-sort='descending'] .sort {
   .c-level {
     width: 3.8rem;
   }
+}
+
+/* the quests that count towards a "finish N quests" requirement */
+.counted {
+  margin-top: 0.2rem;
+}
+
+.counted summary {
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.counted ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.3rem 0 0.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.counted .link {
+  text-align: left;
+}
+
+.counted li .icon,
+.met .counted li .icon {
+  color: var(--text-dim);
+}
+
+.counted li.done .icon {
+  color: var(--good);
+}
+
+/* beside the first line, not halfway down the list */
+.requirements li:has(> span > .counted) > .icon {
+  align-self: flex-start;
+  margin-top: 0.2em;
 }

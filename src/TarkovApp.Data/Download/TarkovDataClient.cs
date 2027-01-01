@@ -13,7 +13,7 @@ namespace TarkovApp.Data;
 /// is ignored). A payload replaces that copy only after it parses and holds a plausible number of entries, so a
 /// broken or unreachable server leaves the app working with what it has.
 /// </summary>
-public sealed class TarkovDataClient
+public sealed partial class TarkovDataClient
 {
     private readonly string _cacheDirectory;
     private readonly HttpClient _http;
@@ -52,7 +52,8 @@ public sealed class TarkovDataClient
                     continue;
                 }
 
-                var (result, connectionFailed) = await RefreshEndpointAsync(endpoint, mode, url, cancellationToken)
+                var path = PathOf(mode.ApiName(), endpoint.Name, endpoint.Shared);
+                var (result, connectionFailed) = await RefreshEndpointAsync(endpoint, path, url, cancellationToken)
                     .ConfigureAwait(false);
                 results.Add(result);
                 if (connectionFailed)
@@ -91,8 +92,11 @@ public sealed class TarkovDataClient
         }
     }
 
-    /// <summary>Builds the catalogs from the local copies, without any request. Null until a first download.</summary>
-    public TarkovData? TryLoad(GameMode mode)
+    /// <summary>
+    /// Builds the catalogs from the local copies, without any request. Null until a first download. Quests of
+    /// <paramref name="borrow"/> that the mode's list lacks are taken from another mode's copy, where there is one.
+    /// </summary>
+    public TarkovData? TryLoad(GameMode mode, IReadOnlyCollection<string>? borrow = null)
     {
         var tasks = Read<TasksData>(mode, Endpoints.Tasks);
         var tasksEn = Read<Dictionary<string, string>>(mode, Endpoints.TasksEn);
@@ -121,12 +125,16 @@ public sealed class TarkovDataClient
             .DefaultIfEmpty(tasks.FetchedAt)
             .Max();
 
+        var quests = Borrow(mode, tasks.Data, tasksEn.Data, borrow ?? []);
         return TarkovData.Build(
             mode,
             updated,
             new RawData(
-                tasks.Data, tasksEn.Data, maps.Data, mapsEn.Data, mapConfig.Data,
-                items?.Data, itemsEn?.Data, traders?.Data, tradersEn?.Data, hideout?.Data, hideoutEn?.Data));
+                quests.Tasks, quests.Words, maps.Data, mapsEn.Data, mapConfig.Data,
+                items?.Data, itemsEn?.Data, traders?.Data, tradersEn?.Data, hideout?.Data, hideoutEn?.Data)
+            {
+                Borrowed = quests.From,
+            });
     }
 
     private static DateTimeOffset? ParseHttpDate(string? value) =>
@@ -135,17 +143,20 @@ public sealed class TarkovDataClient
             : null;
 
     private StoredPayload<T>? Read<T>(GameMode mode, string endpoint, bool shared = false) =>
-        PayloadStore.TryReadPayload<T>(PathOf(mode, endpoint, shared));
+        PayloadStore.TryReadPayload<T>(PathOf(mode.ApiName(), endpoint, shared));
 
-    private string PathOf(GameMode mode, string endpoint, bool shared) =>
-        Path.Combine(_cacheDirectory, shared ? "shared" : mode.ApiName(), endpoint + ".json");
+    private StoredPayload<T>? Read<T>(string source, string endpoint) =>
+        PayloadStore.TryReadPayload<T>(PathOf(source, endpoint, shared: false));
+
+    // a source is a game mode's name as the server has it: also one the app has no mode for
+    private string PathOf(string source, string endpoint, bool shared) =>
+        Path.Combine(_cacheDirectory, shared ? "shared" : source, endpoint + ".json");
 
     private string CheckedPath(GameMode mode) => Path.Combine(_cacheDirectory, mode.ApiName(), "checked.json");
 
     private async Task<(EndpointResult Result, bool ConnectionFailed)> RefreshEndpointAsync(
-        Endpoint endpoint, GameMode mode, Uri url, CancellationToken cancellationToken)
+        Endpoint endpoint, string path, Uri url, CancellationToken cancellationToken)
     {
-        var path = PathOf(mode, endpoint.Name, endpoint.Shared);
         var stored = PayloadStore.TryReadHeader(path);
 
         // A copy in an older trimmed form cannot answer a 304, so it is fetched again without validators.

@@ -20,6 +20,10 @@ public enum QuestStatus
 
     [JsonStringEnumMemberName("locked")]
     Locked,
+
+    /// <summary>A quest from player guides that is not in the logs yet; no quest of the logs ever has it.</summary>
+    [JsonStringEnumMemberName("notSeen")]
+    NotSeen,
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<QuestSource>))]

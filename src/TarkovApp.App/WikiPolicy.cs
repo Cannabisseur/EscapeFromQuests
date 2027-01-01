@@ -26,6 +26,9 @@ public static class WikiPolicy
 {
     public const string Host = "escapefromtarkov.fandom.com";
 
+    /// <summary>The address of the page named after a quest, for one the data gives no address for.</summary>
+    public static string PageOf(string name) => $"https://{Host}/wiki/{Uri.EscapeDataString(name.Replace(' ', '_'))}";
+
     /// <summary>True for https pages of the wiki itself.</summary>
     public static bool IsWikiPage(string? url) => OnWiki(url, Uri.UriSchemeHttps) is not null;
 

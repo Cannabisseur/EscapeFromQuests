@@ -16,7 +16,7 @@ public sealed class RequirementTests
         Assert.Equal(QuestAvailability.Unknown, Requirements.Availability(requirements));
         Assert.Equal("Reach level 5", requirements[0].Text);
         Assert.Equal("Prapor loyalty level 2", requirements[1].Text);
-        Assert.Equal("Complete 5 Prapor quests of one loyalty level (level not in the data)", requirements[2].Text);
+        Assert.Equal("Finish 5 of Prapor's quests from a certain loyalty level (tarkov.dev does not say which)", requirements[2].Text);
     }
 
     [Fact]
@@ -43,7 +43,7 @@ public sealed class RequirementTests
         Assert.Equal("q1", requirements[1].QuestId);
         Assert.Equal("BTR Driver standing below 0", requirements[2].Text);
         Assert.Equal("Talk to BTR Driver", requirements[3].Text);
-        Assert.Equal("Appears 10 hours after the conditions above are met", requirements[4].Text);
+        Assert.Equal("Appears 10 hours after its other requirements are met", requirements[4].Text);
 
         bool? Met(string quest, QuestProgress? progress) =>
             Requirements.Evaluate(Quest(quest), new PlayerFacts { Quest = _ => progress })

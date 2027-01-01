@@ -88,10 +88,84 @@ internal sealed class DataProvider : IAsyncDisposable
         Task[] work;
         lock (_gate)
         {
-            work = [.. _slots.Values.Select(s => s.Work)];
+            work = [.. _slots.Values.SelectMany(s => new[] { s.Work, s.Borrowing })];
         }
 
         await Task.WhenAll(work).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Quests the logs show that the mode's own list lacks are looked for in other modes' lists: in the copies
+    /// on disk at once, and from the server only now and then. Cheap to call again and again.
+    /// </summary>
+    public void Borrow(GameMode mode, IReadOnlyCollection<string> ids, DateTimeOffset now)
+    {
+        lock (_gate)
+        {
+            if (_stop.IsCancellationRequested || ids.Count == 0
+                || !_slots.TryGetValue(mode, out var slot) || slot.Data is null || !slot.Borrowing.IsCompleted
+                || (slot.Wanted.IsSupersetOf(ids) && now < slot.NextCheck))
+            {
+                return;
+            }
+
+            var wanted = slot.Wanted = new HashSet<string>(ids, StringComparer.Ordinal);
+            slot.Borrowing = Task.Run(() => BorrowAsync(mode, slot, wanted, now));
+        }
+    }
+
+    /// <summary>Waits for the looking in other modes' lists that is under way. For tests.</summary>
+    internal Task SettleAsync()
+    {
+        lock (_gate)
+        {
+            return Task.WhenAll(_slots.Values.Select(s => s.Borrowing));
+        }
+    }
+
+    private async Task BorrowAsync(GameMode mode, Slot slot, IReadOnlyCollection<string> ids, DateTimeOffset now)
+    {
+        try
+        {
+            Reapply(mode, slot, ids, changed: false); // what is on disk shows at once
+            var result = await _client.BorrowAsync(mode, ids, now, _stop.Token).ConfigureAwait(false);
+            slot.NextCheck = result.NextCheck;
+            if (result.Changed)
+            {
+                Reapply(mode, slot, ids, changed: true);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // closing
+        }
+        catch (Exception error)
+        {
+            _log($"data ({mode.ApiName()}): other modes' quests: {error.GetType().Name}: {error.Message}");
+            slot.NextCheck = now.AddHours(1);
+        }
+    }
+
+    // the data is put in place anew when it should borrow other quests than it does, or a borrowed list changed
+    private void Reapply(GameMode mode, Slot slot, IReadOnlyCollection<string> ids, bool changed)
+    {
+        lock (slot.Loading)
+        {
+            var lent = Current(mode)?.Quests.All.Where(q => q.OtherMode is not null).Select(q => q.Id).ToHashSet() ?? [];
+            if (_client.Lendable(mode, ids).SetEquals(lent) && !(changed && lent.Count > 0))
+            {
+                return;
+            }
+
+            if (Load(mode) is not { } data)
+            {
+                return;
+            }
+
+            Keep(slot, data, Warning(mode));
+        }
+
+        _changed();
     }
 
     private Slot? SlotOf(GameMode mode)
@@ -118,7 +192,7 @@ internal sealed class DataProvider : IAsyncDisposable
     {
         try
         {
-            Update(slot, Load(mode), null);
+            Reload(mode, slot, null);
             while (true)
             {
                 try
@@ -129,8 +203,14 @@ internal sealed class DataProvider : IAsyncDisposable
                         _log($"data ({mode.ApiName()}): {warning}");
                     }
 
-                    var fresh = report.Changed || Current(mode) is null ? Load(mode) : null;
-                    Update(slot, fresh, WarningFor(report, fresh ?? Current(mode)));
+                    if (report.Changed || Current(mode) is null)
+                    {
+                        Reload(mode, slot, report);
+                    }
+                    else
+                    {
+                        Update(slot, null, WarningFor(report, Current(mode)));
+                    }
                 }
                 catch (Exception error) when (error is not OperationCanceledException)
                 {
@@ -161,7 +241,13 @@ internal sealed class DataProvider : IAsyncDisposable
     {
         try
         {
-            return _client.TryLoad(mode);
+            HashSet<string>? wanted;
+            lock (_gate)
+            {
+                wanted = _slots.GetValueOrDefault(mode)?.Wanted;
+            }
+
+            return _client.TryLoad(mode, wanted);
         }
         catch (Exception error)
         {
@@ -170,7 +256,25 @@ internal sealed class DataProvider : IAsyncDisposable
         }
     }
 
+    // loading and putting in place go together, so that a slower load never undoes a newer one
+    private void Reload(GameMode mode, Slot slot, RefreshReport? report)
+    {
+        lock (slot.Loading)
+        {
+            var fresh = Load(mode);
+            Keep(slot, fresh, report is null ? null : WarningFor(report, fresh ?? Current(mode)));
+        }
+
+        _changed();
+    }
+
     private void Update(Slot slot, TarkovData? data, string? warning)
+    {
+        Keep(slot, data, warning);
+        _changed();
+    }
+
+    private void Keep(Slot slot, TarkovData? data, string? warning)
     {
         lock (_gate)
         {
@@ -186,8 +290,6 @@ internal sealed class DataProvider : IAsyncDisposable
         {
             slot.FirstTry.TrySetResult();
         }
-
-        _changed();
     }
 
     private static string? WarningFor(RefreshReport? report, TarkovData? data)
@@ -213,6 +315,13 @@ internal sealed class DataProvider : IAsyncDisposable
         public TarkovData? Data;
         public string? Warning;
         public Task Work = Task.CompletedTask;
+
+        public readonly Lock Loading = new();
+
+        // quests the logs show that the mode's list lacks, and the looking for them elsewhere
+        public HashSet<string> Wanted = [];
+        public DateTimeOffset NextCheck;
+        public Task Borrowing = Task.CompletedTask;
         public readonly TaskCompletionSource FirstTry = new(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 }

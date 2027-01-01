@@ -4,10 +4,15 @@ import { h, image, safeWikiUrl } from '../dom.js';
 import { formatDate, formatDateTime, typeKey, typeName } from '../format.js';
 import { icon } from '../icons.js';
 import { href } from '../router.js';
+import { beforeStart, borrowedNote, countedQuests, removedNote } from '../ui/before.js';
+import { conditionList } from '../ui/conditions.js';
 import { itemIcon, itemTile, rewardTile } from '../ui/items.js';
 
 export const isNamed = quest => quest.known || (Boolean(quest.name) && !/^unknown quest/i.test(quest.name));
 export const questName = quest => (isNamed(quest) ? quest.name : 'Unknown quest');
+/** Probably gone from the game and nothing says otherwise: listed apart, in a closed group. */
+export const isSetAside = quest => Boolean(quest.removed) && (quest.status === 'locked' || quest.status === 'available');
+export const SET_ASIDE = 'Probably no longer in the game';
 
 const STATUS_CHOICES = [
   [null, 'Automatic'],
@@ -25,6 +30,9 @@ export function statusLine(quest) {
     const verb = { active: 'Started', complete: 'Completed', failed: 'Failed' }[quest.status] ?? 'Seen';
     return `${verb}${since ? ` ${since}` : ''}, from your game logs`;
   }
+  // active with no word from the logs or from you: a removed quest a screenshot showed
+  if (quest.status === 'active') return `Seen${since ? ` ${since}` : ''} in your Tasks screenshot`;
+  if (quest.removed) return 'Not in your logs.';
   return 'Not in your logs. Worked out from tarkov.dev\'s unlock rules.';
 }
 
@@ -35,7 +43,10 @@ function requirementList(detail, handlers) {
       : requirement.met === false ? ['cross', 'not met', 'unmet'] : ['question', 'the app cannot check this', 'unknown'];
     return h('li', { class: cls },
       icon(mark),
-      h('span', null, requirement.text, h('span', { class: 'req-word' }, word)),
+      h('span', null, requirement.text, h('span', { class: 'req-word' }, word),
+        countedQuests(requirement, (id, name) => h('button', {
+          type: 'button', class: 'link', dataset: { focus: `req:${id}` }, onclick: () => handlers.open(id),
+        }, name))),
       requirement.questId
         ? h('button', {
           type: 'button', class: 'link', dataset: { focus: `req:${requirement.questId}` },
@@ -63,7 +74,7 @@ function facts(row, handlers) {
   return h('dl', { class: 'facts' },
     h('dt', null, 'Trader'), h('dd', null, row.trader.name),
     h('dt', null, 'Type'), h('dd', null, typeName(row.type)),
-    h('dt', null, 'Location'), h('dd', null, row.known ? where : 'unknown'),
+    h('dt', null, 'Location'), h('dd', null, row.known || row.maps.length ? where : 'unknown'),
     level ? [h('dt', null, 'Unlocks at'), h('dd', null, level)] : null,
     h('dt', null, 'Status'), h('dd', null, statusLine(row)),
     progress ? [h('dt', null, 'Progress'), h('dd', null, progress)] : null);
@@ -124,7 +135,7 @@ function objective(objectiveData, row, handlers) {
           title: 'Show this objective on the map',
         }, icon('maps'), h('span', null, 'On map'))
         : null),
-    items.length
+    items.length && !objectiveData.build
       ? h('div', { class: 'objective-items' },
         h('span', { class: 'objective-items-label' },
           objectiveData.items.length === 1 ? 'Item:' : objectiveData.anyItem ? 'Any of:' : 'All of:'),
@@ -132,7 +143,8 @@ function objective(objectiveData, row, handlers) {
         objectiveData.items.length > 1
           ? h('span', { class: 'objective-items-label' }, objectiveData.items.length > items.length ? `and ${objectiveData.items.length - items.length} more` : '')
           : h('span', { class: 'objective-item-name' }, items[0].count > 1 ? `${items[0].name} x${items[0].count}` : items[0].name))
-      : null);
+      : null,
+    conditionList(objectiveData, objectiveData.id, { opened: handlers.opened }));
 }
 
 function section(title, content, extra) {
@@ -145,7 +157,8 @@ function statusControl(row, handlers) {
   const current = row.source === 'manual' ? row.status : null;
   return section('Status', h('div', { class: 'status-control' },
     h('div', { class: 'segmented', role: 'group', 'aria-label': 'Set the status yourself' },
-      STATUS_CHOICES.map(([value, label]) => h('button', {
+      // a quest that is probably gone is never available, so that cannot be chosen
+      STATUS_CHOICES.filter(([value]) => !(row.removed && value === 'available')).map(([value, label]) => h('button', {
         type: 'button',
         'aria-pressed': current === value,
         'aria-disabled': handlers.busy.has('status') ? 'true' : null,
@@ -165,11 +178,19 @@ function unknownQuest(row, handlers) {
   });
   input.addEventListener('input', () => handlers.nameDraft.set(input.value));
   return h('div', { class: 'detail' },
-    h('p', { class: 'unknown-text' },
-      'tarkov.dev does not list this quest, so there are no objectives, pictures or map pins. The logs give only the trader and when it started. You can give it a name to tell it apart.'),
+    h('p', { class: 'unknown-text' }, row.fromGuides
+      ? 'tarkov.dev does not list this quest yet. Its guide is in our own words, from player guides, and the map has no pins for it.'
+      : 'tarkov.dev does not list this quest, so there are no objectives, pictures or map pins. The logs give only the trader and when it started. You can give it a name to tell it apart.'),
+    row.likelyNames.length ? h('div', { class: 'likely-names' },
+      h('p', { class: 'hint' }, 'Going by what you have finished, it may be one of these. Pick one if the game calls it that.'),
+      row.likelyNames.map(name => h('button', {
+        type: 'button', class: 'btn small', 'aria-disabled': handlers.busy.has('name') ? 'true' : null,
+        dataset: { focus: `likely:${row.id}:${name}` }, onclick: () => handlers.saveName(name),
+      }, name))) : null,
     h('form', {
       class: 'name-form',
-      onsubmit: event => { event.preventDefault(); if (input.value.trim()) handlers.saveName(input.value.trim()); },
+      // a name given by mistake is taken away with an empty one
+      onsubmit: event => { event.preventDefault(); if (input.value.trim() || isNamed(row)) handlers.saveName(input.value.trim()); },
     }, input, h('button', { type: 'submit', class: 'btn primary', 'aria-disabled': handlers.busy.has('name') ? 'true' : null }, 'Save name')),
     facts(row, handlers),
     h('div', { class: 'detail-actions' }, guideLink(row)),
@@ -182,16 +203,20 @@ export function questDetail(row, detail, handlers) {
   const required = detail.requiredKeys ?? [];
   const equipment = detail.startItems ?? [];
   const rewards = detail.rewards ?? [];
+  const warnings = beforeStart(detail);
 
   return h('div', { class: 'detail' },
     h('div', { class: 'detail-top' },
       h('div', { class: 'detail-picture' },
         image(detail.imageUrl, { eager: true, fallback: () => h('div', { class: 'picture-missing' }, icon('camera'), h('span', null, 'No picture')) })),
       h('div', { class: 'detail-info' },
+        removedNote(row.removed, row.status),
+        borrowedNote(detail.otherMode),
         detail.description ? h('p', { class: 'description' }, detail.description) : null,
         facts(row, handlers),
         h('h3', null, 'Requirements'),
         requirementList(detail, handlers),
+        warnings.length ? h('div', { class: 'before-start' }, warnings) : null,
         h('div', { class: 'detail-actions' },
           mapButtons(row, detail, handlers),
           // the app's own guide and the wiki page are the two tabs of the wiki screen

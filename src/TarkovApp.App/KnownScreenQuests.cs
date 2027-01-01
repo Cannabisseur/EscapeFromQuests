@@ -12,10 +12,12 @@ namespace TarkovApp.App;
 internal sealed class KnownScreenQuests
 {
     private readonly HashSet<string> _open;
+    private readonly HashSet<string> _gone; // taken to be gone from the game, and nothing speaks of them
 
-    private KnownScreenQuests(HashSet<string> open, IReadOnlyList<KnownQuest> quests)
+    private KnownScreenQuests(HashSet<string> open, HashSet<string> gone, IReadOnlyList<KnownQuest> quests)
     {
         _open = open;
+        _gone = gone;
         Quests = quests;
     }
 
@@ -32,7 +34,12 @@ internal sealed class KnownScreenQuests
             .Concat(names.Where(n => data.Quests.Find(n.Key) is null).Select(n => new KnownQuest(n.Key, n.Value, [])))
             .ToList();
         var openNames = all.Where(q => open.Contains(q.Id)).Select(q => Plain(q.Name)).ToHashSet(StringComparer.Ordinal);
-        return new KnownScreenQuests(open, [.. all.Where(q => open.Contains(q.Id) || !openNames.Contains(Plain(q.Name)))]);
+        var gone = data.Quests.All
+            .Where(q => q.Removed && !log.Quests.ContainsKey(q.Id))
+            .Select(q => q.Id)
+            .ToHashSet(StringComparer.Ordinal);
+        return new KnownScreenQuests(
+            open, gone, [.. all.Where(q => open.Contains(q.Id) || !openNames.Contains(Plain(q.Name)))]);
     }
 
     /// <summary>What of a reading can be used, and in plain words what cannot.</summary>
@@ -49,7 +56,8 @@ internal sealed class KnownScreenQuests
                 continue;
             }
 
-            if (row.QuestId is { } id && !_open.Contains(id))
+            // the game showing a removed quest as open is taken at its word
+            if (row.QuestId is { } id && !_open.Contains(id) && !(row.Status == ScreenRow.Open && _gone.Contains(id)))
             {
                 skipped.Add(new TaskScreenSkipped(
                     name, "The app does not have this as an open quest. If it is one, mark it active on the Quests screen."));
@@ -70,7 +78,7 @@ internal sealed class KnownScreenQuests
             }
 
             var picture = row.TraderPicture is { } likeness ? System.Convert.ToBase64String(likeness) : null;
-            rows.Add(new ScreenRow(row.QuestId, name, row.Percent, objectives, picture));
+            rows.Add(new ScreenRow(row.QuestId, name, row.Percent, objectives, picture, row.Status));
         }
 
         return new ScreenData(rows, skipped);

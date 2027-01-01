@@ -4,15 +4,18 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createMockTransport } from '../wwwroot/js/mock-transport.js';
-import { wantedSpot } from '../wwwroot/js/guide/map-spot.js';
+import { spotPins, wantedSpot } from '../wwwroot/js/guide/map-spot.js';
 
 const load = async name => JSON.parse(await readFile(new URL(`../wwwroot/mock/${name}`, import.meta.url), 'utf8'));
 const mock = createMockTransport({ load });
 
 // [fields of the contract, fields added to it]
 const SHAPES = {
-  Guide: ['questId steps bring keys handIn note pictures missing', 'given choices tips'],
-  GuideStep: ['objectiveId type text optional done count target foundInRaid maps spots bring keys tips note pictures', 'items anyItem keyGroups source'],
+  Guide: ['questId steps bring keys handIn note pictures missing fails unlock restartable otherMode removed', 'given choices tips closes'],
+  GuideStep: ['objectiveId type text optional done count target foundInRaid maps spots bring keys tips note pictures conditions build', 'items anyItem keyGroups source confirmed'],
+  Condition: ['kind text items', ''],
+  Build: ['weapon needs needsAnyOf specs', ''],
+  BuildSpec: ['name compare value', ''],
   GuideSpot: ['id map x y z floor mine', ''],
   Picture: ['id url takenAt', ''],
   Tip: ['text checked', ''],
@@ -37,15 +40,29 @@ export function checkGuide(guide, where) {
   });
   guide.tips.forEach(tip => shape(tip, 'Tip', where));
   guide.pictures.forEach(picture => shape(picture, 'Picture', where));
+  assert.equal(typeof guide.restartable, 'boolean', where);
+  assert.ok([null, 'pvp-season', 'regular', 'pve'].includes(guide.otherMode), where);
+  [...guide.fails, ...guide.closes, ...guide.unlock].forEach(text => assert.ok(!/[0-9a-f]{24}|_/.test(text), `${where}: ${text}`));
   for (const step of guide.steps) {
     shape(step, 'GuideStep', where);
-    assert.ok(['data', 'screenshot'].includes(step.source), where);
+    assert.ok(['data', 'screenshot', 'guides'].includes(step.source), where);
+    assert.equal(step.confirmed !== null, step.source === 'guides', where);
     step.maps.forEach(map => shape(map, 'MapRef', where));
     step.spots.forEach(spot => {
       shape(spot, 'GuideSpot', where);
       assert.equal(spot.mine, spot.id !== null, `${where}: only a saved spot has an id`);
     });
     [step.bring, step.items, step.keys, ...step.keyGroups].forEach(list => items(list, where));
+    step.conditions.forEach(condition => {
+      shape(condition, 'Condition', where);
+      assert.ok(!/[0-9a-f]{24}|_/.test(condition.text), `${where}: ${condition.text}`);
+      items(condition.items, where);
+    });
+    if (step.build) {
+      shape(step.build, 'Build', where);
+      items([step.build.weapon, ...step.build.needs], where);
+      step.build.specs.forEach(spec => shape(spec, 'BuildSpec', where));
+    }
     step.tips.forEach(tip => shape(tip, 'Tip', where));
     step.pictures.forEach(picture => shape(picture, 'Picture', where));
   }
@@ -69,10 +86,27 @@ for (const row of rows) {
   spots += guide.steps.reduce((n, step) => n + step.spots.length, 0);
   floors += guide.steps.reduce((n, step) => n + step.spots.filter(spot => spot.floor).length, 0);
   keyed += guide.steps.filter(step => step.keys.length).length;
-  if (!row.known) assert.ok(guide.steps.every(step => step.source === 'screenshot'), row.id);
+  if (!row.known) assert.ok(guide.steps.every(step => step.source === (row.fromGuides ? 'guides' : 'screenshot')), row.id);
 }
 assert.ok(spots > 500 && floors > 100, `places and floors: ${spots}, ${floors}`);
 assert.ok(keyed > 10, 'some steps need keys');
+// those from player guides that are not in the logs: their steps, none done, nothing kept
+for (const row of (await mock.request('quests.notSeen')).quests) {
+  const guide = await mock.request('guide.get', { id: row.id });
+  assert.equal(guide.questId, row.id);
+  checkGuide(guide, row.id);
+  assert.ok(guide.steps.length && guide.steps.every(step => step.source === 'guides' && !step.done), row.id);
+  assert.match(guide.missing, /From player guides.*(by itself|"Name it")/, row.id);
+}
+const waiting = rows.find(row => row.likelyNames.length);
+assert.equal(waiting.name, '');
+const named = await mock.request('quests.name', { id: waiting.id, name: waiting.likelyNames[0] });
+assert.deepEqual([named.fromGuides, named.likelyNames], [true, []]);
+const guided = await mock.request('guide.get', { id: waiting.id });
+checkGuide(guided, waiting.id);
+assert.equal(guided.steps[0].source, 'guides');
+await mock.request('objectives.set', { questId: waiting.id, objectiveId: guided.steps[0].objectiveId, done: true });
+assert.equal((await mock.request('guide.get', { id: waiting.id })).steps[0].done, true);
 await assert.rejects(mock.request('guide.get', { id: 'nothing' }));
 
 // keeping a spot: from a recent screenshot onto a step, onto the map, and away again
@@ -105,6 +139,15 @@ assert.deepEqual(kept.pictures, []);
 assert.deepEqual(wantedSpot(new URLSearchParams('spot=1.5,-2,30')), { x: 1.5, y: -2, z: 30, mine: false });
 assert.deepEqual(wantedSpot(new URLSearchParams('spot=1,2,3,mine')), { x: 1, y: 2, z: 3, mine: true });
 for (const bad of ['', 'spot=1,2', 'spot=a,b,c', 'spot=1,,3']) assert.equal(wantedSpot(new URLSearchParams(bad)), null, bad);
+
+// the spot of an extract step stands for the exit pin there, the players' own before a Scav's; any other step draws one
+const exitPin = (id, kind, faction) => ({ id, kind, faction, x: 10, y: 0, z: 10 });
+const asks = type => ({ call: async () => ({ name: 'Quest', objectives: [{ id: 'o', type, text: 'Text' }] }) });
+const wanted = { questId: 'q', objectiveId: 'o', spot: { x: 10, y: 0, z: 10, mine: false } };
+const all = [exitPin('scav', 'extract', 'scav'), exitPin('pmc', 'extract', 'pmc'), exitPin('door', 'key', null)];
+assert.deepEqual((await spotPins(asks('extract'), [], wanted, all)).pins.map(pin => pin.id), ['pmc']);
+assert.deepEqual((await spotPins(asks('extract'), [all[0]], wanted, all)).pins.map(pin => pin.id), ['scav']);
+assert.equal((await spotPins(asks('visit'), [], wanted, all)).extra.id, 'guide:spot');
 
 console.log(`ok  guides for ${rows.length} quests, ${spots} spots (${floors} on a named floor)`);
 process.exit(0);

@@ -33,6 +33,12 @@ public record QuestRow
     public string Id { get; init; } = "";
     public string Name { get; init; } = "";
     public bool Known { get; init; }
+
+    /// <summary>The data does not have it yet; its name and steps may come from player guides.</summary>
+    public bool FromGuides { get; init; }
+
+    /// <summary>For a quest without a name: what it may be. The player says which.</summary>
+    public IReadOnlyList<string> LikelyNames { get; init; } = [];
     public string Group { get; init; } = "side";
     public Trader Trader { get; init; } = new("", "Unknown trader", null);
     public string Type { get; init; } = "other";
@@ -45,6 +51,9 @@ public record QuestRow
     public int ObjectivesDone { get; init; }
     public int ObjectivesTotal { get; init; }
     public int PinCount { get; init; }
+
+    /// <summary>Probably no longer in the game. It is then never available; active, it counts like any other.</summary>
+    public bool Removed { get; init; }
 
     /// <summary>From a Tasks screenshot, for an open quest.</summary>
     public GameProgress? GameProgress { get; init; }
@@ -65,6 +74,14 @@ public sealed partial record QuestDetail : QuestRow
     public IReadOnlyList<Item> RequiredKeys { get; init; } = [];
     public IReadOnlyList<Item> StartItems { get; init; } = [];
     public IReadOnlyList<Reward> Rewards { get; init; } = [];
+
+    /// <summary>What makes the quest fail, and the quests finishing it fails; as in its guide.</summary>
+    public IReadOnlyList<string> Fails { get; init; } = [];
+    public IReadOnlyList<string> Closes { get; init; } = [];
+    public bool Restartable { get; init; }
+
+    /// <summary>"pvp-season", "regular" or "pve" for a quest taken from that mode's data; otherwise null.</summary>
+    public string? OtherMode { get; init; }
 }
 
 /// <summary>The contract's Objective: the data's objective with the player's progress.</summary>
@@ -86,6 +103,12 @@ public sealed record ObjectiveState
     public IReadOnlyList<Item> Items { get; init; } = [];
     public bool AnyItem { get; init; }
     public IReadOnlyList<string> PinIds { get; init; } = [];
+
+    /// <summary>What decides whether the step counts, beyond what its text says.</summary>
+    public IReadOnlyList<Condition> Conditions { get; init; } = [];
+
+    /// <summary>For a weapon build: what the modded weapon must have and reach.</summary>
+    public WeaponBuild? Build { get; init; }
 }
 
 public sealed record Suggestion(string Id, string Name, string Reason);

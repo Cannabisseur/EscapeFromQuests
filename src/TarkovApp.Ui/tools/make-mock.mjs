@@ -5,11 +5,12 @@
 // Reads tarkov.dev PvE downloads and tarkov-dev's map config only (no logs, nothing personal) and
 // writes wwwroot/mock/*.json. The quest states are invented, with a fixed seed. The files are large
 // and made from game data, so they are not in git.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { buildItemsMock } from './make-mock-items.mjs';
+import { createMockConditions, createMockOutcomes } from './make-mock-details.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataArg = process.argv.indexOf('--data');
@@ -24,6 +25,15 @@ const mapsEn = read('maps_en.json').data;
 const itemsEn = read('items_en.json').data;
 const tradersData = read('traders.json').data;
 const mapConfig = read('mapcfg.json');
+// only for the names of item groups, and left out by an older copy of the data
+const itemsData = existsSync(path.join(dataDir, 'items.json')) ? read('items.json').data : null;
+// quests the app takes to be gone from the game
+const removedIds = new Set(Object.keys(JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.Data', 'removed-quests.json'), 'utf8')).quests));
+// whose quests each counter of finished quests counts, and from which loyalty level
+const counters = new Map(JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.Data', 'quest-counters.json'), 'utf8')).counters.map(c => [c.id, c]));
+// requirements added to a whole quest by hand
+const addedRequirements = new Map(JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.Data', 'corrections.json'), 'utf8')).corrections
+  .filter(c => c.field === 'unlock').map(c => [c.quest, c.value]));
 
 const PLAYER_LEVEL = 37;
 const FACTION = 'BEAR';
@@ -81,6 +91,14 @@ const trader = id => {
   return { id, name: traderNames[normalized] ?? normalized, imageUrl: data?.imageLink ?? null };
 };
 
+// the app's words for a "finish N quests" condition (QuestCounters.Text)
+const questCountText = (gate, traderId) => {
+  const start = `Finish ${gate.value} of ${trader(traderId).name}'s`;
+  const counter = counters.get(gate.variableId);
+  if (counter?.trader !== traderId || !counter.level) return `${start} quests from a certain loyalty level (tarkov.dev does not say which)`;
+  return counter.confirmed ? `${start} loyalty level ${counter.level} quests` : `${start} quests, probably from loyalty level ${counter.level}`;
+};
+
 const iconUrl = id => `https://assets.tarkov.dev/${id}-icon.webp`;
 const item = (id, count = 1, foundInRaid = false) => {
   const quest = tasksFile.questItems[id];
@@ -136,7 +154,7 @@ for (const task of failable.slice(0, 5)) state.set(task.id, { status: 'failed', 
 const suggestions = [];
 for (const task of tasks) {
   if (suggestions.length >= 3) break;
-  if (state.get(task.id).status !== 'complete') continue;
+  if (removedIds.has(task.id) || state.get(task.id).status !== 'complete') continue;
   const later = (followers.get(task.id) ?? []).find(id => ['active', 'complete'].includes(state.get(id)?.status));
   if (!later || task.objectives.length === 0 || random() > 0.3) continue;
   state.set(task.id, { status: 'active', source: 'log', since: daysAgo(30, 60) });
@@ -149,6 +167,15 @@ for (const task of tasks.filter(t => state.get(t.id).status === 'active').slice(
 }
 for (const task of tasks.filter(t => state.get(t.id).status === 'available').slice(0, 1)) {
   state.set(task.id, { status: 'active', source: 'manual', since: daysAgo(0, 3) });
+}
+
+// Those probably gone stay locked, but for one finished long ago and one still open, to show how each looks.
+const SHOWN_REMOVED = { '5c0d0d5086f774363760aef2': 'complete', '5ede567cfa6dc072ce15d6e3': 'active' };
+for (const id of removedIds) {
+  if (!taskById.has(id)) continue;
+  const status = SHOWN_REMOVED[id] ?? 'locked';
+  const source = status === 'locked' ? 'none' : 'log';
+  state.set(id, { status, source, since: status === 'locked' ? null : daysAgo(20, 40) });
 }
 
 // ---- objectives -------------------------------------------------------------------------------
@@ -574,6 +601,22 @@ write('maps.json', {
   maps: ordered.map(name => ({ map: name, name: displayName.get(name), drawable: mapFiles.get(name).projection.kind !== 'none' })),
 });
 
+// an exit or transit an objective names, as the maps show it
+const exitName = name => {
+  const key = name.trim();
+  for (const map of rawMaps) {
+    const exit = (map.extracts ?? []).find(e => e.name === key);
+    if (exit) return mapsTr(exit.name);
+    const transit = (map.transits ?? []).find(t => t.description === `${key}_DESC`);
+    if (transit) return mapsTr(transit.description);
+  }
+  return tasksEn[name] ?? tasksEn[key] ?? key;
+};
+const { conditionsOf, buildOf } = createMockConditions({ tr, itemsEn, itemsData, item, exitName });
+const { failsOf, closesOf } = createMockOutcomes({
+  tasks, tr, itemsEn, mobName: key => mapsTr(key).replaceAll('\n', ' '), traderName: id => trader(id).name, exitName,
+});
+
 const rows = [];
 const details = {};
 for (const task of tasks) {
@@ -597,12 +640,13 @@ for (const task of tasks) {
       maps: objectiveMaps(task, objective),
       items: objectiveItems(objective),
       anyItem: anyItem(objective),
+      conditions: conditionsOf(objective),
+      build: buildOf(objective),
     };
   });
   const levelRequirement = task.traderRequirements.find(r => r.requirementType === 'level');
-  const gate = task.otherRequirements?.find(r => r.type === 'globalVariable');
-  const loyaltyLevel = levelRequirement?.value
-    ?? (gate ? (task.minPlayerLevel < 15 ? 1 : task.minPlayerLevel < 25 ? 2 : task.minPlayerLevel < 35 ? 3 : 4) : null);
+  const gate = task.otherRequirements?.find(r => r.type === 'questPool' || r.type === 'globalVariable');
+  const loyaltyLevel = levelRequirement?.value ?? (gate ? counters.get(gate.variableId)?.level ?? null : null);
   rows.push(exactKeys({
     id: task.id,
     name: tr(task.name),
@@ -616,8 +660,11 @@ for (const task of tasks) {
     status: current.status,
     source: current.source,
     since: current.since,
+    removed: removedIds.has(task.id),
     gameProgress: current.status === 'active' ? gameProgress.get(task.id) ?? null : null,
-  }, ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'gameProgress'], 'QuestRow'));
+    fromGuides: false,
+    likelyNames: [],
+  }, ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'removed', 'gameProgress', 'fromGuides', 'likelyNames'], 'QuestRow'));
 
   const requirements = [];
   for (const requirement of task.taskRequirements) {
@@ -630,13 +677,24 @@ for (const task of tasks) {
   for (const r of task.traderRequirements) {
     const name = trader(r.trader).name;
     requirements.push({
-      kind: r.requirementType === 'level' ? 'loyalty' : 'reputation',
-      text: r.requirementType === 'level' ? `${name} loyalty level ${r.value}` : `${name} reputation ${r.compareMethod} ${r.value}`,
+      kind: r.requirementType === 'level' ? 'loyalty' : 'standing',
+      text: r.requirementType === 'level' ? `${name} loyalty level ${r.value}` : `${name} standing ${r.compareMethod} ${r.value}`,
       met: null,
       questId: null,
     });
   }
-  if (gate) requirements.push({ kind: 'gate', text: `${gate.value} finished ${gate.value === 1 ? 'quest' : 'quests'} for ${trader(task.trader).name} at one loyalty level`, met: null, questId: null });
+  if (gate) {
+    const counted = (gate.quests ?? []).map(id => taskById.get(id)).filter(t => t && state.has(t.id))
+      .map(t => ({ id: t.id, name: tr(t.name), done: state.get(t.id).status === 'complete' }));
+    const met = counted.length && counted.filter(q => q.done).length >= gate.value ? true : null;
+    requirements.push({ kind: 'questCount', text: questCountText(gate, task.trader), met, questId: null, counted });
+  }
+  for (const r of task.otherRequirements?.filter(o => o.type === 'dialogue') ?? []) {
+    requirements.push({ kind: 'dialogue', text: `Talk to ${(r.traders ?? []).map(id => trader(id).name).join(' or ') || 'a trader'}`, met: null, questId: null });
+  }
+  const wait = task.availableDelaySecondsMin >= 60 ? Math.round(task.availableDelaySecondsMin / 360) / 10 : 0;
+  if (wait) requirements.push({ kind: 'delay', text: `Appears ${wait} hours after its other requirements are met`, met: null, questId: null });
+  if (addedRequirements.has(task.id)) requirements.push({ kind: 'other', text: addedRequirements.get(task.id), met: null, questId: null });
 
   const keyIds = [...new Set([...(task.neededKeys ?? []).flatMap(n => n.keys ?? []), ...task.objectives.flatMap(o => (o.requiredKeys ?? []).flat())])];
   const rewards = [];
@@ -655,34 +713,72 @@ for (const task of tasks) {
     imageUrl: task.taskImageLink ?? null,
     wikiUrl: task.wikiLink ?? null,
     objectives,
-    requirements,
+    requirements: requirements.map(r => ({ counted: [], ...r })),
     requiredKeys: keyIds.map(id => item(id)),
     startItems: (task.startRewards.items ?? []).map(r => item(r.item, r.count)),
     rewards,
     unlocks: [...new Set(followers.get(task.id) ?? [])]
+      .filter(id => !removedIds.has(id) || state.get(id).status === 'active')
       .map(id => ({ id, name: tr(taskById.get(id).name) }))
       .sort((a, b) => a.name.localeCompare(b.name)),
+    fails: failsOf(task),
+    closes: closesOf(task),
+    // what the guide says besides earlier quests and levels; quests.get has them among the requirements
+    unlock: requirements.filter(r => ['standing', 'questCount', 'dialogue', 'delay', 'other'].includes(r.kind)).map(r => r.text),
+    restartable: Boolean(task.restartable),
+    otherMode: null,
   };
 }
 
+// One quest as if the mode's own data lacked it, to show how the app says where a borrowed one comes from.
+const borrowed = tasks.find(task => state.get(task.id).status === 'active');
+if (borrowed) details[borrowed.id].otherMode = 'pvp-season';
+
 // Quests tarkov.dev does not know: only the trader and the date are in the logs.
 const unknownTraders = ['54cb50c76803fa8b248b4571', '54cb57776803fa99248b456e', '58330581ace78e27b8b10cee', '5c0647fdd443bc2504c2d371', '5a7c2eca46aef81a7ca2145d'];
-for (let i = 0; i < 8; i += 1) {
-  const id = `6b00000000000000000000${String(i + 1).padStart(2, '0')}`;
+// the app's own list of quests the data lacks: one of them is shown by its id, one waits for its name
+const extraQuests = JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.App', 'Guides', 'extra-quests.json'), 'utf8')).quests;
+const jaeger = '5c0647fdd443bc2504c2d371';
+const unknownRow = (id, traderId, more = {}) => {
   rows.push({
-    id, name: '', known: false, group: 'side', trader: trader(pick(unknownTraders)), type: 'other',
-    loyaltyLevel: null, minLevel: null, maps: [], status: 'active', source: 'log', since: daysAgo(0, 25),
-    gameProgress: i === 0 ? { percent: 50, seenAt: iso(NOW - 3_600_000) } : null,
+    id, name: '', known: false, group: 'side', trader: trader(traderId), type: 'other',
+    loyaltyLevel: null, minLevel: null, maps: [], status: 'active', source: 'log', since: daysAgo(0, 25), removed: false,
+    gameProgress: null, fromGuides: false, likelyNames: [], ...more,
   });
-  details[id] = { description: null, imageUrl: null, wikiUrl: null, objectives: [], requirements: [], requiredKeys: [], startItems: [], rewards: [], unlocks: [] };
+  details[id] = { description: null, imageUrl: null, wikiUrl: null, objectives: [], requirements: [], requiredKeys: [], startItems: [], rewards: [], unlocks: [], fails: [], closes: [], unlock: [], restartable: false, otherMode: null };
+};
+for (let i = 0; i < 8; i += 1) {
+  unknownRow(`6b00000000000000000000${String(i + 1).padStart(2, '0')}`, pick(unknownTraders),
+    i === 0 ? { gameProgress: { percent: 50, seenAt: iso(NOW - 3_600_000) } } : {});
 }
+const mapRef = map => ({ map, name: displayName.get(map) ?? map });
+const byId = extraQuests.find(q => q.id === '6afff81825e7cd0e1237ebb5');
+unknownRow(byId.id, jaeger, {
+  name: byId.name, fromGuides: true, maps: [...new Set(byId.steps.flatMap(s => s.maps ?? []))].map(mapRef),
+});
+unknownRow('6b0000000000000000000099', jaeger, {
+  likelyNames: extraQuests.filter(q => q.after.includes('trails')).map(q => q.name),
+});
 
 write('quests.json', { rows });
 write('story.json', storyMock());
-write('items.json', buildItemsMock({ dataDir, tasks, state, item, tr, faction: FACTION }));
+const wanted = tasks.filter(t => !removedIds.has(t.id) || state.get(t.id).status === 'active');
+write('items.json', buildItemsMock({ dataDir, tasks: wanted, state, item, tr, faction: FACTION }));
 write('quest-details.json', details);
-// the app's own tips, so the browser shows what the app shows
-write('tips.json', JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.App', 'Guides', 'tips.json'), 'utf8')));
+// the app's own tips, from every file of the folder, so the browser shows what the app shows;
+// without those on the other faction's quests, which the mock player does not have
+const tipFolder = path.join(here, '..', '..', 'TarkovApp.App', 'Guides', 'tips');
+write('tips.json', {
+  tips: readdirSync(tipFolder).filter(name => name.endsWith('.json')).sort()
+    .flatMap(name => JSON.parse(readFileSync(path.join(tipFolder, name), 'utf8')).tips ?? [])
+    .filter(tip => details[tip.quest]),
+});
+write('extra.json', {
+  quests: extraQuests.map(q => ({
+    key: q.key, name: q.name, aliases: q.aliases ?? [], trader: q.trader, id: q.id ?? null, note: q.note ?? null,
+    after: q.after, rewards: q.rewards ?? null, confirmed: q.confirmed, steps: q.steps.map(s => ({ id: s.id, text: s.text, confirmed: s.confirmed, maps: (s.maps ?? []).map(mapRef) })),
+  })),
+});
 write('app.json', {
   appState: exactKeys({
     mode: 'pve',

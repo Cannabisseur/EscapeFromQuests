@@ -1,0 +1,285 @@
+{
+  "about": "Quests the data still holds that patch 1.4 or an earlier one removed or replaced. The app shows them as \"Probably no longer in the game\" until the logs, a Tasks screenshot or the player say one is active. An entry needs a second source besides the community wiki; no current quest needs any of these.",
+  "quests": {
+    "5d6fb2c086f77449da599c24": {
+      "name": "An Apple a Day Keeps the Doctor Away",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Therapist's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/therapist/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5c0d0d5086f774363760aef2": {
+      "name": "Athlete",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Therapist's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/therapist/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5a27bb5986f7741dfb660900": {
+      "name": "Cargo X - Part 3",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Peacekeeper's quests does not have it. Parts 1 and 2 are not in the data; the series goes on as \"Cargo X\".",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/peacemaker/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ae4499a86f77449783815db": {
+      "name": "Charisma Brings Success",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Ragman's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/ragman/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "675c04f4db8807b75d0f38e8": {
+      "name": "Closer to the People",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Therapist's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/therapist/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "63ab180c87413d64ae0ac20a": {
+      "name": "Dangerous Road",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Therapist's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/therapist/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "6179acbdc760af5ad2053585": {
+      "name": "Easy Job - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Prapor's quests does not have it. \"Easy Job\" now asks for these kills itself.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/prapor/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ac3460c86f7742880308185": {
+      "name": "Farming - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Mechanic's quests does not have it. Part 1 is not in the data; the series goes on as \"Farming\".",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/mechanic/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5c0bdb5286f774166e38eed4": {
+      "name": "Flint",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Skier's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/skier/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5a27d2af86f7744e1115b323": {
+      "name": "Friend From the West - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Skier's quests does not have it. Part 1 is not in the data; the series goes on as \"Friend From the West\". The wiki's page of the quest says so too.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/skier/quests",
+        "https://escapefromtarkov.miraheze.org/wiki/Friend_From_the_West_-_Part_2"
+      ],
+      "date": "2027-01-01"
+    },
+    "64e7b99017ab941a6f7bf9d7": {
+      "name": "Gendarmerie - Mall Cop",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Prapor's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/prapor/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "64e7b9a4aac4cd0a726562cb": {
+      "name": "Gendarmerie - Tickets, Please",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Prapor's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/prapor/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "639135b04ed9512be67647d7": {
+      "name": "Glory to CPSU - Part 1",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Prapor's quests does not have it. \"Glory to CPSU\" has its step and stands in its place.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/prapor/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "639135cd8ba6894d155e77cb": {
+      "name": "House Arrest - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Skier's quests does not have it. Part 1 is not in the data; the series goes on as \"House Arrest\".",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/skier/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ac3479086f7742880308199": {
+      "name": "Insider",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Mechanic's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/mechanic/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "59c93e8e86f7742a406989c4": {
+      "name": "Loyalty Buyout",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Skier's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/skier/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5d6fbc2886f77449d825f9d3": {
+      "name": "Mentor",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Peacekeeper's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/peacemaker/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ae449a586f7744bde357696": {
+      "name": "No Fuss Needed",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Ragman's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/ragman/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ae448a386f7744d3730fff0": {
+      "name": "Only Business",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Ragman's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/ragman/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5c12452c86f7744b83469073": {
+      "name": "Perfect Mediator",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Prapor's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/prapor/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "6573387d0b26ed4fde798de3": {
+      "name": "Pets Won't Need It - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Therapist's quests does not have it. \"Pets Won't Need It\" now asks for the same three pharmacies.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/therapist/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "675c1ec7a46173572a0bf20a": {
+      "name": "Rite of Passage",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Jaeger's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/jaeger/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "596a204686f774576d4c95de": {
+      "name": "Sanitary Standards - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Therapist's quests does not have it. \"Sanitary Standards\" now asks for the gas analyzers.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/therapist/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5d25e48d86f77408251c4bfb": {
+      "name": "Shady Business",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Jaeger's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/jaeger/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ac346cf86f7741d63233a02": {
+      "name": "Signal - Part 3",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Mechanic's quests does not have it. Only parts 3 and 4 of the series are left, and they only need each other.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/mechanic/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ac346e886f7741d6118b99b": {
+      "name": "Signal - Part 4",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Mechanic's quests does not have it. Only parts 3 and 4 of the series are left, and they only need each other.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/mechanic/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5a03173786f77451cb427172": {
+      "name": "Spa Tour - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Peacekeeper's quests does not have it. Only parts 2 and 6 of the series are left in the data.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/peacemaker/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5a27ba9586f7741b543d8e85": {
+      "name": "Spa Tour - Part 6",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Peacekeeper's quests does not have it. Only parts 2 and 6 of the series are left in the data.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/peacemaker/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5b47876e86f7744d1c353205": {
+      "name": "The Blood of War - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Ragman's quests does not have it. Part 1 is not in the data.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/ragman/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5ede567cfa6dc072ce15d6e3": {
+      "name": "The Bunker - Part 2",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Prapor's quests does not have it. \"The Bunker\" now asks for the same doors.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/prapor/quests"
+      ],
+      "date": "2027-01-01"
+    },
+    "5d25e2a986f77409dd5cdf2a": {
+      "name": "The Survivalist Path - Combat Medic",
+      "reason": "The community wiki files it under removed content, and tarkov.help's list of Jaeger's quests does not have it.",
+      "sources": [
+        "https://escapefromtarkov.miraheze.org/wiki/Category:Historical_content",
+        "https://tarkov.help/en/trader/jaeger/quests"
+      ],
+      "date": "2027-01-01"
+    }
+  }
+}

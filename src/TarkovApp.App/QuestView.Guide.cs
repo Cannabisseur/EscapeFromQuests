@@ -35,6 +35,9 @@ internal sealed partial class QuestView
     /// <summary>The Tasks screenshots read, for the steps of quests the data does not know.</summary>
     public IReadOnlyList<ScreenRead> ScreenReads { get; init; } = [];
 
+    /// <summary>The quests of the logs that the data lacks and player guides describe.</summary>
+    public ExtraJoin Extras { get; init; } = ExtraJoin.None;
+
     // what the player kept belongs to the mode and account it was made in
     private bool Kept(string mode, string account) =>
         mode == _log.Mode && (account.Length == 0 || _log.Account is null || account == _log.Account);
@@ -51,7 +54,7 @@ internal sealed partial class QuestView
     {
         if (_data.Quests.Find(id) is not { } quest)
         {
-            return Find(id) is null ? null : FromScreens(id);
+            return Find(id) is null ? null : Extras.For(id) is { } extra ? FromGuides(id, extra) : FromScreens(id);
         }
 
         var status = Row(quest).Status;
@@ -67,8 +70,20 @@ internal sealed partial class QuestView
             HandIn = kit.HandIn,
             Choices = kit.Choices,
             Given = quest.StartItems,
+            Fails = quest.Fails,
+            Closes = quest.Closes,
+            Unlock = [.. quest.Rules.Where(rule => Opens(rule, quest)).Select(rule => rule.Text)],
+            Restartable = quest.Restartable,
+            OtherMode = quest.OtherMode,
+            Removed = quest.Removed,
         };
     }
+
+    // The rules of a quest the guide says besides the earlier quests and the player's level; the loyalty
+    // level of the quest's own trader stands beside its name already.
+    private static bool Opens(UnlockRule rule, Quest quest) =>
+        rule.Kind is "standing" or "questCount" or "dialogue" or "delay" or "other"
+        || (rule.Kind == "loyalty" && rule.TraderId != quest.Trader.Id);
 
     /// <summary>
     /// The open steps of active quests that a spot on this map could belong to; those without a spot there come
@@ -136,7 +151,7 @@ internal sealed partial class QuestView
             Y = spot.Y,
             Z = spot.Z,
             Title = quest?.Name ?? Find(spot.QuestId)?.Name ?? UnknownName,
-            Subtitle = objective?.Text,
+            Subtitle = objective?.Text ?? Extras.StepText(spot.QuestId, spot.ObjectiveId),
             QuestId = spot.QuestId,
             ObjectiveId = spot.ObjectiveId,
             ObjectiveType = objective?.Type,
@@ -168,9 +183,41 @@ internal sealed partial class QuestView
                 Source = GuideSource.Screenshot,
             };
         }).ToList();
+        var likely = Extras.Likely(id);
         return Guide(id, steps, steps.Count == 0
             ? "tarkov.dev does not list this quest. Open it on the game's Tasks screen and take a screenshot, and its objectives show here."
+                + (likely.Count == 0 ? "" : $" Going by what you have finished, it may be {string.Join(" or ", likely)}: "
+                    + "give it its name on the Quests screen and the steps from player guides show here.")
             : "tarkov.dev does not list this quest: these steps were read from your Tasks screenshot, without places or items.");
+    }
+
+    // A quest the data does not have yet, in our words from player guides; what a Tasks screenshot showed of
+    // it follows.
+    private Guide FromGuides(string id, ExtraQuests.Quest extra)
+    {
+        var finished = _log.Quests.GetValueOrDefault(id)?.Status == QuestStatus.Complete;
+        var read = FromScreens(id).Steps;
+        var steps = extra.Steps.Select(step =>
+        {
+            var stepId = extra.StepId(step);
+            return new GuideStep
+            {
+                ObjectiveId = stepId,
+                Type = "other",
+                Text = step.Text,
+                Done = _ticks.TryGetValue((id, stepId), out var tick) ? tick.Done : finished,
+                Maps = [.. step.Maps.Select(MapOf)],
+                Spots = [.. SpotsOf(id, stepId).Select(AsSpot)],
+                Note = NoteOf(id, stepId),
+                Pictures = PicturesOf(id, stepId),
+                Source = GuideSource.Guides,
+                Confirmed = step.Confirmed,
+            };
+        }).Concat(read).ToList();
+        var guide = Guide(id, steps, "tarkov.dev does not list this quest yet: these steps are in our own words, "
+            + "from player guides, and the map has no pins for them."
+            + (read.Count == 0 ? "" : " What your Tasks screenshot showed follows them."));
+        return extra.Note is { } note ? guide with { Tips = [new Tip(note, extra.Confirmed), .. guide.Tips] } : guide;
     }
 
     private Guide Guide(string id, IReadOnlyList<GuideStep> steps, string? missing) =>
@@ -214,6 +261,8 @@ internal sealed partial class QuestView
             Keys = data.Keys,
             KeyGroups = data.KeyGroups,
             Tips = GuideTips.For(quest.Id, state.Id),
+            Conditions = state.Conditions,
+            Build = state.Build,
             Note = NoteOf(quest.Id, state.Id),
             Pictures = PicturesOf(quest.Id, state.Id),
         };

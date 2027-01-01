@@ -63,6 +63,7 @@ export const STATUS_WORD = {
   failed: 'failed',
   available: 'available',
   locked: 'locked',
+  notSeen: 'not in your logs', // a quest from player guides that no quest of the logs is yet
 };
 
 export const STATUS_ICON = {
@@ -71,6 +72,7 @@ export const STATUS_ICON = {
   failed: 'cross',
   available: 'plus',
   locked: 'lock',
+  notSeen: 'question',
 };
 
 // Quest and objective types the interface has icons for. The contract does not list the values, so

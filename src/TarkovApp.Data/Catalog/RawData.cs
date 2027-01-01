@@ -14,4 +14,8 @@ internal sealed record RawData(
     Dictionary<string, TraderDto>? Traders,
     Dictionary<string, string>? TradersEn,
     Dictionary<string, HideoutDto>? Hideout,
-    Dictionary<string, string>? HideoutEn);
+    Dictionary<string, string>? HideoutEn)
+{
+    /// <summary>The quests taken from another mode's list, and which, by quest id.</summary>
+    public IReadOnlyDictionary<string, string> Borrowed { get; init; } = new Dictionary<string, string>();
+}

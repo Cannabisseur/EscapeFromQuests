@@ -82,7 +82,7 @@
     {
       "quest": "67a0967c003a9986cb0f5ac1",
       "objective": "67dc294d681db91b2fa3b279",
-      "text": "The BTR has to be standing still: climb aboard and give the driver the bottle. On Woods, try waiting at its USEC checkpoint stop.",
+      "text": "The BTR has to be standing at a stop: climb aboard and give the driver the bottle.",
       "checked": false,
       "sources": [
         "https://tarkov.aquapado.com/guide/en/quest/sensory-analysis-part-1/",
@@ -161,6 +161,15 @@
       "checked": false,
       "sources": [
         "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/faire-amende-honorable/"
+      ]
+    },
+    {
+      "quest": "5d25b6be86f77444001e1b89",
+      "objective": "5d2deedc86f77459121c3118",
+      "text": "A door that needs the ZB-014 key is a few metres from this spot. Guides do not say whether you need it, so bring the key if you have it.",
+      "checked": false,
+      "sources": [
+        "https://json.tarkov.dev/pve/maps"
       ]
     }
   ]

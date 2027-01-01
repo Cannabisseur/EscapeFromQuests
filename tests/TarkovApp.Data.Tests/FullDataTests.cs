@@ -59,6 +59,7 @@ public sealed partial class FullDataTests
 
     private static readonly Lazy<TarkovData> Loaded = new(() => TarkovData.LoadFilesAsync(GameMode.Pve, new PayloadFiles(
         Full("tasks_pve.json"), Full("tasks_en_pve.json"), Full("maps.json"), Full("maps_en.json"), Full("mapcfg.json"),
+        Items: File.Exists(Full("items.json")) ? Full("items.json") : null,
         ItemsEn: Full("items_en.json"), Traders: Full("traders.json"), Hideout: Full("hideout.json"))).GetAwaiter().GetResult());
 
     private static TarkovData Data => Loaded.Value;
@@ -85,7 +86,7 @@ public sealed partial class FullDataTests
         Assert.Equal(523, Data.Quests.All.Count);
         Assert.Equal(1450, objectives.Count);
         Assert.Equal(1450, objectives.Select(o => o.Id).Distinct().Count()); // PinBuilder takes a flat set of done ids
-        Assert.Equal(564, objectives.Count(o => o.Positions.Count > 0));
+        Assert.Equal(564 + 2, objectives.Count(o => o.Positions.Count > 0)); // two placed by hand (corrections.json)
         Assert.Equal(247, Data.Quests.All.Count(q => q.Objectives.Any(o => o.Positions.Count > 0)));
     }
 
@@ -184,14 +185,14 @@ public sealed partial class FullDataTests
     }
 
     [FullDataFact]
-    public void The_two_Ground_Zero_points_far_off_the_map_are_dropped()
+    public void Ground_Zero_points_far_off_the_map_are_dropped()
     {
         var names = Data.Pins.Detail("ground-zero", [])!.Pins.Select(p => p.Title).ToList();
 
         Assert.DoesNotContain("UN Roadblock South", names);
         Assert.DoesNotContain("Scav Bunker", names);
         Assert.Contains("Pinewood Basement (Co-Op)", names);
-        Assert.Equal(3, Data.Maps.Find("ground-zero")!.Extracts.Count(e =>
+        Assert.Equal(2, Data.Maps.Find("ground-zero")!.Extracts.Count(e =>
             MapProjection.OutsideBounds(Data.Maps.Find("ground-zero")!.Projection, e.Position.X, e.Position.Z) > 0));
     }
 
@@ -219,8 +220,8 @@ public sealed partial class FullDataTests
             }
         }
 
-        // The one with a spot on End of the Line has others on drawable maps, so all 564 get a pin somewhere.
-        Assert.Equal(564, pinned.Count);
+        // The one with a spot on End of the Line has others on drawable maps, so all 566 get a pin somewhere.
+        Assert.Equal(566, pinned.Count);
     }
 
     [FullDataFact]
@@ -234,9 +235,8 @@ public sealed partial class FullDataTests
             .Select(e => $"{e.Quest.Name}: {e.Objective.ExitName}")
             .ToList();
 
-        // The data names this exit in a quest but does not list it among Lighthouse's extracts; it stays unplaced.
-        Assert.Equal(23, exits.Count);
-        Assert.Equal(["Information Source: Road to Reserve V-Ex"], unlinked);
+        Assert.Equal(23 + 16, exits.Count); // the data's own and those corrections.json fills in
+        Assert.Empty(unlinked);
     }
 
     [FullDataFact]
@@ -315,7 +315,7 @@ public sealed partial class FullDataTests
         Assert.DoesNotContain(report.Endpoints, e => e.Status == EndpointStatus.Rejected);
         var data = client.TryLoad(GameMode.Pve)!;
         Assert.Equal(523, data.Quests.All.Count);
-        Assert.Equal(564, data.Quests.All.SelectMany(q => q.Objectives).Count(o => o.Positions.Count > 0));
+        Assert.Equal(566, data.Quests.All.SelectMany(q => q.Objectives).Count(o => o.Positions.Count > 0));
 
         // What a start of the app reads, against what was downloaded.
         long stored = Directory.GetFiles(folder.Path, "*.json", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);

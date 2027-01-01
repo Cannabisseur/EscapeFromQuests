@@ -40,6 +40,10 @@ internal sealed class TaskDto
     public double? Experience { get; set; }
     public double? AvailableDelaySecondsMin { get; set; }
     public double? AvailableDelaySecondsMax { get; set; }
+
+    /// <summary>Requirements of corrections.json, as text: what the data has no place for.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public List<string>? AddedRequirements { get; set; }
 }
 
 internal sealed class TaskRequirementDto
@@ -48,12 +52,21 @@ internal sealed class TaskRequirementDto
     public List<string>? Status { get; set; }
 }
 
-/// <summary>What fails a quest. Only the other quest of a "taskStatus" condition is kept.</summary>
+/// <summary>What fails a quest: finishing another one, how a raid ends, who is killed, and a few more.</summary>
 internal sealed class FailConditionDto
 {
     public string? Type { get; set; }
     public string? Task { get; set; }
     public List<string>? Status { get; set; }
+    public List<string>? Maps { get; set; }
+    public List<string>? Items { get; set; }
+    public List<string>? UseAny { get; set; }
+    public string? ExitName { get; set; }
+    public List<string>? ExitStatus { get; set; }
+    public List<string>? TargetNames { get; set; }
+    public string? ShotType { get; set; }
+    public double? Value { get; set; }
+    public string? Trader { get; set; }
 }
 
 internal sealed class TraderRequirementDto
@@ -71,6 +84,9 @@ internal sealed class OtherRequirementDto
     public string? CompareMethod { get; set; }
     public double? Value { get; set; }
     public List<string>? Traders { get; set; }
+
+    /// <summary>For "questPool": the quests that count.</summary>
+    public List<string>? Quests { get; set; }
 }
 
 internal sealed class ObjectiveDto
@@ -104,6 +120,18 @@ internal sealed class ObjectiveDto
     public string? Skill { get; set; }
     public double? Level { get; set; }
     public string? Trader { get; set; }
+
+    // more of what decides whether the step counts (ConditionBuilder)
+    public List<List<string>>? UsingWeaponMods { get; set; }
+    public string? ShotType { get; set; }
+    public JsonElement? PlayerHealthEffect { get; set; }
+    public JsonElement? EnemyHealthEffect { get; set; }
+    public JsonElement? HealthEffect { get; set; }
+    public double? DogTagLevel { get; set; }
+    public JsonElement? MinDurability { get; set; }
+    public JsonElement? MaxDurability { get; set; }
+    public List<string>? ContainsCategory { get; set; }
+    public JsonElement? BuildAttributes { get; set; }
 }
 
 internal sealed class CompareDto
@@ -127,6 +155,10 @@ internal sealed class ZoneDto
     public List<PointDto>? Outline { get; set; }
     public double? Top { get; set; }
     public double? Bottom { get; set; }
+
+    /// <summary>Set for a place of corrections.json: placed by hand, within this many metres.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public double? HandRadius { get; set; }
 }
 
 internal sealed class LocationDto

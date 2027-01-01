@@ -1,0 +1,384 @@
+{
+  "about": "The game's counters of finished quests (\"globalVariable\" requirements): whose quests each one counts and from which loyalty level. tarkov.dev gives only the id and the number. confirmed: at least two quests of the counter agree, on guide pages and with the XP reward tier in the game data; false is shown with \"probably\". level null: not known, and the app says so. After a patch, tools/check-quests.mjs lists the counters this file does not have.",
+  "counters": [
+    {
+      "id": "6a20540cf1b67a977cc5a088",
+      "trader": "54cb50c76803fa8b248b4571",
+      "traderName": "Prapor",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/background-check",
+        "https://tarkovforge.com/task-guide/shaking-up-the-teller",
+        "https://raidsignal.com/tasks/background-check",
+        "https://tarkov.aquapado.com/guide/en/quests/prapor/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a2688488bba18e0b0187a04",
+      "trader": "54cb50c76803fa8b248b4571",
+      "traderName": "Prapor",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/anesthesia",
+        "https://raidsignal.com/tasks/job-for-a-patriot",
+        "https://tarkov.aquapado.com/guide/en/quests/prapor/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a32651a811905ed0cac0973",
+      "trader": "54cb50c76803fa8b248b4571",
+      "traderName": "Prapor",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/documents",
+        "https://tarkovforge.com/task-guide/reconnaissance",
+        "https://tarkov.aquapado.com/guide/en/quests/prapor/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a326525789ae12ecb0b2807",
+      "trader": "54cb50c76803fa8b248b4571",
+      "traderName": "Prapor",
+      "level": 4,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/unique-experience",
+        "https://tarkovforge.com/task-guide/escort",
+        "https://tarkov.aquapado.com/guide/en/quests/prapor/",
+        "game data: the XP reward is that of level 4 quests (65,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a4e4ab3ecd1145894d00990",
+      "trader": "54cb57776803fa99248b456e",
+      "traderName": "Therapist",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/shortage",
+        "https://tarkovforge.com/task-guide/shipment-tracking",
+        "https://tarkov.aquapado.com/guide/en/quests/therapist/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a4e4aed3ded7a18126603f6",
+      "trader": "54cb57776803fa99248b456e",
+      "traderName": "Therapist",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/sanitary-standards",
+        "https://tarkovforge.com/task-guide/pets-wont-need-it",
+        "https://tarkov.aquapado.com/guide/en/quests/therapist/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a4e4b28629dc64c4001967c",
+      "trader": "54cb57776803fa99248b456e",
+      "traderName": "Therapist",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/car-repair",
+        "https://tarkovforge.com/task-guide/disease-history",
+        "https://tarkov.aquapado.com/guide/en/quests/therapist/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a56925b1c30ba5a77c7c518",
+      "trader": "54cb57776803fa99248b456e",
+      "traderName": "Therapist",
+      "level": 4,
+      "confirmed": false,
+      "sources": [
+        "https://tarkovforge.com/task-guide/crisis",
+        "https://tarkov.aquapado.com/guide/en/quests/therapist/",
+        "game data: the XP reward is that of level 4 quests (65,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a59f3ba06c8949abad30871",
+      "trader": "58330581ace78e27b8b10cee",
+      "traderName": "Skier",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/chemical-part-1",
+        "https://tarkovforge.com/task-guide/the-extortionist",
+        "https://tarkov.aquapado.com/guide/en/quests/skier/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5a111de1f417ac80a163e5",
+      "trader": "58330581ace78e27b8b10cee",
+      "traderName": "Skier",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/friend-from-the-west",
+        "https://tarkovforge.com/task-guide/stirrup",
+        "https://tarkov.aquapado.com/guide/en/quests/skier/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5a115181116e807b55f258",
+      "trader": "58330581ace78e27b8b10cee",
+      "traderName": "Skier",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/rigged-game",
+        "https://tarkovforge.com/task-guide/top-secret",
+        "https://tarkov.aquapado.com/guide/en/quests/skier/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5a1192efde11cc7105b18f",
+      "trader": "58330581ace78e27b8b10cee",
+      "traderName": "Skier",
+      "level": 4,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/night-sweep",
+        "https://tarkovforge.com/task-guide/connections-up-north",
+        "https://tarkov.aquapado.com/guide/en/quests/skier/",
+        "game data: the XP reward is that of level 4 quests (65,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5ba40fe5c4eaef5610f232",
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "traderName": "Peacekeeper",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/tigr-safari-usec",
+        "https://tarkovforge.com/task-guide/master-key",
+        "https://tarkov.aquapado.com/guide/en/quests/peacekeeper/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5ba450a7851e16ce0bde44",
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "traderName": "Peacekeeper",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/scrap-metal-bear",
+        "https://tarkovforge.com/task-guide/weapons-circulation",
+        "https://tarkov.aquapado.com/guide/en/quests/peacekeeper/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5ba48b8cfd0bddb3d4d2e1",
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "traderName": "Peacekeeper",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/cargo-x",
+        "https://tarkovforge.com/task-guide/the-cleaner",
+        "https://tarkov.aquapado.com/guide/en/quests/peacekeeper/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a5ba4c57cbb93b629051591",
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "traderName": "Peacekeeper",
+      "level": 4,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/the-guide",
+        "https://tarkovforge.com/task-guide/trophies",
+        "https://tarkov.aquapado.com/guide/en/quests/peacekeeper/",
+        "game data: the XP reward is that of level 4 quests (65,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a3171c927ca9591bf4db1c4",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "traderName": "Mechanic",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/farming",
+        "https://lfcarry.com/guides/tarkov-gunsmith-part-2",
+        "https://lfcarry.com/guides/tarkov-gunsmith-part-3",
+        "https://tarkov.aquapado.com/guide/en/quests/mechanic/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a3c0fefbea2d2ad581c090b",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "traderName": "Mechanic",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/gunsmith-op-sks",
+        "https://tarkovforge.com/task-guide/gunsmith-model-870",
+        "https://tarkov.aquapado.com/guide/en/quests/mechanic/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a3cf95c6b35530c4a4f532e",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "traderName": "Mechanic",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/gunsmith-as-val-bear",
+        "https://tarkovforge.com/task-guide/fertilizers",
+        "https://tarkov.aquapado.com/guide/en/quests/mechanic/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a3d1c0990e9ffe15463e961",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "traderName": "Mechanic",
+      "level": 4,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/shooter-born-in-heaven",
+        "https://tarkovforge.com/task-guide/goals-and-means",
+        "https://tarkov.aquapado.com/guide/en/quests/mechanic/",
+        "game data: the XP reward is that of level 4 quests (65,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a43a01ccc83aceedd35f09c",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "traderName": "Jaeger",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/the-tarkov-shooter-part-1",
+        "https://tarkovforge.com/task-guide/swift",
+        "https://tarkov.aquapado.com/guide/en/quests/jaeger/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a43a095bfef0cd74c298963",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "traderName": "Jaeger",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/courtesy-visit",
+        "https://tarkovforge.com/task-guide/nostalgia",
+        "https://tarkov.aquapado.com/guide/en/quests/jaeger/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a43a13633c97d216dfc85de",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "traderName": "Jaeger",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/the-huntsman-path-secured-perimeter",
+        "https://tarkovforge.com/task-guide/foresters-duty",
+        "https://tarkov.aquapado.com/guide/en/quests/jaeger/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a43a16dde81644a7951f31b",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "traderName": "Jaeger",
+      "level": 4,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/hunting-trip",
+        "https://tarkovforge.com/task-guide/the-huntsman-path-sadist",
+        "https://tarkov.aquapado.com/guide/en/quests/jaeger/",
+        "game data: the XP reward is that of level 4 quests (65,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a4b339f18db62e03b4f7ded",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "traderName": "Ragman",
+      "level": 1,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/dressed-to-kill",
+        "https://tarkovforge.com/task-guide/gratitude",
+        "https://tarkov.aquapado.com/guide/en/quests/ragman/",
+        "game data: the XP reward (3,000) is below that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a4b4e6a30dac4b01af220aa",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "traderName": "Ragman",
+      "level": 2,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/big-sale",
+        "https://tarkovforge.com/task-guide/the-key-to-success",
+        "https://tarkov.aquapado.com/guide/en/quests/ragman/",
+        "game data: the XP reward is that of level 2 quests (10,000)"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "6a4b9c9a60b56d421cceea18",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "traderName": "Ragman",
+      "level": 3,
+      "confirmed": true,
+      "sources": [
+        "https://tarkovforge.com/task-guide/scavenger",
+        "https://tarkovforge.com/task-guide/akimbo",
+        "https://tarkov.aquapado.com/guide/en/quests/ragman/",
+        "game data: the XP reward is that of level 3 quests (28,000)"
+      ],
+      "date": "2027-01-01"
+    }
+  ]
+}

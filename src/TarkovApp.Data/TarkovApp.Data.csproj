@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="TarkovApp.Data.Tests" />
+    <EmbeddedResource Include="corrections.json" LogicalName="TarkovApp.Data.corrections.json" />
+    <EmbeddedResource Include="quest-counters.json" LogicalName="TarkovApp.Data.quest-counters.json" />
+    <EmbeddedResource Include="removed-quests.json" LogicalName="TarkovApp.Data.removed-quests.json" />
   </ItemGroup>
 
 </Project>

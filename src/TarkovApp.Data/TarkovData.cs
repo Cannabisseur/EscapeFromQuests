@@ -54,6 +54,7 @@ public sealed class TarkovData
 
     internal static TarkovData Build(GameMode mode, DateTimeOffset? updated, RawData raw)
     {
+        Corrections.Apply(Corrections.Known, mode, raw); // mistakes of the data checked by hand
         var items = ItemCatalog.Build(raw);
         var maps = MapCatalog.Build(raw, items);
         var traders = QuestBuilder.Traders(raw);

@@ -28,13 +28,7 @@ internal sealed class ScreenProgress
         IEnumerable<ScreenRead> reads, QuestLog log, IReadOnlyDictionary<string, string> names)
     {
         var progress = new ScreenProgress();
-        var applied = reads
-            .Where(r => r.Stored.State == ScreenRead.Applied
-                && r.Stored.Mode == log.Mode
-                && (r.Stored.Account.Length == 0 || log.Account is null || r.Stored.Account == log.Account)
-                && (log.ResetAt is not { } reset || r.Stored.TakenAt >= reset))
-            .OrderBy(r => r.Stored.TakenAt);
-        foreach (var read in applied)
+        foreach (var read in Applied(reads, log))
         {
             var at = read.Stored.TakenAt;
             foreach (var row in read.Data.Rows)
@@ -64,6 +58,36 @@ internal sealed class ScreenProgress
 
         return progress;
     }
+
+    /// <summary>
+    /// The log, with a quest the app takes to be gone from the game made active when an applied screenshot
+    /// shows it and nothing else speaks of it: the game had it open. Nothing is stored, so discarding the
+    /// reading takes that back.
+    /// </summary>
+    public static QuestLog Revive(QuestLog log, IEnumerable<ScreenRead> reads, Func<string, bool> gone)
+    {
+        var quests = new Dictionary<string, QuestState>(log.Quests, StringComparer.Ordinal);
+        foreach (var read in Applied(reads, log))
+        {
+            foreach (var row in read.Data.Rows)
+            {
+                if (row.QuestId is { } id && row.Status == ScreenRow.Open && gone(id) && !quests.ContainsKey(id))
+                {
+                    quests[id] = new QuestState(id, QuestStatus.Active, QuestSource.None, read.Stored.TakenAt, null);
+                }
+            }
+        }
+
+        return quests.Count == log.Quests.Count ? log : log with { Quests = quests };
+    }
+
+    // The readings that count for this mode, account and character, oldest first.
+    private static IOrderedEnumerable<ScreenRead> Applied(IEnumerable<ScreenRead> reads, QuestLog log) => reads
+        .Where(r => r.Stored.State == ScreenRead.Applied
+            && r.Stored.Mode == log.Mode
+            && (r.Stored.Account.Length == 0 || log.Account is null || r.Stored.Account == log.Account)
+            && (log.ResetAt is not { } reset || r.Stored.TakenAt >= reset))
+        .OrderBy(r => r.Stored.TakenAt);
 
     /// <summary>The quest the player gave exactly this name.</summary>
     public static string? Named(IReadOnlyDictionary<string, string> names, string name) =>

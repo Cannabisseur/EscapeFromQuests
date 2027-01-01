@@ -5,7 +5,7 @@ import { icon } from '../icons.js';
 import { recall, remember } from '../app.js';
 import { go } from '../router.js';
 import { emptyState, errorState } from '../ui/states.js';
-import { isNamed, questDetail, questName } from './quest-detail.js';
+import { SET_ASIDE, isNamed, isSetAside, questDetail, questName } from './quest-detail.js';
 import { createOperationalTab } from './operational.js';
 import { createStoryTab } from './story.js';
 import { createSuggestions } from './suggestions.js';
@@ -24,11 +24,11 @@ const FILTERS = [
 ];
 
 const STATUS_ORDER = { active: 0, available: 1, locked: 2, complete: 3, failed: 4 };
-const ROW_FIELDS = ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'objectivesDone', 'objectivesTotal', 'pinCount', 'gameProgress'];
+const ROW_FIELDS = ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'objectivesDone', 'objectivesTotal', 'pinCount', 'removed', 'gameProgress', 'fromGuides', 'likelyNames'];
 
 const compareText = (a, b) => String(a).localeCompare(String(b), 'en', { sensitivity: 'base', numeric: true });
 const locationText = row => {
-  if (!row.known) return 'unknown';
+  if (!row.known && !row.maps.length) return 'unknown';
   if (!row.maps.length) return 'Any location';
   if (row.maps.length <= 2) return row.maps.map(m => m.name).join(', ');
   return `${row.maps.length} maps`;
@@ -65,6 +65,8 @@ export function createQuestsScreen(app) {
     details: new Map(), // id -> { data } | { error }
     drafts: new Map(), // id -> name being typed
     busy: new Map(), // id -> Set of controls waiting for the app
+    opened: new Set(), // long lists opened in the quest details
+    asideOpen: false, // the group of quests probably gone from the game
   };
   app.holdsUnsaved(() => [...ui.drafts].some(([id, name]) => {
     const row = ui.rows?.find(r => r.id === id);
@@ -232,13 +234,14 @@ export function createQuestsScreen(app) {
 
   const handlersFor = row => ({
     busy: busyFor(row.id),
+    opened: ui.opened,
     taskScreens: app.state.appState?.readTaskScreens !== false,
     tick: (objective, done, count) => mutate(row.id, objective.id, 'objectives.set', { questId: row.id, objectiveId: objective.id, done, count }),
     setStatus: status => mutate(row.id, 'status', 'quests.override', { id: row.id, status }),
     saveName: async name => {
       if (await mutate(row.id, 'name', 'quests.name', { id: row.id, name })) {
         ui.drafts.delete(row.id);
-        app.toast('Name saved.');
+        app.toast(name ? 'Name saved.' : 'Name removed.');
       }
     },
     showOnMap: (map, objectiveId) => go('maps', map, { quest: row.id, objective: objectiveId ?? '' }),
@@ -331,7 +334,8 @@ export function createQuestsScreen(app) {
     const name = questName(row);
     const tags = [
       row.source === 'manual' ? h('span', { class: 'tag' }, icon('edit'), 'set by you') : null,
-      !row.known ? h('span', { class: 'tag' }, icon('question'), isNamed(row) ? 'named by you' : 'not in tarkov.dev') : null,
+      !row.known ? h('span', { class: 'tag' }, icon('question'), row.fromGuides ? 'from guides' : isNamed(row) ? 'named by you' : 'not in tarkov.dev') : null,
+      row.removed && !isSetAside(row) && row.status !== 'complete' ? h('span', { class: 'tag' }, icon('warning'), 'probably removed') : null,
     ].filter(Boolean);
 
     const tr = h('tr', {
@@ -438,8 +442,9 @@ export function createQuestsScreen(app) {
       }
 
       const rows = ui.rows ?? [];
+      const listed = rows.filter(r => !isSetAside(r));
       for (const filter of FILTERS) {
-        filterCounts.get(filter.id).textContent = ui.rows ? String(rows.filter(r => filter.statuses.includes(r.status)).length) : '';
+        filterCounts.get(filter.id).textContent = ui.rows ? String(listed.filter(r => filter.statuses.includes(r.status)).length) : '';
         filterInputs.get(filter.id).checked = Boolean(ui.filters[filter.id]);
       }
       logsOff.hidden = app.state.appState?.readLogs !== false;
@@ -449,8 +454,10 @@ export function createQuestsScreen(app) {
       listPanel.classList.toggle('with-suggestions', suggestionItems.length > 0);
 
       // A quest that is open stays listed even when a change moves it out of the filters.
-      const matching = rows.filter(r => r.id === ui.expanded || (inFilter(r) && inSearch(r)));
-      const hiddenMatches = ui.search.trim() ? rows.filter(r => inSearch(r) && !inFilter(r) && r.id !== ui.expanded).length : 0;
+      const matching = listed.filter(r => r.id === ui.expanded || (inFilter(r) && inSearch(r)));
+      const hiddenMatches = ui.search.trim() ? listed.filter(r => inSearch(r) && !inFilter(r) && r.id !== ui.expanded).length : 0;
+      // those probably gone stand apart at the end, whatever the ticked states
+      const aside = rows.filter(r => isSetAside(r) && (r.id === ui.expanded || inSearch(r)));
       fill(hiddenNote, hiddenMatches
         ? [`${plural(hiddenMatches, 'more match', 'more matches')} hidden by the filters.`, h('button', { type: 'button', class: 'link', dataset: { focus: 'show-hidden' }, onclick: showAll }, 'Show all')]
         : null);
@@ -470,16 +477,34 @@ export function createQuestsScreen(app) {
         fill(stateSlot, h('p', { class: 'visually-hidden', role: 'status' }, 'Loading quests…'));
         return;
       }
-      if (!matching.length) {
+      if (!matching.length && !aside.length) {
         fill(tbody);
         table.hidden = true;
         stateSlot.hidden = false;
         fill(stateSlot, emptyList(rows));
         return;
       }
-      fill(tbody, sortedRows(matching).flatMap(row => (row.id === ui.expanded ? [rowElement(row), detailRow(row)] : [rowElement(row)])));
+      const lines = list => sortedRows(list).flatMap(row => (row.id === ui.expanded ? [rowElement(row), detailRow(row)] : [rowElement(row)]));
+      const open = ui.asideOpen || aside.some(r => r.id === ui.expanded);
+      // with nothing else to show the list still says so, unless a search found only those set aside
+      const empty = !matching.length && !ui.search.trim()
+        ? h('tr', { class: 'empty-row' }, h('td', { colspan: COLUMNS.length }, emptyList(rows)))
+        : null;
+      fill(tbody, empty, lines(matching), aside.length ? [asideHeader(aside, open), open ? lines(aside) : null] : null);
       fill(stateSlot);
     });
+  }
+
+  function asideHeader(aside, open) {
+    return h('tr', { class: 'group-row' }, h('td', { colspan: COLUMNS.length },
+      h('button', {
+        type: 'button', class: 'group-toggle focus-inset', 'aria-expanded': open, dataset: { focus: 'group:aside' },
+        onclick: () => {
+          ui.asideOpen = !open;
+          if (open && aside.some(r => r.id === ui.expanded)) ui.expanded = null;
+          renderList();
+        },
+      }, icon(open ? 'down' : 'forward'), h('span', null, `${SET_ASIDE} (${aside.length})`))));
   }
 
   function emptyList(rows) {
@@ -531,6 +556,7 @@ export function createQuestsScreen(app) {
     }
     ui.tab = 'side';
     if (!inSearch(row)) { search.value = ''; ui.search = ''; }
+    if (isSetAside(row)) ui.asideOpen = true;
     ui.expanded = id;
     ui.settle = id;
     renderList();

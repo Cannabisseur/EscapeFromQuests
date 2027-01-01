@@ -42,7 +42,12 @@ internal sealed record ScreenRow(
     string Name,
     int? Percent,
     IReadOnlyList<TaskScreenObjective> Objectives,
-    string? TraderPicture = null);
+    string? TraderPicture = null,
+    string? Status = null)
+{
+    /// <summary>The status word of a quest the Tasks screen shows as open.</summary>
+    public const string Open = "active!";
+}
 
 internal sealed record ScreenRead(StoredScreenRead Stored, ScreenData Data)
 {

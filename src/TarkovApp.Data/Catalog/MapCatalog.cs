@@ -27,6 +27,24 @@ public sealed class MapCatalog
     /// <summary>The base map name for a tarkov.dev map id.</summary>
     internal string? BaseOf(string? id) => id is null ? null : _baseById.GetValueOrDefault(id);
 
+    /// <summary>
+    /// The name the map shows for the exit or transit a quest names by its key, looked for on the quest's own
+    /// maps first; null where no map has it.
+    /// </summary>
+    internal string? ExitName(string? key, IEnumerable<string> maps)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            return null;
+        }
+
+        key = key.Trim();
+        return maps.Select(Find).OfType<MapInfo>().Concat(All)
+            .Select(map => map.Extracts.FirstOrDefault(exit => exit.Key == key)?.Name
+                ?? map.Transits.FirstOrDefault(transit => transit.Key == key + "_DESC")?.Name)
+            .FirstOrDefault(name => name is not null);
+    }
+
     internal static MapCatalog Build(RawData raw, ItemCatalog items)
     {
         var data = (raw.Maps.Maps?.Values ?? Enumerable.Empty<MapDto>())

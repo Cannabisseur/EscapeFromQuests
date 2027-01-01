@@ -53,6 +53,49 @@ public sealed class GuideTests
         guide.List("steps").Single(s => s.Text("objectiveId") == objective);
 
     [Fact]
+    public async Task A_guide_and_the_quest_details_say_how_the_quest_fails_and_what_a_step_counts()
+    {
+        const string Tasks = "https://json.tarkov.dev/pve/tasks";
+        await using var app = new TestApp();
+        using (var http = new HttpClient(app.Server, disposeHandler: false))
+        {
+            var tasks = JsonNode.Parse(await http.GetStringAsync(Tasks))!;
+            var supplies = tasks["data"]!["tasks"]![Q.Supplies]!;
+            supplies["restartable"] = true;
+            supplies["failConditions"] = JsonNode.Parse($$"""
+                [
+                    { "type": "taskStatus", "task": "{{Q.Delivery}}", "status": ["complete"] },
+                    { "type": "extract", "exitStatus": ["ExpBonusKilled", "ExpBonusLeft", "ExpBonusMissingInAction"] }
+                ]
+                """);
+            supplies["otherRequirements"] = JsonNode.Parse($$"""[ { "type": "dialogue", "traders": ["{{Q.Therapist}}"] } ]""");
+            tasks["data"]!["tasks"]![Q.Hunter]!["objectives"]![0]!["distance"] = JsonNode.Parse("""{ "value": 40, "compareMethod": ">=" }""");
+            app.Server.Serve(Tasks, tasks.ToJsonString(), "W/\"fails\"");
+        }
+
+        await app.RestartAsync();
+
+        var guide = await GuideAsync(app, Q.Supplies);
+
+        Assert.Equal(
+            ["Finishing \"Delivery\" fails it", "Dying, going missing in action or leaving the raid"],
+            guide.List("fails").Select(line => line.GetString()));
+        Assert.Equal(["Talk to Therapist"], guide.List("unlock").Select(line => line.GetString()));
+        Assert.True(guide.Flag("restartable"));
+        Assert.Equal(["Supplies"], (await GuideAsync(app, Q.Delivery)).List("closes").Select(line => line.GetString()));
+
+        var kill = Step(await GuideAsync(app, Q.Hunter), Q.Kill);
+        var condition = Assert.Single(kill.List("conditions"));
+        Assert.Equal(("distance", "Distance: 40 m or more"), (condition.Text("kind"), condition.Text("text")));
+        Assert.Equal(JsonValueKind.Null, kill.GetProperty("build").ValueKind);
+
+        var detail = await app.CallAsync("quests.get", new { id = Q.Supplies });
+        Assert.Equal(guide.GetProperty("fails").GetRawText(), detail.GetProperty("fails").GetRawText());
+        Assert.True(detail.Flag("restartable"));
+        Assert.Empty(detail.List("closes"));
+    }
+
+    [Fact]
     public async Task A_guide_gives_each_step_its_places_and_what_has_been_ticked()
     {
         await using var app = await StartAsync();

@@ -21,6 +21,8 @@ internal sealed class QuestBuilder
     private readonly ItemCatalog _items;
     private readonly Dictionary<string, Trader> _traders;
     private readonly Dictionary<string, TaskDto> _tasks;
+    private readonly ConditionBuilder _conditions;
+    private readonly FailBuilder _fails;
 
     public QuestBuilder(RawData raw, MapCatalog maps, ItemCatalog items, Dictionary<string, Trader> traders)
     {
@@ -31,6 +33,8 @@ internal sealed class QuestBuilder
         _tasks = (raw.Tasks.Tasks?.Values ?? Enumerable.Empty<TaskDto>())
             .Where(task => task.Id is not null && task.Trader is not null)
             .ToDictionary(task => task.Id!, StringComparer.Ordinal);
+        _conditions = new ConditionBuilder(raw, items);
+        _fails = new FailBuilder(raw, maps, items, traders, _tasks, QuestName);
     }
 
     /// <summary>Every trader of the payload, by id.</summary>
@@ -87,6 +91,8 @@ internal sealed class QuestBuilder
         {
             Id = task.Id!,
             Name = QuestName(task),
+            OtherMode = _raw.Borrowed.GetValueOrDefault(task.Id!),
+            Removed = RemovedQuests.Known.ContainsKey(task.Id!),
             Trader = TraderOf(task.Trader),
             Type = TypeOf(objectives),
             LoyaltyLevel = (task.TraderRequirements ?? [])
@@ -110,12 +116,9 @@ internal sealed class QuestBuilder
             Rewards = Rewards(task),
             Experience = Whole(task.Experience) ?? 0,
             Restartable = task.Restartable,
-            FailsWhenComplete = (task.FailConditions ?? [])
-                .Where(condition => condition.Type == "taskStatus" && condition.Task is not null && condition.Task != task.Id)
-                .Where(condition => condition.Status?.Contains("complete") == true)
-                .Select(condition => condition.Task!)
-                .Distinct(StringComparer.Ordinal)
-                .ToList(),
+            FailsWhenComplete = FailBuilder.ExcludedBy(task),
+            Fails = _fails.Fails(task),
+            Closes = _fails.Closes(task),
         };
     }
 
@@ -139,7 +142,10 @@ internal sealed class QuestBuilder
         var count = Whole(objective.Count);
         var items = Items(objective, count ?? 1);
         var exitKey = string.IsNullOrWhiteSpace(objective.ExitName) ? null : objective.ExitName.Trim();
-        var exitName = exitKey is null ? null : Words.Find(_raw.TasksEn, objective.ExitName) ?? exitKey;
+        // as the map shows it; the quests' own dictionary has codes for transits
+        var exitName = exitKey is null
+            ? null
+            : _maps.ExitName(exitKey, maps) ?? Words.Find(_raw.TasksEn, objective.ExitName) ?? exitKey;
         var result = new Objective
         {
             Id = objective.Id!,
@@ -158,7 +164,12 @@ internal sealed class QuestBuilder
             ExitName = exitName,
             RequiredKeys = (objective.RequiredKeys ?? []).Select(group => (IReadOnlyList<string>)group).ToList(),
         };
-        return result with { Conditions = Conditions(objective, result) };
+        return result with
+        {
+            Conditions = Conditions(objective, result),
+            Checks = _conditions.Checks(objective, result.Text, exitName),
+            Build = _conditions.Build(objective),
+        };
     }
 
     private List<ObjectivePosition> Positions(ObjectiveDto objective)
@@ -168,7 +179,7 @@ internal sealed class QuestBuilder
         {
             if (zone.Position is { } point && _maps.BaseOf(zone.Map) is { } map)
             {
-                Add(new(map, point.X, point.Y, point.Z, zone.Top, zone.Bottom, MapCatalog.Outline(zone.Outline)));
+                Add(new(map, point.X, point.Y, point.Z, zone.Top, zone.Bottom, MapCatalog.Outline(zone.Outline), zone.HandRadius));
             }
         }
 
@@ -376,14 +387,19 @@ internal sealed class QuestBuilder
 
         foreach (var requirement in task.OtherRequirements ?? [])
         {
-            if (requirement.Type == "globalVariable")
+            if (requirement.Type is "questPool" or "globalVariable")
             {
-                // A count of completed quests of this trader at one loyalty level; the data does not say which.
+                // A count of completed quests of this trader at one loyalty level. The data names the game's
+                // counter and, since 2027-01-01 (as "questPool"), the quests that count; the level comes from
+                // quest-counters.json.
+                var counted = requirement.Quests ?? [];
                 var value = requirement.Value ?? 0;
+                var counter = QuestCounters.Find(requirement.VariableId, task.Trader);
                 rules.Add(new UnlockRule
                 {
                     Kind = "questCount",
-                    Text = Number($"Complete {value} {TraderOf(task.Trader).Name} quests of one loyalty level (level not in the data)"),
+                    Text = QuestCounters.Text(value, TraderOf(task.Trader).Name, counter, counted.Count),
+                    Counted = counted,
                     TraderId = task.Trader,
                     Compare = requirement.CompareMethod ?? ">=",
                     Value = value,
@@ -399,9 +415,14 @@ internal sealed class QuestBuilder
                     TraderId = requirement.Traders?.FirstOrDefault(),
                 });
             }
+            else
+            {
+                // a kind tarkov.dev added later: said, so that the quest is not taken for open
+                rules.Add(new UnlockRule { Kind = "other", Text = "Another condition, which this version of the app does not know" });
+            }
         }
 
-        if (task.AvailableDelaySecondsMin > 0)
+        if (task.AvailableDelaySecondsMin >= 60) // a wait of seconds is no wait
         {
             var shortest = TimeSpan.FromSeconds(task.AvailableDelaySecondsMin.Value).TotalHours;
             var longest = TimeSpan.FromSeconds(Math.Max(
@@ -410,12 +431,14 @@ internal sealed class QuestBuilder
             {
                 Kind = "delay",
                 Text = longest > shortest
-                    ? Number($"Appears {shortest:0.#} to {longest:0.#} hours after the conditions above are met")
-                    : Number($"Appears {shortest:0.#} hours after the conditions above are met"),
+                    ? Number($"Appears {shortest:0.#} to {longest:0.#} hours after its other requirements are met")
+                    : Number($"Appears {shortest:0.#} hours after its other requirements are met"),
                 Value = task.AvailableDelaySecondsMin.Value,
             });
         }
 
+        // what the data has no place for, such as a game edition: the app cannot check it
+        rules.AddRange((task.AddedRequirements ?? []).Select(text => new UnlockRule { Kind = "other", Text = text }));
         return rules;
     }
 

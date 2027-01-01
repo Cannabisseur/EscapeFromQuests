@@ -17,6 +17,9 @@ internal sealed class ItemDto
     public string? ShortName { get; set; }
     public string? NormalizedName { get; set; }
     public string? IconLink { get; set; }
+
+    /// <summary>The handbook groups the item is in, the nearest first.</summary>
+    public List<string>? HandbookCategories { get; set; }
 }
 
 internal sealed class TraderDto

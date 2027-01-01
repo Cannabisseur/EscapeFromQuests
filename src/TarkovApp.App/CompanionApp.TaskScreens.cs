@@ -366,8 +366,8 @@ public sealed partial class CompanionApp
         KnownScreenQuests known;
         lock (_state)
         {
-            known = KnownScreenQuests.From(
-                data, QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual), _names);
+            var log = QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual);
+            known = KnownScreenQuests.From(data, log, ExtraJoin.From(data, log, _names).Names);
         }
 
         TaskScreenResult result;
@@ -438,9 +438,11 @@ public sealed partial class CompanionApp
         LearnTraderPictures(result.Rows, data);
 
         // Something to take, now or once a name is given to a quest. The objectives of a quest the data
-        // does not know are its guide's steps.
+        // does not know are its guide's steps; a row of a quest taken to be gone says that it is not.
         var useful = read.Rows.Any(r => r.Percent is not null || r.Objectives.Any(o => o.ObjectiveId is not null)
-            || (r.Objectives.Count > 0 && (r.QuestId is null || data.Quests.Find(r.QuestId) is null)));
+            || (r.Objectives.Count > 0 && (r.QuestId is null || data.Quests.Find(r.QuestId) is null))
+            || (r.Status == ScreenRow.Open && r.QuestId is { } gone && data.Quests.Find(gone) is { Removed: true }
+                && !log.Quests.ContainsKey(gone)));
         var approved = _store.GetSetting(ScreenApprovedKey) == "true";
         var state = !useful ? ScreenRead.Discarded : approved ? ScreenRead.Applied : ScreenRead.Pending;
         var stored = new StoredScreenRead(
@@ -478,10 +480,11 @@ public sealed partial class CompanionApp
         var log = QuestStateBuilder.Build(_events, read.Stored.Mode, manual: _manual);
         var data = _data.Current(read.Stored.Mode == "regular" ? GameMode.Regular : GameMode.Pve) ?? _data.Any();
         List<(NameChoice Choice, string TraderId)>? unnamed = null;
+        var names = data is null ? _names : ExtraJoin.From(data, log, _names).Names;
         var pictures = TraderPictures();
         TaskScreenRow Row(ScreenRow row)
         {
-            var id = row.QuestId ?? ScreenProgress.Named(_names, row.Name);
+            var id = row.QuestId ?? ScreenProgress.Named(names, row.Name);
             if (id is not null || data is null)
             {
                 return new TaskScreenRow(id, row.Name, row.Percent, row.Objectives);
@@ -490,7 +493,7 @@ public sealed partial class CompanionApp
             unnamed ??= [.. log.Quests.Values
                 .Where(s => s.Status == QuestStatus.Active
                     && data.Quests.Find(s.QuestId) is null
-                    && !_names.ContainsKey(s.QuestId))
+                    && !names.ContainsKey(s.QuestId))
                 .OrderByDescending(s => s.Since)
                 .Select(s => (new NameChoice(s.QuestId, data.FindTrader(s.TraderId)?.Name ?? "Unknown trader", s.Since), s.TraderId ?? ""))];
             return new TaskScreenRow(null, row.Name, row.Percent, row.Objectives)

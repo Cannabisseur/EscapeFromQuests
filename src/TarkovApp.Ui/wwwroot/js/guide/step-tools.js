@@ -180,7 +180,7 @@ export function createStepTools(app, { questId, drafts }) {
       pictures.hidden = !target.pictures.length;
 
       // a step read from a screenshot has no places of its own: the player's are the only ones
-      const spottable = (SPOTTED.has(target.type) || (target.source === 'screenshot' && target.objectiveId !== null)) && !target.done;
+      const spottable = (SPOTTED.has(target.type) || ((target.source === 'screenshot' || target.source === 'guides') && target.objectiveId !== null)) && !target.done;
       openers.spot.hidden = !spottable;
       if (!spottable && panel === 'spot') close();
       openers.note.lastChild.textContent = target.note ? 'Edit note' : 'Add note';

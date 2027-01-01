@@ -1,0 +1,6 @@
+{
+  "data": {
+    "t1": { "id": "t1", "name": "t1 Nickname", "normalizedName": "prapor", "imageLink": "https://assets.tarkov.dev/t1.webp" },
+    "t2": { "id": "t2", "name": "t2 Nickname", "normalizedName": "btr-driver", "imageLink": "http://assets.tarkov.dev/t2.webp" }
+  }
+}

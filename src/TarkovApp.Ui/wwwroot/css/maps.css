@@ -1,0 +1,779 @@
+/* The map screen: map tabs, the map with its tools, and the list of objectives beside it. */
+
+.maps-screen {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-height: 3rem;
+  padding: 0.4rem 0.55rem;
+  background: linear-gradient(180deg, #2a2b26, #1f201c);
+  border-bottom: 1px solid #45463e;
+}
+
+.map-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.1rem;
+  padding: 0 0.75rem;
+  background: #141413;
+  border: 1px solid #3a3b34;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.map-tab:hover {
+  background: #23231f;
+}
+
+.map-tab[aria-current='page'] {
+  background: var(--tab-active);
+  border-color: var(--tab-active);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tab-count {
+  min-width: 1.4rem;
+  padding: 0 0.25rem;
+  background: var(--badge);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.tab-note {
+  color: var(--text-dim);
+  text-transform: none;
+}
+
+.map-tab[aria-current='page'] .tab-note {
+  color: var(--ink);
+}
+
+.map-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 23vw, 25rem);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'area side';
+}
+
+/* Side list */
+
+.map-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #0b0b0a;
+  border-left: 1px solid var(--line);
+}
+
+.pin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pin-filters:empty {
+  display: none;
+}
+
+.legend {
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* The pin itself, a little smaller. */
+.legend > .pin {
+  zoom: 0.82;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.side-lists {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 0.55rem 1rem;
+}
+
+.side-lists h2 {
+  margin: 0.8rem 0.2rem 0.4rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.side-lists > .hint {
+  padding: 0 0.2rem;
+  color: var(--text-dim);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.quest-group {
+  background: var(--row);
+  border-left: 3px solid transparent;
+}
+
+.quest-group.current {
+  border-left-color: var(--status-active);
+  background: #22201a;
+}
+
+.group-head {
+  display: flex;
+  align-items: stretch;
+}
+
+.group-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  text-align: left;
+  font-size: max(17px, 1.05rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+button.group-name:hover,
+.group-open:hover,
+button.entry:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.group-open {
+  display: grid;
+  place-content: center;
+  width: 2.4rem;
+  color: var(--good);
+}
+
+.entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.35rem 0.55rem;
+  border-top: 1px solid #0a0a09;
+  text-align: left;
+  color: var(--text-body);
+}
+
+.entry > .icon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--text-dim);
+}
+
+.entry-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.entry-note {
+  display: block;
+  color: var(--text-dim);
+}
+
+.entry-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  margin-left: auto;
+  color: var(--good);
+}
+
+.entry[aria-current='true'] {
+  background: var(--row-selected);
+  color: var(--ink);
+}
+
+.entry[aria-current='true'] > .icon,
+.entry[aria-current='true'] .entry-note {
+  color: var(--ink);
+}
+
+.groups.keys {
+  gap: 2px;
+}
+
+.groups.keys .entry {
+  background: var(--row);
+  border-top: 0;
+}
+
+.groups.keys .entry[aria-current='true'] {
+  background: var(--row-selected);
+}
+
+.any-map {
+  margin-top: 0.6rem;
+}
+
+.any-map summary {
+  padding: 0.45rem 0.55rem;
+  background: #141413;
+  cursor: pointer;
+}
+
+.any-map .groups {
+  margin-top: 0.35rem;
+}
+
+/* The map and what floats on it */
+
+.map-area {
+  grid-area: area;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #050505;
+}
+
+.map-slot,
+.map-canvas,
+.map-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.map-slot {
+  z-index: 0;
+}
+
+.map-cover {
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(3, 3, 3, 0.92);
+}
+
+.map-canvas.no-drawing {
+  background-color: #0b0c0b;
+  background-image:
+    linear-gradient(#1f221d 1px, transparent 1px),
+    linear-gradient(90deg, #1f221d 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.map-tools,
+.map-notes,
+.map-status,
+.map-credit {
+  position: absolute;
+  z-index: 1100;
+}
+
+.map-tools {
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  max-width: 15rem;
+  max-height: calc(100% - 3.5rem);
+  overflow: auto;
+}
+
+.floor-picker,
+.tool-box {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  background: rgba(13, 13, 12, 0.93);
+  border: 1px solid #45463e;
+}
+
+.tool-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.floor-picker button {
+  min-height: 1.9rem;
+  padding: 0.15rem 0.8rem;
+  text-align: left;
+  border-top: 1px solid var(--line-soft);
+}
+
+.floor-picker button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.floor-picker button[aria-pressed='true'] {
+  background: var(--tab-active);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tool-box {
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+}
+
+.tool-box .name-toggle {
+  justify-content: flex-start;
+}
+
+.tool-box .name-toggle[aria-pressed='true'] {
+  background: var(--tab-active);
+  border-color: var(--tab-active);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toggle-mark {
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  border: 1px solid currentColor;
+}
+
+.toggle-mark .icon {
+  width: 1em;
+  height: 1em;
+}
+
+.map-notes {
+  top: 0.6rem;
+  left: 3.6rem;
+  right: 16.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.note-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.7rem;
+  padding: 0.35rem 0.7rem;
+  background: rgba(19, 19, 17, 0.95);
+  border: 1px solid #6a674d;
+  pointer-events: auto;
+}
+
+.map-status {
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 20rem);
+  padding: 0.35rem 0.7rem;
+  background: rgba(13, 13, 12, 0.93);
+  border: 1px solid #45463e;
+}
+
+.map-status:empty {
+  display: none;
+}
+
+.map-credit {
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  background: rgba(5, 5, 5, 0.8);
+  color: var(--text-dim);
+}
+
+.map-credit:empty {
+  display: none;
+}
+
+.map-credit a {
+  color: var(--text-dim);
+}
+
+/* Leaflet, in the app's colours */
+
+.leaflet-container {
+  font: inherit;
+  background: transparent;
+}
+
+.map-canvas:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.leaflet-container .leaflet-control-zoom {
+  border: 1px solid #45463e;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.leaflet-container .leaflet-control-zoom a {
+  width: 2.3rem;
+  height: 2.3rem;
+  line-height: 2.3rem;
+  background: rgba(13, 13, 12, 0.93);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+}
+
+.leaflet-container .leaflet-control-zoom a:hover {
+  background: #2a2b27;
+}
+
+.leaflet-container .leaflet-control-zoom a.leaflet-disabled {
+  color: #5d5f58;
+}
+
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: #151514;
+  color: var(--text);
+  border: 1px solid #77745a;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.leaflet-container .leaflet-popup-content {
+  margin: 0.7rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.leaflet-container .leaflet-popup-content p {
+  margin: 0;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--text);
+}
+
+.hover-card {
+  position: absolute;
+  z-index: 1150;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: max-content;
+  max-width: min(22rem, calc(100% - 1rem));
+  max-height: calc(100% - 1rem);
+  overflow: auto;
+  padding: 0.6rem 0.8rem;
+  background: #151514;
+  border: 1px solid #77745a;
+  overflow-wrap: anywhere;
+}
+
+.popup-label {
+  color: var(--text-dim);
+}
+
+.pin-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.popup-kind {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.popup-title {
+  font-size: max(17px, 1.1rem);
+  font-weight: 600;
+}
+
+.popup-sub {
+  color: var(--text-body);
+}
+
+.leaflet-container .pin-label {
+  font-size: max(17px, 1rem);
+  font-weight: 600;
+  padding: 0 0.4rem;
+  background: rgba(5, 5, 5, 0.85);
+  border: 1px solid #3c3d36;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text);
+}
+
+.leaflet-container .pin-label::before {
+  display: none;
+}
+
+/* Place names: written straight on the map, quieter than exits and pins, and never in the way of a
+   click. The dark edge keeps them readable on light parts of a drawing. */
+.place-name {
+  position: absolute;
+  translate: -50% -50%;
+  white-space: pre; /* one line, or the two the map breaks a long name into */
+  text-align: center;
+  font-size: max(17px, calc(var(--size, 1) * 1.1rem));
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--text-body);
+  -webkit-text-stroke: 3px rgba(0, 0, 0, 0.85);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
+/* Pins: a shape and an icon for each kind, so colour is never the only difference. */
+
+.pin-objective { --pin: #e7c65a; }
+.pin-story { --pin: #d9bcff; }
+.pin-key { --pin: #ff9f45; }
+.pin-extract { --pin: #8de736; }
+.pin-transit { --pin: #54c1ff; }
+.pin-boss { --pin: #ff6f61; }
+.pin-extract.faction-scav { --pin: #e3d9a0; }
+.pin-extract.faction-unknown { --pin: #c9ced3; }
+
+.pin-holder,
+.you-holder {
+  background: none;
+  border: 0;
+}
+
+/* Only the visible face takes the pointer, so fanned-out neighbours stay reachable. */
+.leaflet-marker-icon.pin-holder {
+  pointer-events: none;
+}
+
+.pin-holder > .pin {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pin {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--pin);
+  isolation: isolate;
+}
+
+.pin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 8, 8, 0.9);
+  border: 2px solid var(--pin);
+}
+
+.pin-story::before {
+  inset: 3px;
+  transform: rotate(45deg);
+}
+
+/* Quest pins draw their own outline, one for each type of work, with a dark rim for pale ground. */
+.pin-objective::before {
+  content: none;
+}
+
+.pin-shape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #0a0a0a;
+}
+
+.pin-shape .rim {
+  stroke: #000;
+  stroke-width: 5;
+}
+
+.pin-shape .edge {
+  stroke: var(--pin);
+  stroke-width: 2.2;
+}
+
+.work-other .pin-shape .edge {
+  stroke-dasharray: 4 2.5;
+}
+
+/* The icon sits where its shape has room. */
+.work-find .icon { translate: 0 1.5px; }
+.work-plant .icon { translate: 0 -1px; }
+.work-mark .icon { translate: 0 4px; }
+.work-use .icon { translate: 0 -4px; }
+
+.legend-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 0.6rem;
+  width: 100%;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.pin-key::before,
+.pin-boss::before {
+  border-radius: 50%;
+}
+
+/* Whose exit it is shows in the shape as well as the colour: PMC a square, Scav a hexagon, shared a
+   square framed in both colours, and a dotted square with a question mark where the side is not known. */
+.pin-extract.faction-scav::before,
+.pin-extract.faction-scav::after {
+  content: '';
+  position: absolute;
+  inset: 0 -2px;
+  z-index: -1;
+  border: 0;
+  background: var(--pin);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.pin-extract.faction-scav::after {
+  inset: 2.5px 1px;
+  background: #0a0a0a;
+}
+
+.pin-extract.faction-shared::before {
+  box-shadow: inset 0 0 0 1.5px #0a0a0a, inset 0 0 0 4px #e3d9a0;
+}
+
+.pin-extract.faction-shared .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.pin-extract.faction-unknown::before {
+  border-style: dotted;
+}
+
+.pin .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.pin-objective .icon,
+.pin-story .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.leaflet-marker-icon.related > .pin-objective,
+.leaflet-marker-icon.selected > .pin-objective {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--pin));
+}
+
+.leaflet-marker-icon.selected > .pin-objective .edge {
+  stroke: #fff;
+}
+
+.leaflet-marker-icon.off-floor > .pin {
+  opacity: 0.38;
+}
+
+.leaflet-marker-icon.muted > .pin {
+  opacity: 0.28;
+}
+
+.leaflet-marker-icon.related > .pin,
+.leaflet-marker-icon.selected > .pin {
+  transform: scale(1.3);
+}
+
+.leaflet-marker-icon.related > .pin::before {
+  box-shadow: 0 0 8px 2px var(--pin);
+}
+
+.leaflet-marker-icon.selected > .pin::before {
+  box-shadow: 0 0 0 3px #fff, 0 0 12px 5px var(--pin);
+}
+
+/* A clipped shape has no box shadow: the glow goes round the shape itself. */
+.leaflet-marker-icon.related > .pin.faction-scav,
+.leaflet-marker-icon.selected > .pin.faction-scav {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--pin));
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: 0;
+}
+
+.leaflet-marker-icon:focus-visible > .pin {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.you-arrow {
+  display: block;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(84, 193, 255, 0.9));
+}
+
+.you-arrow .icon {
+  width: 36px;
+  height: 36px;
+}
+
+@media (max-width: 1300px) {
+  .map-tab {
+    padding: 0 0.55rem;
+    letter-spacing: 0;
+  }
+
+  .map-notes {
+    right: 13.5rem;
+  }
+
+  .map-tools {
+    max-width: 12.5rem;
+  }
+}

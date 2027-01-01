@@ -1,0 +1,78 @@
+# Advertising and ad-tracking hosts the wiki view does not talk to while "Hide ads on wiki pages"
+# is on. Written by us; no filter list is copied. One host a line, and it covers its subdomains.
+#
+# Only hosts with no other job belong here: never the wiki's or Fandom's own, never those of the
+# consent banner (OneTrust, cookielaw.org), and nothing that a sign-in, a picture or a check for
+# robots needs.
+
+# Google's ad serving
+2mdn.net
+adservice.google.com
+adtrafficquality.google
+doubleclick.net
+googleadservices.com
+googlesyndication.com
+googletagservices.com
+
+# Amazon's
+amazon-adsystem.com
+
+# ad exchanges and sellers
+33across.com
+3lift.com
+adform.net
+adnxs.com
+bidswitch.net
+casalemedia.com
+contextweb.com
+gumgum.com
+indexww.com
+kargo.com
+lijit.com
+media.net
+onetag-sys.com
+openx.net
+pubmatic.com
+rubiconproject.com
+sharethrough.com
+smartadserver.com
+sonobi.com
+teads.tv
+yieldmo.com
+
+# buyers, and "recommended for you" boxes
+adsrvr.org
+criteo.com
+criteo.net
+outbrain.com
+taboola.com
+
+# video ads
+fwmrm.net
+springserve.com
+
+# counting and checking ads
+adsafeprotected.com
+doubleverify.com
+imrworldwide.com
+moatads.com
+quantserve.com
+scorecardresearch.com
+
+# who is looking: identity and audience data for ads
+agkn.com
+bluekai.com
+crwdcntrl.net
+demdex.net
+id5-sync.com
+liadm.com
+rlcdn.com
+tapad.com
+ad.gt
+ups.analytics.yahoo.com
+wknd.ai
+
+# ad wrappers, and ads put back where a blocker was
+ad-delivery.net
+btloader.com
+confiant-integrations.net

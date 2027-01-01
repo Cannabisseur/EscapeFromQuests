@@ -1,0 +1,334 @@
+{
+  "gameVersion": "1.4.0.1",
+  "checked": "2027-01-01",
+  "note": "Ten story chapters. No newer one was found in the patches up to 1.4.0.1. Patch 1.4 also added The Guiding Hand, which is a line of tasks, not a story chapter.",
+  "rules": "confirmed means at least two independent source groups say it. A site that cites the wiki counts as the wiki. Sites that cite nothing count on their own, so agreement between them is weak evidence. Start spots are placed by hand from positions in tarkov.dev map data (anchor says from what); the radius says how far off they may be.",
+
+  "sources": {
+    "mapdata": { "group": "tarkov-dev", "url": "https://json.tarkov.dev/", "note": "loose loot positions in the maps data" },
+    "wiki": { "group": "wiki", "url": "https://escapefromtarkov.fandom.com/wiki/Escape_from_Tarkov_Wiki", "date": "2026-12-30", "note": "the chapter table, taken from the Escape from Tarkov wiki" },
+    "timesaver-ticket": { "group": "wiki", "url": "https://timesaver.gg/blog/tarkov-the-ticket-quest-guide", "date": "2026-10-23", "note": "cites the wiki" },
+    "timesaver-tour": { "group": "timesaver", "url": "https://timesaver.gg/blog/tarkov-tour-quest-guide", "date": "2026-10-02" },
+    "forge-tour": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/tour" },
+    "forge-falling": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/falling-skies" },
+    "forge-ticket": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/the-ticket" },
+    "forge-batya": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/batya" },
+    "forge-taah": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/they-are-already-here" },
+    "forge-bluefire": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/blue-fire" },
+    "forge-unheard": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/the-unheard" },
+    "forge-witness": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/accidental-witness" },
+    "forge-labyrinth": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/the-labyrinth" },
+    "forge-boreas": { "group": "tarkovforge", "url": "https://tarkovforge.com/story-guide/boreas" },
+    "cpg-falling": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-falling-skies-quest-guide-how-to-complete-every-objective-and-the-armored-case-choice/", "date": "2025-11-23" },
+    "cpg-batya": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-batya-quest-guide/", "date": "2026-10-26" },
+    "cpg-taah": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-they-are-already-here-quest-guide/", "date": "2026-10-28" },
+    "cpg-bluefire": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-blue-fire-quest-guide/", "date": "2026-10-28" },
+    "cpg-unheard": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-the-unheard-quest-guide/", "date": "2026-10-28" },
+    "cpg-witness": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-accidental-witness-quest-guide/", "date": "2026-10-23" },
+    "cpg-labyrinth": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-the-labyrinth-story-chapter-quest-guide/", "date": "2026-10-28" },
+    "slayer-start": { "group": "thegameslayer", "url": "https://thegameslayer.com/guides/escape-from-tarkov-1-0-how-to-start-every-story-chapter-quests/", "date": "2025-11-18" },
+    "slayer-batya": { "group": "thegameslayer", "url": "https://thegameslayer.com/guides/all-outpost-item-locations-in-batya-quest-tarkov-1-0/", "date": "2025-11-20" },
+    "tarkovhelp-tour": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/tour" },
+    "tarkovhelp-unheard": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/the-unheard" },
+    "tarkovhead-batya": { "group": "tarkovhead", "url": "https://www.tarkovhead.com/en/quest/regular/batya" },
+    "blazingboost": { "group": "blazingboost", "url": "https://blazingboost.com/escape-from-tarkov-boost/story-chapters-guide" },
+    "lfcarry": { "group": "lfcarry", "url": "https://lfcarry.com/guides/tarkov-story-chapters", "date": "2026-12-02" },
+    "games-boreas": { "group": "games-gg", "url": "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-icebreaker-unlock-guide-full-boreas-walkthrough/", "date": "2026-12-29" }
+  },
+
+  "chapters": [
+    {
+      "id": "tour",
+      "name": "Tour",
+      "automatic": true,
+      "requires": [],
+      "howToStart": {
+        "text": "Starts by itself. The first raid on Ground Zero is the start of it.",
+        "sources": ["wiki", "timesaver-tour", "forge-tour", "tarkovhelp-tour", "lfcarry"],
+        "confirmed": true
+      },
+      "keys": [
+        { "item": "5c94bbff86f7747ee735c08f", "name": "TerraGroup Labs access keycard", "sources": ["forge-tour", "tarkovhelp-tour"], "confirmed": true }
+      ],
+      "starts": [],
+      "steps": [
+        { "id": "ground-zero", "text": "Get out of the opening raid on Ground Zero.", "map": "ground-zero", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "streets", "text": "Pay Therapist 250,000 roubles to open Streets of Tarkov.", "map": "streets-of-tarkov", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "interchange", "text": "Get into Interchange and back out to open Skier and Customs.", "map": "interchange", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "customs", "text": "Bring Skier five building materials found in raid and get through Customs to open Mechanic and Factory.", "map": "customs", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "factory", "text": "Get through Factory and bring Mechanic weapons found in raid to open Woods.", "map": "factory", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "woods", "text": "Kill three targets on Woods and get out, which opens Shoreline and Peacekeeper.", "map": "woods", "sources": ["forge-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "shoreline", "text": "Reach the port side of Shoreline and use the intercom by the watchtower.", "map": "shoreline", "sources": ["forge-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "reserve", "text": "Give Prapor five PMC dogtags to open Reserve.", "map": "reserve", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "lighthouse", "text": "Pay Mechanic in dollars to open Lighthouse. Guides give different sums.", "map": "lighthouse", "sources": ["forge-tour", "timesaver-tour", "tarkovhelp-tour"], "confirmed": true },
+        { "id": "lab", "text": "Get into The Lab with a Labs keycard. Search the manager offices and the server room, and find the drainage way out.", "map": "the-lab", "sources": ["forge-tour", "tarkovhelp-tour"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "falling-skies",
+      "name": "Falling Skies",
+      "automatic": false,
+      "requires": [ { "id": "tour", "when": "started" } ],
+      "howToStart": {
+        "text": "While doing Tour, ask Mechanic about the plane that came down.",
+        "sources": ["wiki", "cpg-falling", "slayer-start", "blazingboost"],
+        "confirmed": true
+      },
+      "keys": [],
+      "starts": [],
+      "steps": [
+        { "id": "plane", "text": "Find the crashed plane on Woods.", "map": "woods", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "prapor", "text": "Reach Prapor's loyalty level 2 before going on. Some game editions skip this.", "map": null, "sources": ["forge-falling", "cpg-falling", "slayer-start"], "confirmed": true },
+        { "id": "g-wagon", "text": "Take the flash drive from the G-Wagon on the Shoreline coast road near the Tunnel exit, and give it to Prapor.", "map": "shoreline", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "recorder", "text": "Recover the flight recorder from the wreck on Woods.", "map": "woods", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "stash", "text": "Stash the recorder in the ruined house on the small island off Shoreline. Do not hand it to a trader.", "map": "shoreline", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "parts", "text": "Give Prapor two toolsets, three rechargeable batteries and five printed circuit boards, then wait a few hours.", "map": null, "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "chairman", "text": "Collect the crew transcript and the second flash drive in the Chairman's House on Shoreline, and hand both to Prapor.", "map": "shoreline", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "case", "text": "Take the armoured case from behind the pilot's seat in the wreck.", "map": "woods", "sources": ["forge-falling", "cpg-falling"], "confirmed": true },
+        { "id": "choice", "text": "Decide whether to keep the case or hand it to Prapor. This changes The Ticket.", "map": null, "sources": ["forge-falling", "cpg-falling"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "the-ticket",
+      "name": "The Ticket",
+      "automatic": false,
+      "requires": [ { "id": "falling-skies", "when": "done" } ],
+      "howToStart": {
+        "text": "Follows Falling Skies. Build the Intelligence Center in your hideout; guides say Mr. Kerman then gets in touch through it. What exactly starts the chapter is not confirmed.",
+        "sources": ["wiki", "forge-ticket", "timesaver-ticket", "blazingboost"],
+        "confirmed": false
+      },
+      "keys": [
+        { "item": "5c94bbff86f7747ee735c08f", "name": "TerraGroup Labs access keycard", "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true }
+      ],
+      "starts": [],
+      "steps": [
+        { "id": "intel", "text": "Build the Intelligence Center (level 1).", "map": null, "sources": ["wiki", "forge-ticket", "blazingboost"], "confirmed": true },
+        { "id": "kerman", "text": "Talk to Mr. Kerman on the Intelligence Center laptop, then wait a few hours for him to come back to you.", "map": null, "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
+        { "id": "prapor", "text": "Ask Prapor, then tell Mr. Kerman what he said.", "map": null, "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
+        { "id": "camp", "text": "If Prapor has the case: find his people's camp on Lighthouse and read the note there.", "map": "lighthouse", "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
+        { "id": "lightkeeper", "text": "If Prapor has the case: win it back through Lightkeeper. This includes a yellow flare and kills in one raid on Interchange.", "map": "interchange", "sources": ["forge-ticket"], "confirmed": false },
+        { "id": "open", "text": "Get the experimental signal jammer in The Lab and open the case with it at the Workbench.", "map": "the-lab", "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true },
+        { "id": "decide", "text": "Read the keycard manual and answer Mr. Kerman's offer. This decides which ending you head for.", "map": null, "sources": ["forge-ticket", "timesaver-ticket"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "batya",
+      "name": "Batya",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Visit any one of four places, on Customs, Reserve, Shoreline or Woods.",
+        "sources": ["wiki", "cpg-batya", "slayer-batya"],
+        "confirmed": true
+      },
+      "keys": [],
+      "starts": [
+        { "id": "batya-customs", "map": "customs", "title": "Scav stronghold, second floor", "text": "Go up to the second floor of the Scav stronghold, to the mattress under the Russian graffiti.", "at": [200, 8, -125], "radius": 20, "floor": "2nd Floor", "anchor": "the upper-floor Scav base zone of the task data and the map label Fortress", "sources": ["cpg-batya", "slayer-batya", "slayer-start"], "confirmed": true },
+        { "id": "batya-reserve", "map": "reserve", "title": "Top of the White Queen radar dome", "text": "Climb to the roof of the radar station on the southern hill, on top of the white dome.", "at": [-8, 33, 178], "radius": 15, "floor": "4th Floor", "anchor": "the radar station's doors (RB-RLSA, RB-KORL, RB-RS) and the map labels White Queen and Dome", "sources": ["cpg-batya", "slayer-batya"], "confirmed": true },
+        { "id": "batya-shoreline", "map": "shoreline", "title": "Bunker by the tank north of the Resort", "text": "Stand at the entrance of the small bunker north of the Health Resort, by the tank.", "at": [-153, -15, -285], "radius": 25, "floor": "base", "anchor": "the first T-90 tank zone of the task Scrap Metal and the map label Bunker", "sources": ["cpg-batya", "slayer-batya", "slayer-start"], "confirmed": true },
+        { "id": "batya-woods", "map": "woods", "title": "Rock at the USEC camp", "text": "Climb onto the big rock at the USEC camp, next to a small campsite.", "at": [292, 24, -465], "radius": 50, "floor": "base", "anchor": "the black SUV and satellite antenna zones at the USEC camp; the rock itself is not in the map data", "sources": ["cpg-batya", "slayer-batya", "slayer-start"], "confirmed": true }
+      ],
+      "steps": [
+        { "id": "patch", "text": "Pick up the BEAR unit's patch: a cabin south-west of New Gas on Customs, the convoy's armoured carrier on Woods, the White King roof on Reserve or the BEAR camp on Lighthouse.", "map": null, "sources": ["forge-batya", "cpg-batya"], "confirmed": true },
+        { "id": "jaeger", "text": "Ask Jaeger about the patch.", "map": null, "sources": ["forge-batya", "cpg-batya"], "confirmed": true },
+        { "id": "ryabina", "text": "Search the Ryabina outpost near the sawmill on Woods.", "map": "woods", "sources": ["forge-batya", "cpg-batya", "slayer-batya"], "confirmed": true },
+        { "id": "outposts", "text": "Search the two outposts on Interchange: Carousel inside the mall and Gnezdo outside it.", "map": "interchange", "sources": ["forge-batya", "cpg-batya", "slayer-batya"], "confirmed": true },
+        { "id": "grave", "text": "Find Moreman's grave in the east of Woods, near the ZB-016 exit.", "map": "woods", "sources": ["forge-batya", "cpg-batya", "slayer-batya"], "confirmed": true },
+        { "id": "radio", "text": "With the Intelligence Center at level 3, use its radio to contact the squad.", "map": null, "sources": ["forge-batya", "cpg-batya"], "confirmed": true },
+        { "id": "lightkeeper", "text": "Take the squad's belongings to Lightkeeper. You need an encoded DSP radio transmitter to get to him.", "map": "lighthouse", "sources": ["forge-batya", "cpg-batya"], "confirmed": true },
+        { "id": "leads", "text": "Follow the last leads: the note about Prapor at the Lighthouse BEAR camp, and Lightkeeper's documents.", "map": "lighthouse", "sources": ["forge-batya", "tarkovhead-batya"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "they-are-already-here",
+      "name": "They Are Already Here",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Read the note about the Eye of the World. It lies in marked rooms on Customs and Reserve, at a cultist circle on Woods, or in the house on a small Shoreline island.",
+        "sources": ["wiki", "cpg-taah", "forge-taah"],
+        "confirmed": true
+      },
+      "keys": [
+        { "item": "5780cf7f2459777de4559322", "name": "Dorm room 314 marked key", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "item": "5d80c60f86f77440373c4ece", "name": "RB-BK marked key", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "item": "5d80c62a86f7744036212b3f", "name": "RB-VO marked key", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "item": "5ede7a8229445733cb4c18e2", "name": "RB-PKPM marked key", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "item": "63a3a93f8a56922e82001f5d", "name": "Abandoned factory marked key", "sources": ["cpg-taah", "forge-taah"], "confirmed": true }
+      ],
+      "starts": [
+        { "id": "taah-customs", "map": "customs", "title": "Marked room 314 in the dorms", "text": "Open the marked room on the third floor of the three-storey dorms (Dorm room 314 marked key).", "at": [181, 7, 184], "radius": 6, "floor": "3rd Floor", "anchor": "the door the Dorm room 314 marked key opens", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "taah-reserve-bk", "map": "reserve", "title": "RB-BK marked room", "text": "Look on the table in the RB-BK marked room (RB-BK marked key).", "at": [-158, -8, 73], "radius": 6, "floor": "Bunkers", "anchor": "the door the RB-BK marked key opens", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "taah-reserve-vo", "map": "reserve", "title": "RB-VO marked room", "text": "Look in the RB-VO marked room (RB-VO marked key).", "at": [190, -6, -225], "radius": 6, "floor": "base", "anchor": "the door the RB-VO marked key opens", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "taah-reserve-pkpm", "map": "reserve", "title": "RB-PKPM marked room", "text": "Look on the desk in the RB-PKPM marked room (RB-PKPM marked key).", "at": [-120, -13, 28], "radius": 6, "floor": "Bunkers", "anchor": "the door the RB-PKPM marked key opens", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "taah-woods", "map": "woods", "title": "Cultist circle in the northern village", "text": "Look beside the burning candles at the marked circle in the ruined village. No key.", "at": [-89, 13, -718], "radius": 20, "floor": "base", "anchor": "the sawmill marked circle zone of the task Small Business - Part 3", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "taah-shoreline-island", "map": "shoreline", "title": "House on the small island", "text": "Look on the floor inside the house on the small island off the coast. No key.", "at": [236, -63, 440], "radius": 20, "floor": "base", "anchor": "the fishermen's dwelling zones of the task Wet Job - Part 2", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "taah-shoreline-circle", "map": "shoreline", "title": "Circle by the sunken village", "text": "One guide puts the note in a cultist circle in the grass by the sunken village instead.", "at": [252, -53, -105], "radius": 25, "floor": "base", "anchor": "the sunken village marked circle zone of the task Small Business - Part 3", "sources": ["slayer-start"], "confirmed": false }
+      ],
+      "steps": [
+        { "id": "tape", "text": "Listen to the cult victim's tape and find the victim's apartment key in the cultist house on Lighthouse.", "map": "lighthouse", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "apartment", "text": "Search apartment 5 in the old block behind the Klimov mall on Streets.", "map": "streets-of-tarkov", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "mechanic", "text": "Ask Mechanic about the Eye of the World.", "map": null, "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "priest", "text": "Kill a cultist priest, then read his note in a marked room.", "map": null, "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "chalet", "text": "Read the victim's note at the northern blue chalet on Lighthouse and take the damaged KORD pass.", "map": "lighthouse", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "clipping", "text": "Take the newspaper clipping from the cultists' house in the Woods village.", "map": "woods", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "tower", "text": "Take the programmer's note at the Shoreline radio tower and repair the tower with a toolset.", "map": "shoreline", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "pass", "text": "Restore the KORD pass at the Intelligence Center.", "map": null, "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "power-station", "text": "Take the restored pass to the basement of the Interchange power station.", "map": "interchange", "sources": ["cpg-taah", "forge-taah"], "confirmed": true },
+        { "id": "arrs", "text": "Go back to Interchange, reset the radio station, and take its flash drive to Mechanic.", "map": "interchange", "sources": ["cpg-taah"], "confirmed": false }
+      ]
+    },
+
+    {
+      "id": "blue-fire",
+      "name": "Blue Fire",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Read an EMERCOM leaflet on Woods or Interchange, or the note by Item #1156 in The Labyrinth.",
+        "sources": ["wiki", "cpg-bluefire", "forge-bluefire"],
+        "confirmed": true
+      },
+      "keys": [
+        { "item": "63a397d3af870e651d58e65b", "name": "Car dealership closed section key", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "item": "64ccc25f95763a1ae376e447", "name": "Mysterious room marked key", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "item": "658199aa38c79576a2569e13", "name": "TerraGroup science office key", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "item": "679b9819a2f2dd4da9023512", "name": "Labrys access keycard", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true }
+      ],
+      "starts": [
+        { "id": "bluefire-woods", "map": "woods", "title": "Green container at the EMERCOM camp", "text": "Go into the green shipping container at the camp. The leaflet is on the side of a cabinet.", "at": [-195, 3, 225], "radius": 40, "floor": "base", "anchor": "the Scav base zone of the task Capturing Outposts and the map label Military Camp", "sources": ["cpg-bluefire", "forge-bluefire", "slayer-start", "lfcarry"], "confirmed": true },
+        { "id": "bluefire-ultra", "map": "interchange", "title": "EMERCOM medical unit in ULTRA", "text": "Check the EMERCOM medical unit on the shop floor of the ULTRA mall, not the parking level. The unit has doors that take the EMERCOM medical unit key; the guides do not say whether you need it.", "at": [20, 28, -108], "radius": 20, "floor": "2nd Floor", "anchor": "the doors the EMERCOM medical unit key opens and the map label EMERCOM", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "bluefire-highway-exit", "map": "interchange", "title": "Tent west of the highway", "text": "Check the tent west of the highway, near the Path to River exit.", "area": "West of the highway, near the Path to River exit", "anchor": "no position in the map data is close enough to place it", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "bluefire-highway", "map": "interchange", "title": "Tent on the highway", "text": "Check the tent on the highway itself.", "area": "On the highway", "anchor": "no position in the map data is close enough to place it", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "bluefire-labyrinth", "map": "the-labyrinth", "title": "Prototype weapon area", "text": "Read the note on the table by the prototype weapon. Getting in takes a Labrys access keycard; The Labyrinth chapter shows the way in.", "at": [-8, 1, 30], "radius": 10, "floor": "base", "anchor": "the zone of the task that locates the lab area with the prototype weapon", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true }
+      ],
+      "steps": [
+        { "id": "mechanic", "text": "Ask Mechanic about the EMP blast.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "fragment", "text": "Take the device fragment on Streets, from the LexOs closed section or the marked room at Chekannaya 13, and give it to Mechanic.", "map": "streets-of-tarkov", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "server", "text": "Plant the hacking device in a server room of The Lab.", "map": "the-lab", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "choice", "text": "Decide whether to keep the fragment or hand it over for money.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "lead", "text": "Find a note on Item #1156 in the Ground Zero science office, the Lighthouse blue chalet or The Lab.", "map": null, "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "tapes", "text": "Listen to the three tapes at the post office on Streets.", "map": "streets-of-tarkov", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true },
+        { "id": "car", "text": "Open the post office car (its key lies by a back wheel) and read the Item #1156 papers inside.", "map": "streets-of-tarkov", "sources": ["cpg-bluefire", "forge-bluefire"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "the-unheard",
+      "name": "The Unheard",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Read the note about the Purification: in one of two TerraGroup offices on Streets, or on Ground Zero (level 21 and up, science office key).",
+        "sources": ["wiki", "cpg-unheard", "forge-unheard"],
+        "confirmed": true
+      },
+      "keys": [
+        { "item": "658199aa38c79576a2569e13", "name": "TerraGroup science office key", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "item": "66acd6702b17692df20144c0", "name": "TerraGroup storage room keycard", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "item": "67ee7680562d5057e60ccc3a", "name": "TerraGroup corporate apartment key", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true }
+      ],
+      "starts": [
+        { "id": "unheard-security", "map": "streets-of-tarkov", "title": "TerraGroup security post", "text": "Check the surveillance room of the security post on the eastern edge of the Cardinal apartments.", "at": [55, 1, -72], "radius": 25, "floor": "base", "anchor": "the TerraGroup security armory and meeting room doors at Cardinal", "sources": ["cpg-unheard", "forge-unheard", "tarkovhelp-unheard", "slayer-start"], "confirmed": true },
+        { "id": "unheard-office", "map": "streets-of-tarkov", "title": "TerraGroup office across Primorsky Avenue", "text": "Cross Primorsky Avenue to the TerraGroup office and check the cabinet by the meeting room door.", "at": [-33, 8, -112], "radius": 25, "floor": "base", "anchor": "the red vial zones of the task The Secret Recipe in the TerraGroup office", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "unheard-ground-zero", "map": "ground-zero", "title": "Science office in the TerraGroup building", "text": "On Ground Zero for level 21 and up, open office 4 on the second floor (TerraGroup science office key).", "at": [-18, 31, 59], "radius": 8, "floor": "2nd Floor", "anchor": "the door the TerraGroup science office key opens", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true }
+      ],
+      "steps": [
+        { "id": "lab-documents", "text": "Collect TerraGroup documents in The Lab.", "map": "the-lab", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "factory-log", "text": "Take the transport log on Factory.", "map": "factory", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "hard-drive", "text": "Take the hard drive from the car near LexOs on Streets and print its contents at the Intelligence Center.", "map": "streets-of-tarkov", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "storage", "text": "Open the TerraGroup storage room under Factory and take the two reports inside.", "map": "factory", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "lab-tapes", "text": "Collect the two meeting tapes and a whiteboard note in The Lab.", "map": "the-lab", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "resort", "text": "Search room 305 in the east wing of the Health Resort for a flash drive and an apartment key.", "map": "shoreline", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "decrypt", "text": "Decrypt the flash drive, give it to Mechanic with 5,000,000 roubles and wait.", "map": null, "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true },
+        { "id": "cardinal", "text": "Craft the green keycard and open the hidden room in apartment 1 of the Cardinal apartments on Streets.", "map": "streets-of-tarkov", "sources": ["cpg-unheard", "forge-unheard"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "accidental-witness",
+      "name": "Accidental Witness",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Find the white car covered in writing in the dorms courtyard on Customs.",
+        "sources": ["wiki", "cpg-witness", "forge-witness", "slayer-start", "blazingboost"],
+        "confirmed": true
+      },
+      "keys": [
+        { "item": "59136e1e86f774432f15d133", "name": "Dorm room 110 key", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "item": "68e960db934bf7b02d005dab", "name": "Zmeisky 3 apartment key", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "item": "68e95f4fa4a577e907015787", "name": "Reshala's bunkhouse key", "sources": ["cpg-witness", "forge-witness"], "confirmed": true }
+      ],
+      "starts": [
+        { "id": "witness-customs", "map": "customs", "title": "White car in the dorms courtyard", "text": "Walk up to the white car covered in writing, parked between the two dorm buildings.", "at": [208, 1, 152], "radius": 35, "floor": "base", "anchor": "the room doors of the two dorm buildings on either side of the courtyard; the car is not in the map data", "sources": ["cpg-witness", "forge-witness", "slayer-start"], "confirmed": true }
+      ],
+      "steps": [
+        { "id": "room-110", "text": "Read the note on the door of room 110 in the two-storey dorms, then the letter inside.", "map": "customs", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "skier", "text": "Ask Skier about Anastasia.", "map": null, "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "zmeisky", "text": "Read the papers in apartment 7 at Zmeisky 3 on Streets, then get out of the raid.", "map": "streets-of-tarkov", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "traders", "text": "Talk to Skier, then to Ragman.", "map": null, "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "mailbox", "text": "Check the mailbox at Anastasia's building, Chekannaya 13 on Streets.", "map": "streets-of-tarkov", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "bicycle", "text": "Read the envelope by the bicycle next to the two-storey dorms.", "map": "customs", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "bunkhouse", "text": "Open Reshala's bunkhouse and read the notes inside.", "map": "customs", "sources": ["cpg-witness", "forge-witness"], "confirmed": true },
+        { "id": "tape", "text": "Take the audio tape from house 3 in the West Village on Shoreline and listen to it.", "map": "shoreline", "sources": ["cpg-witness", "forge-witness"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "the-labyrinth",
+      "name": "The Labyrinth",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Find the way into The Labyrinth in the basement of the Health Resort's west wing on Shoreline. The door takes the Knossos LLC facility key.",
+        "sources": ["wiki", "slayer-start"],
+        "confirmed": true
+      },
+      "keys": [
+        { "item": "679b9716597ba2ed120c3d3f", "name": "Knossos LLC facility key", "sources": ["wiki", "cpg-labyrinth", "forge-labyrinth", "slayer-start"], "confirmed": true },
+        { "item": "679b9819a2f2dd4da9023512", "name": "Labrys access keycard", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "item": "679baace4e9ca6b3d80586b2", "name": "Observation room key", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true }
+      ],
+      "starts": [
+        { "id": "labyrinth-shoreline", "map": "shoreline", "title": "Basement door in the west wing", "text": "Go down to the basement of the west wing and open the door with the Knossos LLC facility key.", "at": [-196, -8, -81], "radius": 8, "floor": "Underground", "anchor": "the transit to The Labyrinth and the door the Knossos LLC facility key opens", "sources": ["wiki", "slayer-start", "cpg-labyrinth", "forge-labyrinth"], "confirmed": true }
+      ],
+      "steps": [
+        { "id": "jaeger", "text": "Ask Jaeger about the underground facility.", "map": null, "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "keycards", "text": "Wait half a day to a day, and Jaeger sends two Labrys keycards.", "map": null, "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "enter", "text": "Go in through the basement door with a keycard.", "map": "shoreline", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "squad", "text": "Look for the missing BEAR squad: their orders, the prototype weapon area and the torture room.", "map": "the-labyrinth", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "tape", "text": "Read the staff notes, listen to the tape in the observation room and take it to Jaeger.", "map": "the-labyrinth", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true },
+        { "id": "report", "text": "Read the research report at the drain outlet by the Shoreline pier.", "map": "shoreline", "sources": ["cpg-labyrinth", "forge-labyrinth"], "confirmed": true }
+      ]
+    },
+
+    {
+      "id": "boreas",
+      "name": "Boreas",
+      "automatic": false,
+      "requires": [],
+      "howToStart": {
+        "text": "Pick up a Paradigm Shipping poster in a raid (one guide says you must get out with it), or check the distress signal on the radio once the Intelligence Center is at level 3. Guides name Ground Zero, Customs and Lighthouse for the posters; the map data also has spawn points for them on Streets and The Lab. One guide says Falling Skies and BTR Driver tasks have to be done first; that is not confirmed.",
+        "sources": ["wiki", "forge-boreas", "games-boreas", "lfcarry", "mapdata"],
+        "confirmed": true
+      },
+      "keys": [],
+      "starts": [],
+      "steps": [
+        { "id": "mechanic", "text": "Ask Mechanic about Paradigm Shipping.", "map": null, "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
+        { "id": "tower", "text": "Repair the equipment at the Woods cell tower with a toolset, then report back.", "map": "woods", "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
+        { "id": "directive", "text": "Read the Paradigm Shipping directive in a warehouse by the Lighthouse freight yard.", "map": "lighthouse", "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
+        { "id": "passage", "text": "Arrange the trip with the BTR driver and Prapor. What they ask depends on your earlier choices.", "map": null, "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
+        { "id": "hovercraft", "text": "Board the smugglers' hovercraft at the Shoreline pier to reach the icebreaker.", "map": "shoreline", "sources": ["forge-boreas", "games-boreas"], "confirmed": true },
+        { "id": "aboard", "text": "Aboard, reach the scientist and work up through the ship to the captain.", "map": "icebreaker", "sources": ["forge-boreas"], "confirmed": false },
+        { "id": "leave", "text": "To leave, bring 2,500 euros and a green flare for the helipad.", "map": "icebreaker", "sources": ["forge-boreas", "games-boreas"], "confirmed": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "data": {
+    "items": {
+      "i-key": { "name": "i-key Name", "shortName": "i-key ShortName", "normalizedName": "dorm-key", "iconLink": "https://assets.tarkov.dev/i-key-icon.webp" },
+      "i-marker": { "name": "i-marker Name", "shortName": "i-marker ShortName", "normalizedName": "ms2000-marker", "iconLink": "https://assets.tarkov.dev/i-marker-icon.webp" },
+      "i-money": { "name": "i-money Name", "shortName": "i-money ShortName", "normalizedName": "roubles", "iconLink": "https://tracker.example/i.png" }
+    }
+  }
+}

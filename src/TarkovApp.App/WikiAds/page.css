@@ -1,0 +1,16 @@
+/* Ad boxes left empty, and the promoted video player, take no space. Only under MediaWiki's own
+   body class, so that a check or challenge page stays as it came. */
+body.mediawiki :is(
+  fandom-ad,
+  .fandom-ad-wrapper,
+  .fandom-ad-placeholder,
+  .top-ads-container,
+  .top_leaderboard-odyssey-wrapper,
+  .bottom-ads-container,
+  .ad-slot,
+  .ad-slot-placeholder,
+  .gpt-ad,
+  .featured-video-player-container
+) {
+  display: none !important;
+}

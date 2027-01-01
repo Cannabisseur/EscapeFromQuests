@@ -1,0 +1,110 @@
+// The guide.* answers of the mock have the fields of docs/CONTRACT.md ("Own guides") and the few the
+// app adds to them, so the interface cannot lean on anything else.
+// Run: node src/TarkovApp.Ui/tools/test-guide.mjs   (after make-mock.mjs)
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createMockTransport } from '../wwwroot/js/mock-transport.js';
+import { wantedSpot } from '../wwwroot/js/guide/map-spot.js';
+
+const load = async name => JSON.parse(await readFile(new URL(`../wwwroot/mock/${name}`, import.meta.url), 'utf8'));
+const mock = createMockTransport({ load });
+
+// [fields of the contract, fields added to it]
+const SHAPES = {
+  Guide: ['questId steps bring keys handIn note pictures missing', 'given choices tips'],
+  GuideStep: ['objectiveId type text optional done count target foundInRaid maps spots bring keys tips note pictures', 'items anyItem keyGroups source'],
+  GuideSpot: ['id map x y z floor mine', ''],
+  Picture: ['id url takenAt', ''],
+  Tip: ['text checked', ''],
+  Choice: ['', 'list items'],
+  MapRef: ['map name', ''],
+  RecentScreenshot: ['', 'id takenAt map x y z floor url'],
+  SpotStep: ['questId questName objectiveId text hasSpot', ''],
+  Item: ['id name shortName iconUrl count foundInRaid', ''],
+};
+const shape = (value, name, where) => assert.deepEqual(
+  Object.keys(value).sort(), SHAPES[name].join(' ').split(' ').filter(Boolean).sort(), `${name} at ${where}`);
+
+const items = (list, where) => list.forEach(item => shape(item, 'Item', where));
+
+export function checkGuide(guide, where) {
+  shape(guide, 'Guide', where);
+  [guide.bring, guide.keys, guide.handIn, guide.given].forEach(list => items(list, where));
+  guide.choices.forEach(choice => {
+    shape(choice, 'Choice', where);
+    assert.ok(['bring', 'handIn'].includes(choice.list), where);
+    items(choice.items, where);
+  });
+  guide.tips.forEach(tip => shape(tip, 'Tip', where));
+  guide.pictures.forEach(picture => shape(picture, 'Picture', where));
+  for (const step of guide.steps) {
+    shape(step, 'GuideStep', where);
+    assert.ok(['data', 'screenshot'].includes(step.source), where);
+    step.maps.forEach(map => shape(map, 'MapRef', where));
+    step.spots.forEach(spot => {
+      shape(spot, 'GuideSpot', where);
+      assert.equal(spot.mine, spot.id !== null, `${where}: only a saved spot has an id`);
+    });
+    [step.bring, step.items, step.keys, ...step.keyGroups].forEach(list => items(list, where));
+    step.tips.forEach(tip => shape(tip, 'Tip', where));
+    step.pictures.forEach(picture => shape(picture, 'Picture', where));
+  }
+}
+
+// every tip belongs to a quest and a step the data has
+const details = await load('quest-details.json');
+for (const tip of (await load('tips.json')).tips) {
+  assert.ok(details[tip.quest], `a tip on an unknown quest ${tip.quest}`);
+  assert.ok(!tip.objective || details[tip.quest].objectives.some(o => o.id === tip.objective), `a tip on an unknown step ${tip.objective}`);
+}
+
+const rows = await mock.request('quests.list');
+let spots = 0;
+let floors = 0;
+let keyed = 0;
+for (const row of rows) {
+  const guide = await mock.request('guide.get', { id: row.id });
+  assert.equal(guide.questId, row.id);
+  checkGuide(guide, row.id);
+  spots += guide.steps.reduce((n, step) => n + step.spots.length, 0);
+  floors += guide.steps.reduce((n, step) => n + step.spots.filter(spot => spot.floor).length, 0);
+  keyed += guide.steps.filter(step => step.keys.length).length;
+  if (!row.known) assert.ok(guide.steps.every(step => step.source === 'screenshot'), row.id);
+}
+assert.ok(spots > 500 && floors > 100, `places and floors: ${spots}, ${floors}`);
+assert.ok(keyed > 10, 'some steps need keys');
+await assert.rejects(mock.request('guide.get', { id: 'nothing' }));
+
+// keeping a spot: from a recent screenshot onto a step, onto the map, and away again
+const active = rows.find(row => row.status === 'active' && row.maps?.includes('customs')) ?? rows.find(row => row.status === 'active');
+const before = await mock.request('guide.get', { id: active.id });
+const step = before.steps.find(s => s.maps.length && !s.done);
+const shots = await mock.request('guide.screenshots', { questId: active.id, objectiveId: step.objectiveId });
+assert.ok(shots.length);
+shots.forEach(shot => shape(shot, 'RecentScreenshot', active.id));
+const after = await mock.request('spot.save', { questId: active.id, objectiveId: step.objectiveId, screenshot: shots[0].id });
+checkGuide(after, 'after saving');
+const mine = after.steps.find(s => s.objectiveId === step.objectiveId).spots.filter(spot => spot.mine);
+assert.equal(mine.length, 1);
+const pins = (await mock.request('maps.get', { map: mine[0].map })).pins.filter(pin => pin.mine);
+assert.deepEqual(pins.map(pin => pin.id), [`spot:${mine[0].id}`]);
+const removed = await mock.request('spot.remove', { id: mine[0].id });
+assert.ok(removed.steps.every(s => s.spots.every(spot => !spot.mine)));
+
+// a note and a picture on a step and on the quest, and away again
+let kept = await mock.request('guide.setNote', { questId: active.id, objectiveId: step.objectiveId, text: ' behind the crane ' });
+assert.equal(kept.steps.find(s => s.objectiveId === step.objectiveId).note, 'behind the crane');
+const [recent] = await mock.request('guide.screenshots'); // pictures may come from any of them
+kept = await mock.request('guide.addPicture', { questId: active.id, objectiveId: null, screenshot: recent.id });
+checkGuide(kept, 'with a picture');
+assert.equal(kept.pictures.length, 1);
+kept = await mock.request('guide.removePicture', { id: kept.pictures[0].id });
+assert.deepEqual(kept.pictures, []);
+
+// the address that opens the full map at a spot
+assert.deepEqual(wantedSpot(new URLSearchParams('spot=1.5,-2,30')), { x: 1.5, y: -2, z: 30, mine: false });
+assert.deepEqual(wantedSpot(new URLSearchParams('spot=1,2,3,mine')), { x: 1, y: 2, z: 3, mine: true });
+for (const bad of ['', 'spot=1,2', 'spot=a,b,c', 'spot=1,,3']) assert.equal(wantedSpot(new URLSearchParams(bad)), null, bad);
+
+console.log(`ok  guides for ${rows.length} quests, ${spots} spots (${floors} on a named floor)`);
+process.exit(0);

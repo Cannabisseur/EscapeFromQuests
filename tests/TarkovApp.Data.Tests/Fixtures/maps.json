@@ -1,0 +1,55 @@
+{
+  "data": {
+    "maps": {
+      "m-customs": {
+        "id": "m-customs", "name": "m-customs Name", "normalizedName": "customs", "nameId": "bigmap",
+        "extracts": [
+          { "id": "x1", "name": "ZB", "faction": "pmc", "position": { "x": 50, "y": 1, "z": 50 }, "top": 3, "bottom": 0,
+            "switches": ["s1"], "switch": "s1", "transferItem": { "item": "i-money", "count": 5000 } },
+          { "id": "x1", "name": "ZB_scav", "faction": "scav", "switch": false, "position": { "x": 50.1, "y": 1, "z": 50 } },
+          { "id": "x2", "name": "edge", "faction": "scav", "switch": false, "position": { "x": 120, "y": 0, "z": 0 } },
+          { "id": "x3", "name": "junk", "faction": "scav", "switch": false, "position": { "x": 600, "y": 0, "z": 0 } }
+        ],
+        "transits": [{ "id": "9", "description": "tr_factory_DESC", "position": { "x": -50, "y": 0, "z": -50 } }],
+        "locks": [
+          { "id": "l1", "lockType": "door", "key": "i-key", "needsPower": true, "position": { "x": 12, "y": 1, "z": 22 } },
+          { "id": "l2", "lockType": "trunk", "key": "other", "position": { "x": 0, "y": 0, "z": 0 } }
+        ],
+        "bosses": [
+          { "mob": "bossKilla", "spawnChance": 0.4, "spawnLocations": [
+            { "name": "ZoneDorms", "chance": 1, "positions": [
+              { "x": 0, "y": 0, "z": 0 }, { "x": 10, "y": 0, "z": 0 }, { "x": 10, "y": 0, "z": 10 }, { "x": 0, "y": 0, "z": 10 }, { "x": 5, "y": 0, "z": 5 } ] } ] }
+        ]
+      },
+      "m-factory": {
+        "id": "m-factory", "name": "m-factory Name", "normalizedName": "factory", "nameId": "factory4_day",
+        "extracts": [{ "id": "f1", "name": "gate", "faction": "pmc", "position": { "x": 20, "y": 0, "z": 20 } }],
+        "transits": [{ "id": "20", "description": "tr_factory_01_DESC", "map": "m-customs", "position": { "x": 40, "y": 0, "z": 40 } }],
+        "locks": [], "bosses": []
+      },
+      "m-night": {
+        "id": "m-night", "name": "m-night Name", "normalizedName": "night-factory", "nameId": "factory4_night",
+        "extracts": [
+          { "id": "n1", "name": "gate", "position": { "x": 20.5, "y": 0, "z": 20 } },
+          { "id": "n2", "name": "hatch", "position": { "x": -20, "y": 0, "z": -20 } }
+        ],
+        "transits": [], "locks": [],
+        "bosses": [{ "mob": "sectantPriest", "spawnChance": 0.1, "spawnLocations": [{ "name": "ZoneYard", "positions": [{ "x": 1, "y": 0, "z": 1 }] }] }]
+      },
+      "m-lab": {
+        "id": "m-lab", "name": "m-lab Name", "normalizedName": "the-lab", "nameId": "laboratory",
+        "extracts": [{ "id": "p1", "name": "parking", "faction": "pmc", "position": { "x": 10, "y": 0, "z": 10 } }],
+        "transits": [], "locks": [], "bosses": []
+      },
+      "m-end": {
+        "id": "m-end", "name": "m-end Name", "normalizedName": "end-of-the-line", "nameId": "End_of_line",
+        "extracts": [{ "id": "e1", "name": "train", "faction": "pmc", "position": { "x": 0, "y": 0, "z": 0 } }],
+        "transits": [], "locks": [], "bosses": []
+      }
+    },
+    "mobs": {
+      "bossKilla": { "name": "bossKilla", "normalizedName": "killa" },
+      "sectantPriest": { "name": "sectantPriest", "normalizedName": "cultist-priest" }
+    }
+  }
+}

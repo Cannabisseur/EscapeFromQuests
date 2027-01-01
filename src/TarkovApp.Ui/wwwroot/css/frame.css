@@ -1,0 +1,341 @@
+/* The app grid, banners, bottom bar, messages and the "comes later" screens. */
+
+/* The page itself never scrolls. Without the clip, Chromium (the app's engine) lets
+   scrollIntoView and focus() shift the whole app when something inside pokes out below. */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.screens {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.screen {
+  height: 100%;
+  min-height: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 3000;
+  padding: 0.4rem 0.8rem;
+  background: var(--nav-active);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Banners */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1rem;
+  background: #2a1f0c;
+  border-bottom: 1px solid #7a5d22;
+  color: #f1d9a5;
+}
+
+.banner .banner-note {
+  margin-left: auto;
+  color: #c9b384;
+  white-space: nowrap;
+}
+
+/* Bottom bar */
+
+.bottom-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  min-height: 3.1rem;
+  padding: 0 0.4rem 0 0.9rem;
+  background: var(--bg);
+  border-top: 1px solid #2c2c29;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.bar-status {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mode {
+  padding: 0.05rem 0.55rem;
+  border: 1px solid #55564f;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.raid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.raid.in-raid {
+  color: var(--text);
+}
+
+.raid:hover {
+  text-decoration: underline;
+}
+
+.raid-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--badge);
+  box-shadow: 0 0 6px var(--badge);
+}
+
+.raid-clock {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+.mock-tag {
+  padding: 0.05rem 0.5rem;
+  border: 1px dashed #c9a94b;
+  color: #e6c76c;
+}
+
+.main-nav {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+  gap: 2px;
+}
+
+.bar-end {
+  display: flex;
+  align-items: stretch;
+}
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0;
+  padding: 0 0.95rem;
+  background: linear-gradient(180deg, #171716, #0c0c0b);
+  border: 1px solid #242422;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.nav-button:hover {
+  border-color: #6c6b60;
+  color: #e3e2d4;
+}
+
+.nav-button[aria-current='page'] {
+  background: linear-gradient(180deg, #b3b1a3, var(--nav-active) 40%, #8f8d80);
+  border-color: #c4c2b2;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.badge {
+  min-width: 1.35rem;
+  padding: 0 0.3rem;
+  background: var(--badge);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.settings-button {
+  margin-left: 0.3rem;
+}
+
+@media (max-width: 1500px) {
+  .settings-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Messages */
+
+.toasts {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 3.9rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: min(36rem, 92vw);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  background: #222320;
+  border: 1px solid var(--gold);
+}
+
+.toast.error {
+  border-color: var(--bad-text);
+}
+
+.toast.error > .icon {
+  color: var(--bad-text);
+}
+
+.toast-text {
+  flex: 1;
+}
+
+.toast-close {
+  display: inline-flex;
+  padding: 0.2rem;
+  color: var(--text-dim);
+}
+
+/* Top tabs: flat, with a slanted right edge; the active one is light with dark text. */
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+.tab {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0 2rem 0 1rem;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #232320, #171715);
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 100%, 0 100%);
+}
+
+.tab:hover::before {
+  background: linear-gradient(180deg, #35352f, #232320);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tab[aria-selected='true']::before {
+  background:
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #d3d5d6, var(--tab-active) 55%, #8f9495);
+}
+
+/* "Comes later" screens */
+
+.later-screen {
+  position: relative;
+  overflow: auto;
+  display: flex;
+  padding: 2rem;
+}
+
+.later {
+  margin: auto;
+  width: min(48rem, 100%);
+  padding: 1.6rem 2rem 1.8rem;
+  border: 1px solid #45453f;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 3px, transparent 3px 9px),
+    linear-gradient(180deg, #1a1a19, #111110);
+}
+
+.later-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--gold);
+}
+
+.later-head > .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.later-tag {
+  margin-left: auto;
+  padding: 0.15rem 0.7rem;
+  background: var(--tab-active);
+  color: var(--ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.later-lead {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  color: var(--text-body);
+}
+
+.later-points {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.later-points li {
+  position: relative;
+  padding-left: 1.3rem;
+  color: var(--text-body);
+}
+
+.later-points li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.5em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--gold);
+}

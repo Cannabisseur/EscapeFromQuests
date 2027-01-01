@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The Windows version brings the text recognition the Tasks screenshots are read with. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TarkovApp.Core\TarkovApp.Core.csproj" />
+    <ProjectReference Include="..\TarkovApp.Data\TarkovApp.Data.csproj" />
+    <ProjectReference Include="..\TarkovApp.TaskScreens\TarkovApp.TaskScreens.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the wiki ad blocker: its host list, style sheet and page script (WikiAds.cs) -->
+    <EmbeddedResource Include="WikiAds\*" LogicalName="WikiAds.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Story\story.json" LogicalName="story.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TarkovApp.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Guides\tips.json" LogicalName="guide-tips.json" />
+  </ItemGroup>
+
+</Project>

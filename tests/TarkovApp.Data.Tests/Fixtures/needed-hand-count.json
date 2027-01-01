@@ -1,0 +1,39 @@
+{
+  "note": "Counted by hand from the raw objectives in tasks_pve.json, before the counting code existed. All five quests open, nothing ticked, no hideout.",
+  "quests": [
+    { "id": "59689ee586f7740d1570bbd5", "name": "Sanitary Standards", "raw": "giveItem Gas analyzer 2 FIR; plantItem Gas analyzer 1; visit (optional)" },
+    { "id": "596a204686f774576d4c95de", "name": "Sanitary Standards - Part 2", "raw": "findItem Gas analyzer 2 FIR (not counted); giveItem Gas analyzer 2 FIR" },
+    { "id": "5a03296886f774569778596a", "name": "I Need More Power", "raw": "giveItem 3 FIR of Metal fuel tank or Expeditionary fuel tank; visit needs room 219 key or room 220 key" },
+    { "id": "5d6fb2c086f77449da599c24", "name": "An Apple a Day Keeps the Doctor Away", "raw": "giveItem 400000 Roubles" },
+    { "id": "6086c852c945025d41566124", "name": "Revision - Reserve", "raw": "mark 4 times with one MS2000 Marker each; two objectives need the same RB-ST key" }
+  ],
+  "items": [
+    { "id": "590a3efd86f77437d351a25b", "name": "Gas analyzer", "need": 4, "needFir": 4 }
+  ],
+  "intoRaid": [
+    { "id": "590a3efd86f77437d351a25b", "name": "Gas analyzer", "need": 1, "needFir": 0 },
+    { "id": "5991b51486f77447b112d44f", "name": "MS2000 Marker", "need": 4, "needFir": 0 }
+  ],
+  "keys": [
+    { "id": "5d9f1fa686f774726974a992", "name": "RB-ST key", "need": 1, "needFir": 0 }
+  ],
+  "currency": [
+    { "id": "5449016a4bdc2d6f028b456f", "name": "Roubles", "need": 400000, "needFir": 0 }
+  ],
+  "choices": [
+    {
+      "list": "items",
+      "quest": "5a03296886f774569778596a",
+      "count": 3,
+      "foundInRaid": true,
+      "items": ["5d1b36a186f7742523398433", "5d1b371186f774253763a656"]
+    },
+    {
+      "list": "keys",
+      "quest": "5a03296886f774569778596a",
+      "count": 1,
+      "foundInRaid": false,
+      "items": ["5a13ef0686f7746e5a411744", "5a0ee34586f774023b6ee092"]
+    }
+  ]
+}

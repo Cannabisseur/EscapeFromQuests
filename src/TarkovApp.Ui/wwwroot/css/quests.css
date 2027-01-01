@@ -1,0 +1,1024 @@
+/* The quest screen, after the game's own task list: dark cells with thin gaps, one tall row per
+   quest, the open row light with its details below. */
+
+.quests-screen {
+  display: flex;
+  flex-direction: column;
+  --row-h: clamp(4.2rem, 8.6vh, 6.4rem);
+}
+
+.quest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.7rem;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #2a2b26, #1f201c);
+  border-bottom: 1px solid #45463e;
+}
+
+.search-box {
+  position: relative;
+  width: min(28rem, 38%);
+}
+
+.search-field {
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.3rem 2.6rem 0.3rem 0.8rem;
+  background: #111210;
+  border: 1px solid #66685d;
+}
+
+.search-field::placeholder {
+  color: #9a9d93;
+  font-style: italic;
+}
+
+.search-field::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-box > .icon {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9a9d93;
+  pointer-events: none;
+}
+
+.quest-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.quest-later {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  padding: 2rem;
+}
+
+.quest-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'suggest' 'main';
+  padding: 0 0.55rem 0.5rem;
+}
+
+.quest-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: 94rem;
+  margin: 0 auto;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.8rem;
+  padding: 0.5rem 0.35rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+}
+
+.hidden-note,
+.logs-off {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+}
+
+.hidden-note:empty {
+  display: none;
+}
+
+.logs-off {
+  color: #e6c76c;
+}
+
+.link {
+  color: var(--good);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.table-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #55574d;
+  background: #090909;
+}
+
+.quest-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.quest-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0;
+  background: #090909;
+  font-weight: 400;
+  text-align: center;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 2.2rem;
+  white-space: nowrap;
+  color: #b9b8aa;
+}
+
+.sort:hover,
+th[aria-sort='ascending'] .sort,
+th[aria-sort='descending'] .sort {
+  color: #f0efe0;
+}
+
+.sort-mark .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.c-trader {
+  width: calc(var(--row-h) + 0.6rem);
+}
+
+.c-type {
+  width: 3.5rem;
+}
+
+.c-level {
+  width: 4.2rem;
+}
+
+.c-location {
+  width: 11rem;
+}
+
+.c-status {
+  width: 9.2rem;
+}
+
+.c-progress {
+  width: 9.6rem;
+}
+
+.quest-table td {
+  height: var(--row-h);
+  padding: 0.2rem 0.45rem;
+  background: var(--row);
+  text-align: center;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.quest {
+  cursor: pointer;
+  scroll-margin-top: 2.5rem;
+}
+
+.quest:hover td {
+  background: #242421;
+}
+
+.quest td.c-trader {
+  padding: 0.2rem;
+}
+
+.portrait,
+.initials {
+  display: block;
+  width: calc(var(--row-h) - 0.45rem);
+  height: calc(var(--row-h) - 0.45rem);
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.initials {
+  display: grid;
+  place-content: center;
+  text-transform: uppercase;
+  font-size: 1.3rem;
+  color: var(--text-dim);
+}
+
+.c-type .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.level {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.level-badge {
+  display: grid;
+  place-content: center;
+  min-width: 1.8rem;
+  height: 1.7rem;
+  padding: 0 0.3rem;
+  background: linear-gradient(180deg, #d4d5cd, #a3a49b);
+  color: var(--ink);
+  font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 78% 100%, 0 100%);
+}
+
+.level-none .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.min-level {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.quest td.c-name {
+  text-align: left;
+  padding-left: 1.1rem;
+}
+
+.name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.quest-name {
+  display: block;
+  width: calc(100% + 0.8rem);
+  margin: 0 -0.4rem; /* room for the focus ring beside the first letter */
+  padding: 0.15rem 0.4rem;
+  font-size: 1.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  color: var(--text-dim);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.name-it {
+  min-height: 1.6rem;
+  padding: 0 0.6rem;
+}
+
+.quest td.c-location {
+  color: var(--text-body);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 1.12rem;
+  white-space: nowrap;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+}
+
+.progress-text {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.progress .bar {
+  display: block;
+  height: clamp(0.6rem, 1.3vh, 0.9rem);
+  padding: 2px;
+  background: var(--progress-track);
+  border: 1px solid #2f302c;
+}
+
+.progress .bar span {
+  display: block;
+  height: 100%;
+  background: var(--progress);
+}
+
+.progress.from-game {
+  position: relative;
+  gap: 0.25rem;
+}
+
+/* The game's own figure is large and heavy, as on its Tasks screen. */
+.progress.from-game .progress-text {
+  font-size: clamp(1.15rem, 2.2vh, 1.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.progress .seen {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  right: 0;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: var(--text-dim);
+  visibility: hidden;
+}
+
+.quest:focus-within .progress .seen,
+.quest td.c-progress:hover .seen {
+  visibility: visible;
+}
+
+.quest.selected .progress .seen {
+  color: var(--ink);
+}
+
+.progress.ticks {
+  gap: 0;
+}
+
+.progress-word {
+  color: var(--text-dim);
+}
+
+.quest.selected .progress-word {
+  color: var(--ink);
+}
+
+/* States: the word and an icon, with the game's colours. */
+.quest.status-complete td {
+  background: var(--row-done);
+}
+
+.quest.status-active td.c-status {
+  background: var(--status-active-bg);
+  color: var(--status-active);
+}
+
+.quest.status-failed td.c-status {
+  background: #230d0b;
+  color: var(--bad-text);
+}
+
+.quest.status-complete td.c-status {
+  color: var(--good);
+}
+
+.quest.status-available td.c-status {
+  color: #bfdc9f;
+}
+
+.quest.status-locked td.c-status,
+.quest.status-locked .quest-name,
+.quest.status-locked td.c-location {
+  color: var(--text-dim);
+}
+
+.quest.status-locked .portrait {
+  filter: grayscale(1) brightness(0.7);
+}
+
+/* The open row. */
+.quest.selected td {
+  background: var(--row-selected);
+  color: var(--ink);
+}
+
+.quest.selected td.c-status {
+  background: var(--status-active-bg);
+  color: var(--status-active);
+}
+
+.quest.selected.status-complete td.c-status {
+  color: var(--good);
+}
+
+.quest.selected.status-failed td.c-status {
+  color: var(--bad-text);
+}
+
+.quest.selected.status-available td.c-status {
+  color: #bfdc9f;
+}
+
+.quest.selected.status-locked td.c-status {
+  color: #c9c9bd;
+}
+
+.quest.selected .quest-name,
+.quest.selected td.c-location,
+.quest.selected .tags,
+.quest.selected .min-level {
+  color: var(--ink);
+}
+
+.quest.selected .quest-name {
+  font-weight: 600;
+}
+
+.quest.selected .progress .bar {
+  background: #2c2d28;
+}
+
+.quest-table .detail-row td {
+  height: auto;
+  padding: 0;
+  text-align: left;
+  background: #050505;
+  outline: 1px solid #66685b;
+  outline-offset: -1px;
+}
+
+.skeleton-row td span {
+  display: block;
+  height: 1.1rem;
+  margin: 0 0.5rem;
+}
+
+.skeleton-row .c-trader span {
+  height: calc(var(--row-h) - 1rem);
+  margin: 0 0.2rem;
+}
+
+.list-state:empty {
+  display: none;
+}
+
+/* Opened quest */
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.9rem;
+}
+
+.detail-loading {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+}
+
+.detail-top {
+  display: grid;
+  grid-template-columns: minmax(15rem, 27rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.3rem;
+}
+
+.detail-picture img,
+.picture-missing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid #45463f;
+  background: #0f0f0e;
+}
+
+.picture-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--text-dim);
+  background: #0f0f0e;
+}
+
+.picture-missing .icon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.description {
+  color: var(--text-body);
+  white-space: pre-line;
+  max-width: 68rem;
+}
+
+.detail .facts {
+  gap: 0.1rem 1.2rem;
+}
+
+.detail .facts dd {
+  color: var(--text-body);
+}
+
+.requirements {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.requirements li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--text-body);
+}
+
+.requirements .icon {
+  align-self: center;
+}
+
+.requirements .met .icon {
+  color: var(--good);
+}
+
+.requirements .unmet .icon {
+  color: var(--bad-text);
+}
+
+.requirements .unknown .icon {
+  color: var(--text-dim);
+}
+
+.req-word {
+  margin-left: 0.6rem;
+  color: var(--text-dim);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.no-wiki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: center;
+  color: var(--text-dim);
+}
+
+.detail-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.45rem;
+  padding: 0 0.35rem;
+}
+
+.cannot-know {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #dccf9a;
+}
+
+.objectives {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.objective-bar {
+  display: flex;
+  align-items: stretch;
+  min-height: 3.5rem;
+  background: var(--objective);
+}
+
+.objective.done .objective-bar {
+  background: var(--objective-done);
+}
+
+.objective-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #d2d9dc;
+}
+
+.objective-main:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.objective-type .icon {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.optional {
+  margin-left: 0.6rem;
+  padding: 0 0.4rem;
+  border: 1px solid #5d6064;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  flex: none;
+}
+
+.tick .icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--good);
+  filter: drop-shadow(0 0 4px rgba(84, 193, 255, 0.85));
+}
+
+.objective:not(.done) .tick::before {
+  content: '';
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid #7a7d76;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.5rem;
+}
+
+.step {
+  display: grid;
+  place-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: #1b1c1a;
+  border: 1px solid #5a5b53;
+}
+
+.step[aria-disabled='true'] {
+  color: #6b6d65;
+  border-color: #3a3b35;
+  cursor: default;
+}
+
+.stepper .count {
+  min-width: 4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.from-screenshot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  color: #8fd0ff;
+  font-size: 1rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.pin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 1rem;
+  border-left: 3px solid #050505;
+  white-space: nowrap;
+}
+
+.pin-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.objective-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.7rem;
+  padding: 0.35rem 0.6rem;
+  background: #0d0e0e;
+}
+
+.objective-items ul {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.objective-items-label {
+  color: var(--text-dim);
+}
+
+.objective-item-name {
+  font-size: max(17px, 1rem);
+  color: var(--text-body);
+}
+
+.item-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.item-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 15rem;
+  max-width: 25rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+  background: #151514;
+}
+
+.item-icon {
+  position: relative;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 3.8rem;
+  height: 3.8rem;
+  border: 1px solid #5a5c53;
+  background: #101010;
+}
+
+.item-icon.small {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.item-icon img {
+  max-width: calc(3.8rem - 4px);
+  max-height: calc(3.8rem - 4px);
+}
+
+.item-icon.small img {
+  max-width: calc(2.5rem - 4px);
+  max-height: calc(2.5rem - 4px);
+}
+
+.item-fallback {
+  color: var(--text-dim);
+  text-align: center;
+  overflow: hidden;
+  font-size: 1rem;
+}
+
+.fir {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  padding: 1px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #e3cf72;
+}
+
+.fir .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.exp {
+  padding: 0 0.35rem;
+  background: #dbdcd2;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.item-icon.symbol .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.item-name {
+  font-size: max(17px, 1rem);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+.item-note {
+  display: block;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.item-fir-word {
+  display: block;
+  color: #e3cf72;
+}
+
+.status-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  padding: 0 0.35rem;
+}
+
+.status-control .hint {
+  color: var(--text-dim);
+}
+
+.unknown-text {
+  color: var(--text-body);
+  max-width: 52rem;
+}
+
+.name-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+
+/* Probably finished */
+
+.suggestions {
+  grid-area: suggest;
+  margin-top: 0.5rem;
+  background: #141413;
+  border: 1px solid #5c5a45;
+}
+
+.suggest-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+}
+
+.suggest-toggle h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+}
+
+.suggest-toggle .chevron {
+  margin-left: auto;
+}
+
+.suggestions.open .suggest-toggle .chevron .icon {
+  transform: rotate(180deg);
+}
+
+.suggest-body {
+  display: none;
+  padding: 0 0.8rem 0.8rem;
+}
+
+.suggestions.open .suggest-body {
+  display: block;
+}
+
+.suggest-body .hint {
+  color: var(--text-dim);
+  margin-bottom: 0.6rem;
+}
+
+.suggest-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+  max-height: 38vh;
+  overflow: auto;
+}
+
+.suggest-list li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.55rem 0.7rem;
+  background: var(--row);
+  border-left: 3px solid var(--status-active);
+}
+
+.suggest-name {
+  font-size: 1.15rem;
+  text-align: left;
+}
+
+.suggest-list p {
+  color: var(--text-body);
+  margin: 0.2rem 0 0.45rem;
+}
+
+.suggest-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+@media (min-width: 1500px) {
+  .quest-body.with-suggestions {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'main suggest';
+    column-gap: 0.6rem;
+  }
+
+  .suggestions {
+    position: relative;
+    align-self: start;
+    max-height: 100%;
+    overflow: auto;
+    margin: 0.5rem 0 0;
+  }
+
+  .suggest-toggle {
+    cursor: default;
+  }
+
+  .suggest-toggle .chevron {
+    display: none;
+  }
+
+  .suggest-list {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+}
+
+@media (max-width: 1250px) {
+  .c-location {
+    width: 9rem;
+  }
+
+  .c-status {
+    width: 8.6rem;
+  }
+
+  .c-progress {
+    width: 8rem;
+  }
+
+  .c-type {
+    width: 3rem;
+  }
+
+  .c-level {
+    width: 3.8rem;
+  }
+}

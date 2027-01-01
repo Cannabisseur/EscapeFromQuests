@@ -1,0 +1,8 @@
+{
+  "data": {
+    "m-customs Name": "Customs", "m-factory Name": "Factory", "m-night Name": "Night Factory",
+    "m-lab Name": "The Lab", "m-end Name": "End of the Line",
+    "ZB": "ZB-1011", "ZB_scav": "ZB-1011", "edge": "Edge of the map", "junk": "Junk", "gate": "Gate 3", "hatch": "Hatch", "parking": "Parking Gate", "train": "Train",
+    "tr_factory_DESC": "Transit to Factory", "tr_factory_01_DESC": "tr_factory_01_DESC", "ZoneDorms": "Dorms", "bossKilla": "Killa", "sectantPriest": "Cultist\nPriest"
+  }
+}

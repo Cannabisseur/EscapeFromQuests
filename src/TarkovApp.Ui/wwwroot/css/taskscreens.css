@@ -1,0 +1,159 @@
+/* Tasks screenshots: the notes above the bottom bar and the list of what was read. */
+
+.task-notes {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 3.9rem;
+  z-index: 1900;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(27rem, 92vw);
+}
+
+/* messages move aside while a note stands there */
+body:has(.task-note) .toasts {
+  right: auto;
+  left: 0.8rem;
+}
+
+.task-note {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  background: #222320;
+  border: 1px solid var(--gold);
+}
+
+.task-note > .icon {
+  margin-top: 0.15em;
+}
+
+.task-note p {
+  color: var(--text-body);
+}
+
+.task-note-actions,
+.review-read-actions,
+.review-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.task-review {
+  width: min(58rem, 94vw);
+  max-height: 88vh;
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  color: var(--text);
+}
+
+.task-review[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-review::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+.review-reads {
+  min-height: 0;
+  overflow: auto;
+}
+
+.review-read {
+  margin-top: 0.9rem;
+}
+
+.review-state {
+  margin-left: 0.8em;
+  color: var(--text-dim);
+  font-size: 1rem;
+}
+
+.review-read table {
+  width: 100%;
+  margin-top: 0.4rem;
+  border-collapse: collapse;
+}
+
+.review-read th,
+.review-read td {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.review-read th {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.review-name {
+  font-size: 1.15rem;
+}
+
+.review-percent {
+  width: 9rem;
+  white-space: nowrap;
+}
+
+.review-objectives li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--text-body);
+}
+
+.review-objectives li.done {
+  color: var(--good);
+}
+
+.open-box {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0 0.2em;
+  border: 1px solid currentcolor;
+}
+
+.review-naming {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  color: var(--text-body);
+}
+
+.review-naming p {
+  width: 100%;
+}
+
+.review-skipped {
+  margin-top: 0.6rem;
+}
+
+.review-skipped h4 {
+  margin: 0 0 0.2rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.review-skipped li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.review-skipped li > span:last-child {
+  color: var(--text-body);
+}

@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>$(AppShortName)</AssemblyName>
+    <Product>$(AppName)</Product>
+    <AssemblyTitle>$(AppName)</AssemblyTitle>
+    <Company>$(AppName)</Company>
+    <Description>$(AppDescription)</Description>
+    <Copyright>Copyright (c) 2026 Cannabisseur</Copyright>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The interface's files, copied next to the program. Empty until the interface is merged in. -->
+    <UiFolder Condition="'$(UiFolder)' == ''">$(MSBuildThisFileDirectory)..\TarkovApp.Ui\wwwroot</UiFolder>
+  </PropertyGroup>
+
+  <!-- A release is one program file with .NET inside; only native libraries stay beside it, so that
+       nothing is unpacked anywhere to run. Set after the lines above, which it overrides. -->
+  <PropertyGroup Condition="'$(ReleasePackage)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- no xml documentation or debug files of packages, and the loader only beside the exe -->
+    <AllowedReferenceRelatedFileExtensions>.none</AllowedReferenceRelatedFileExtensions>
+    <WebView2NeverCopyLoaderDllToOutputDirectory>true</WebView2NeverCopyLoaderDllToOutputDirectory>
+  </PropertyGroup>
+  <!-- A test build (release.ps1 -Test) can be driven by the update test through the web view. -->
+  <PropertyGroup Condition="'$(TestBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);TEST_BUILD</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="AppPackId" Value="$(AppPackId)" />
+    <AssemblyMetadata Include="AppDisclaimer" Value="$(AppDisclaimer)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <ProjectReference Include="..\TarkovApp.App\TarkovApp.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- where updates come from (VelopackUpdater) -->
+    <EmbeddedResource Include="update-source.txt" LogicalName="update-source.txt" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(ReleasePackage)' != 'true'">
+    <!-- mock data is for a plain browser only -->
+    <None Include="$(UiFolder)\**\*" Exclude="$(UiFolder)\mock\**" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\TarkovApp.Data\THIRD-PARTY.txt" Link="THIRD-PARTY.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- A release has the interface inside the program (EmbeddedUi): no mock, and no notes, which the
+       licence file that release.ps1 makes (LicencesFile) replaces. -->
+  <ItemGroup Condition="'$(ReleasePackage)' == 'true'">
+    <EmbeddedResource Include="$(UiFolder)\**\*" Exclude="$(UiFolder)\mock\**;$(UiFolder)\js\mock*.js;$(UiFolder)\**\*.txt;$(UiFolder)\lib\leaflet\LICENSE" LogicalName="ui\%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(LicencesFile)" LogicalName="ui\licences.txt" Condition="'$(LicencesFile)' != ''" />
+  </ItemGroup>
+
+</Project>

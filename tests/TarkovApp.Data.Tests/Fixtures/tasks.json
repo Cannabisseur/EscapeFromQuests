@@ -1,0 +1,83 @@
+{
+  "data": {
+    "tasks": {
+      "q1": {
+        "id": "q1", "name": "q1 name", "normalizedName": "delivery", "trader": "t1", "map": null,
+        "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Delivery",
+        "taskImageLink": "https://assets.tarkov.dev/q1.webp",
+        "minPlayerLevel": 5, "factionName": "Any", "experience": 1000, "restartable": false,
+        "taskRequirements": [],
+        "traderRequirements": [{ "requirementType": "level", "compareMethod": ">=", "value": 2, "trader": "t1" }],
+        "otherRequirements": [{ "type": "globalVariable", "variableId": "v1", "compareMethod": ">=", "value": 5 }],
+        "neededKeys": [{ "map": "m-customs", "keys": ["i-key"] }],
+        "objectives": [
+          {
+            "id": "o1", "type": "findQuestItem", "description": "o1", "optional": false, "count": 1,
+            "maps": ["m-customs"], "questItem": "qi1", "requiredKeys": [["i-key"]],
+            "possibleLocations": [{ "map": "m-customs", "positions": [{ "x": 10, "y": 1, "z": 20 }] }]
+          },
+          {
+            "id": "o2", "type": "plantQuestItem", "description": "o2", "count": 1, "maps": ["m-factory", "m-night"],
+            "questItem": "qi1",
+            "zones": [
+              { "id": "z", "map": "m-factory", "position": { "x": 5, "y": 0, "z": 5 }, "top": 2, "bottom": 0,
+                "outline": [{ "x": 4, "y": 0, "z": 4 }, { "x": 6, "y": 0, "z": 4 }, { "x": 6, "y": 0, "z": 6 }] },
+              { "id": "z", "map": "m-night", "position": { "x": 5.001, "y": 0, "z": 5 }, "top": 2, "bottom": 0,
+                "outline": [] }
+            ]
+          }
+        ],
+        "startRewards": { "items": [{ "item": "i-marker", "count": 2, "attributes": {} }] },
+        "finishRewards": {
+          "traderStanding": [{ "standing": 0.25, "trader": "t1" }],
+          "items": [{ "item": "i-money", "count": 15000, "attributes": {} }],
+          "offerUnlock": [{ "level": 2, "item": "i-marker", "count": 1, "trader": "t1", "contains": [], "attributes": [] }],
+          "skillLevelReward": [{ "level": 1, "skill": "Surgery" }],
+          "craftUnlock": [{ "level": 1, "station": "h1", "item": "i-marker", "count": 1 }],
+          "achievement": ["a1"],
+          "customization": [{ "name": "c1 Name", "customizationType": "Floor" }],
+          "traderUnlock": ["t2"]
+        }
+      },
+      "q2": {
+        "id": "q2", "name": "q2 name", "normalizedName": "hunter", "trader": "t2", "map": null,
+        "wikiLink": "https://evil.example/wiki/Hunter",
+        "minPlayerLevel": 0, "factionName": "USEC", "experience": 0,
+        "taskRequirements": [{ "task": "q1", "status": ["complete"] }],
+        "traderRequirements": [{ "requirementType": "reputation", "compareMethod": "<", "value": 0, "trader": "t2" }],
+        "otherRequirements": [{ "type": "dialogue", "traders": ["t2"] }],
+        "availableDelaySecondsMin": 36000, "availableDelaySecondsMax": 36000,
+        "objectives": [
+          {
+            "id": "o3", "type": "shoot", "description": "o3", "count": 3, "maps": [], "targetNames": ["bossKilla"],
+            "bodyParts": ["part/Head"], "distance": { "value": 40, "compareMethod": ">=" },
+            "timeFromHour": 21, "timeUntilHour": 5, "usingWeapon": ["i-marker"], "wearing": [[{ "id": "x" }]],
+            "zones": []
+          },
+          { "id": "o4", "type": "shoot", "description": "o4", "count": 5, "maps": ["m-night"], "targetNames": ["Savage"], "zones": [] },
+          { "id": "o5", "type": "extract", "description": "o5", "count": 1, "maps": ["m-customs"], "exitName": " ZB", "exitStatus": ["ExpBonusSurvived"] }
+        ],
+        "startRewards": {}, "finishRewards": {}
+      },
+      "q3": {
+        "id": "q3", "name": "q3 name", "normalizedName": "supplies", "trader": "t1", "map": "m-customs",
+        "minPlayerLevel": 1, "factionName": "Any",
+        "taskRequirements": [{ "task": "q2", "status": ["active", "failed"] }],
+        "objectives": [
+          { "id": "o6", "type": "findItem", "description": "o6", "count": 4, "maps": [], "items": ["i-money", "i-marker"], "foundInRaid": true },
+          { "id": "o7", "type": "giveItem", "description": "o7", "count": 4, "items": ["i-money", "i-marker"], "foundInRaid": true },
+          { "id": "o8", "type": "mark", "description": "o8", "optional": true, "maps": ["m-customs"], "markerItem": "i-marker", "zones": [] },
+          { "id": "o9", "type": "visit", "description": "o9", "maps": ["m-end"],
+            "zones": [{ "id": "e", "map": "m-end", "position": { "x": 1, "y": 0, "z": 1 } }] },
+          { "id": "o10", "type": "sellItem", "description": "o10", "count": 250,
+            "items": ["i-money", "i-marker", "i-key", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r"] }
+        ],
+        "startRewards": {}, "finishRewards": {}
+      }
+    },
+    "questItems": {
+      "qi1": { "id": "qi1", "name": "qi1 name", "shortName": "qi1 short", "iconLink": "https://assets.tarkov.dev/qi1-icon.webp" }
+    },
+    "achievements": { "a1": { "id": "a1", "name": "a1 name" } }
+  }
+}

@@ -1,0 +1,117 @@
+/* The OPERATIONAL tab of the quest screen: what the logs know of daily and weekly tasks. */
+
+.quest-later:has(> .operational) {
+  padding: 0.5rem 0.55rem;
+}
+
+.operational {
+  flex: 1;
+  min-width: 0;
+}
+
+.operational-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 1.2rem;
+  background: #050505;
+  border: 1px solid #45463e;
+}
+
+.operational-page h2 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.operational-page h3 {
+  margin: 0.4rem 0 0;
+}
+
+.operational-why,
+.operational-off {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text-body);
+}
+
+.operational-why .icon,
+.operational-off .icon {
+  margin-top: 0.1em;
+}
+
+.operational-off {
+  color: #e6c76c;
+}
+
+.operational-none {
+  color: var(--text-dim);
+}
+
+.operational-traders {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.operational-traders th,
+.operational-traders td {
+  padding: 0.35rem 0.6rem;
+  background: var(--row);
+  font-weight: 400;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.operational-traders thead th {
+  background: #090909;
+  color: #b9b8aa;
+}
+
+.operational-traders tbody th {
+  text-align: left;
+}
+
+.operational-trader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.operational-face {
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: cover;
+}
+
+.operational-face.initials {
+  display: grid;
+  place-content: center;
+  background: #0f0f0e;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+}
+
+.operational-recent {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 2px;
+}
+
+.operational-recent li {
+  display: flex;
+  gap: 1rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--row);
+}
+
+.operational-when {
+  min-width: 9rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}

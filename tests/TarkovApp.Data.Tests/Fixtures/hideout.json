@@ -1,0 +1,8 @@
+{
+  "data": {
+    "h1": { "id": "h1", "name": "h1 name", "normalizedName": "workbench",
+      "levels": [{ "level": 1, "itemRequirements": [
+        { "item": "i-marker", "count": 2, "attributes": { "foundInRaid": true } },
+        { "item": "i-key", "count": 1, "attributes": [] } ] }] }
+  }
+}

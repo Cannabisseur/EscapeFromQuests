@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+node_modules/
+# local app data, downloads and personal profile files never go into git
+/data/
+/local/

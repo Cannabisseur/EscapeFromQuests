@@ -1,0 +1,125 @@
+.settings-screen {
+  position: relative;
+  overflow: auto;
+}
+
+.settings-body {
+  width: min(56rem, 100%);
+  margin: 0 auto;
+  padding: 1.4rem 1.4rem 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.settings-body h1 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--gold);
+}
+
+.settings-body section {
+  background: linear-gradient(180deg, #181817, #121211);
+  border: 1px solid var(--line-soft);
+  padding: 0 1.1rem 1rem;
+}
+
+.settings-body section > h2 {
+  margin: 0 -1.1rem 0.9rem;
+  padding: 0.5rem 1.1rem;
+  background: #222220;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.setting-text p {
+  color: var(--text-body);
+  margin-top: 0.2rem;
+  max-width: 38rem;
+}
+
+.settings-body .hint {
+  margin-top: 0.5rem;
+  color: var(--text-dim);
+}
+
+.settings-body .note {
+  margin-top: 0.8rem;
+  color: var(--text-dim);
+}
+
+.folder + .folder {
+  margin-top: 1.1rem;
+}
+
+.folder label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.folder-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.folder .hint {
+  margin-top: 0.3rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.2rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--text-dim);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.warnings {
+  margin-top: 0.8rem;
+  color: #f1d9a5;
+}
+
+.credits {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--text-body);
+}
+
+.about-name {
+  font-size: 1.1rem;
+}
+
+.about-disclaimer {
+  margin: 0.3rem 0 0.8rem;
+  color: #f1d9a5;
+}
+
+.settings-body .credits + .hint {
+  margin-bottom: 0.8rem;
+}
+
+.licences {
+  margin: 0.8rem 0 0;
+  max-height: 24rem;
+  overflow: auto;
+  padding: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  font: 0.85rem/1.45 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

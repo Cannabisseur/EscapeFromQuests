@@ -1,0 +1,504 @@
+/* The app's own quest guide, the GUIDE tab of the wiki screen: what to get together, then the steps
+   as numbered cards, each with a small map of its spot. */
+
+.wiki-tabs {
+  padding: 0 0.7rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.wiki-tabs .tab {
+  min-height: 2.2rem;
+  gap: 0.45rem;
+  font-size: 1.1rem;
+}
+
+.wiki-guide {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.7rem;
+  background: #0b0b0b;
+}
+
+.wiki-guide > * + * {
+  margin-top: 0.7rem;
+}
+
+.guide-missing {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #dccf9a;
+}
+
+/* ---- what to get together ------------------------------------------------------------------ */
+
+.guide-kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.guide-kit:empty,
+.guide-about:empty,
+.guide-footer:empty {
+  display: none;
+}
+
+.guide-kit-block {
+  padding: 0.35rem 0.6rem 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+}
+
+.guide-kit-block h3,
+.guide-footer h3 {
+  margin-bottom: 0.25rem;
+  color: var(--gold);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.item-row.guide-items,
+.guide-footer .item-row {
+  justify-content: flex-start;
+  gap: 0.3rem;
+}
+
+.wiki-guide .item-tile {
+  min-width: 0;
+  gap: 0.45rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+}
+
+.wiki-guide .item-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.wiki-guide .item-icon img {
+  max-width: calc(2.6rem - 4px);
+  max-height: calc(2.6rem - 4px);
+}
+
+/* ---- the steps ----------------------------------------------------------------------------- */
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(38rem, 100%), 1fr));
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.guide-step {
+  min-width: 0;
+  background: #121211;
+  border: 1px solid var(--line);
+}
+
+.guide-step-bar {
+  display: flex;
+  align-items: stretch;
+  min-height: 3rem;
+  background: var(--objective);
+}
+
+.guide-step.done .guide-step-bar {
+  background: var(--objective-done);
+}
+
+.guide-number {
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-width: 2.6rem;
+  padding: 0 0.4rem;
+  background: linear-gradient(180deg, #d3d5d6, var(--tab-active) 55%, #8f9495);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-step.done .guide-number {
+  background: #2d3b43;
+  color: var(--text-body);
+}
+
+.guide-step-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.4rem 0.7rem;
+  color: #d2d9dc;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.guide-step-main:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.guide-step-type .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.guide-step-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-step.done .tick::before {
+  content: none;
+}
+
+.guide-step:not(.done) .tick::before {
+  content: '';
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid #7a7d76;
+}
+
+.guide-step-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.55rem 0.6rem;
+}
+
+.guide-step-body.with-map {
+  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr);
+}
+
+.guide-step-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.guide-step-info:empty {
+  display: none;
+}
+
+.guide-where {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-body);
+}
+
+.guide-step-info .hint {
+  color: var(--text-dim);
+}
+
+.guide-need {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.guide-label {
+  color: var(--text-dim);
+}
+
+.guide-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.guide-tips li {
+  display: flex;
+  gap: 0.45rem;
+  color: #e9dfb0;
+}
+
+.guide-tips .icon {
+  flex: none;
+  margin-top: 0.1em;
+}
+
+.guide-unchecked {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid #5d6064;
+  color: var(--text-dim);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+/* ---- the small maps ------------------------------------------------------------------------ */
+
+.guide-map {
+  min-width: 0;
+}
+
+.guide-map-frame {
+  position: relative;
+  isolation: isolate;
+  height: 11.5rem;
+  overflow: hidden;
+  background: #050505;
+  border: 1px solid #45463e;
+}
+
+.guide-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.guide-map .leaflet-control-zoom {
+  display: none;
+}
+
+/* The place names of the big map would fill a small one. */
+.guide-map .place-name {
+  font-size: 0.85rem;
+}
+
+.guide-map-note {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  padding: 0.5rem;
+  color: var(--text-dim);
+  text-align: center;
+  pointer-events: none;
+}
+
+.guide-map-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  cursor: pointer;
+}
+
+.guide-map-open:hover {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.guide-map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+  margin-top: 0.25rem;
+  color: var(--text-body);
+}
+
+.guide-map-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+
+.guide-mine {
+  color: #8fd0ff;
+}
+
+.guide-map-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-map-stepper .step {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+/* A spot the player saved is blue, on both the small and the big map. */
+.pin-objective.mine {
+  --pin: #54c1ff;
+}
+
+/* ---- a step's own spots --------------------------------------------------------------------- */
+
+.guide-step-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.guide-tools,
+.guide-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.guide-panel[hidden],
+.guide-saved[hidden],
+.guide-pictures[hidden] {
+  display: none;
+}
+
+.guide-panel {
+  width: 100%;
+}
+
+.guide-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.guide-note {
+  max-width: 60rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid var(--gold);
+  color: var(--text-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.guide-panel textarea {
+  width: 100%;
+  max-width: 40rem;
+  resize: vertical;
+  font: inherit;
+}
+
+.guide-saved li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
+  color: #8fd0ff;
+}
+
+.guide-panel .hint {
+  color: var(--text-dim);
+}
+
+.guide-shots,
+.guide-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.guide-shot,
+.guide-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 2px;
+  background: #0b0b0b;
+  border: 1px solid #45463e;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.guide-shot:hover,
+.guide-picture:hover {
+  border-color: var(--gold);
+}
+
+.guide-shot img,
+.guide-picture img {
+  display: block;
+  width: 10rem;
+  height: 5.6rem;
+  object-fit: cover;
+}
+
+.guide-shot > .icon,
+.guide-picture > .icon {
+  width: 10rem;
+  height: 5.6rem;
+  padding: 1.8rem;
+  color: var(--text-dim);
+}
+
+.guide-pictures li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.guide-viewer {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 0.5rem;
+  background: #050505;
+  border: 1px solid #55564f;
+  color: var(--text);
+  text-align: right;
+}
+
+.guide-viewer img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(94vh - 4rem);
+  margin-bottom: 0.4rem;
+}
+
+.guide-viewer::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+/* ---- the offer after a raid screenshot, above the bottom bar ------------------------------- */
+
+.spot-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  padding: 0.35rem 1rem;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  color: var(--text-body);
+}
+
+.spot-offer[hidden] {
+  display: none;
+}
+
+.spot-offer > .icon {
+  flex: none;
+  color: #54c1ff;
+}
+
+.spot-offer-step {
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-width: 38rem;
+}
+
+/* ---- what follows the steps ---------------------------------------------------------------- */
+
+.guide-footer {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.guide-footer .wiki-columns {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+@media (max-width: 1500px) {
+  .guide-step-body.with-map {
+    grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,17 @@
+using TarkovApp.Data.Payloads;
+
+namespace TarkovApp.Data.Catalog;
+
+/// <summary>The trimmed payloads the catalogs are built from. Everything after MapConfig may be missing.</summary>
+internal sealed record RawData(
+    TasksData Tasks,
+    Dictionary<string, string> TasksEn,
+    MapsData Maps,
+    Dictionary<string, string> MapsEn,
+    List<MapConfigGroup> MapConfig,
+    ItemsData? Items,
+    Dictionary<string, string>? ItemsEn,
+    Dictionary<string, TraderDto>? Traders,
+    Dictionary<string, string>? TradersEn,
+    Dictionary<string, HideoutDto>? Hideout,
+    Dictionary<string, string>? HideoutEn);

@@ -1,0 +1,383 @@
+/* The wiki screen: the quest list on the left; the quest's data, a slim toolbar and the live page on
+   the right. The page area gets whatever is left, so the data above it is capped and can be closed. */
+
+.wiki-screen {
+  display: grid;
+  grid-template-columns: clamp(15rem, 22vw, 25rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* ---- the list ------------------------------------------------------------------------------ */
+
+.wiki-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #45463e;
+  background: #090909;
+}
+
+.wiki-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.35rem;
+  padding: 0.45rem 0.5rem;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #2a2b26, #1f201c);
+  border-bottom: 1px solid #45463e;
+}
+
+.wiki-filters .search-box {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.wiki-filters select {
+  min-width: 0;
+  padding: 0.2rem 0.3rem;
+}
+
+.wiki-count {
+  align-self: center;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.wiki-quests {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.wiki-group h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.25rem 0.6rem;
+  background: #10100f;
+  border-bottom: 1px solid #2c2c29;
+  color: #b9b8aa;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wiki-group ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 2px 0;
+}
+
+.wiki-quest {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  background: var(--row);
+  text-align: left;
+  scroll-margin-top: 2.2rem;
+}
+
+.wiki-quest:hover {
+  background: #242421;
+}
+
+.wiki-quest .portrait,
+.wiki-quest .initials {
+  width: 2.7rem;
+  height: 2.7rem;
+  flex: none;
+  margin: 0;
+}
+
+.wiki-quest-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wiki-quest-name {
+  overflow: hidden;
+  font-size: 1.15rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wiki-quest-sub {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.7rem;
+  color: var(--text-dim);
+}
+
+.wiki-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.wiki-status.active {
+  color: var(--status-active);
+}
+
+.wiki-status.complete {
+  color: var(--good);
+}
+
+.wiki-status.failed {
+  color: var(--bad-text);
+}
+
+.wiki-status.available {
+  color: #bfdc9f;
+}
+
+.wiki-quest[aria-current='true'] {
+  background: var(--row-selected);
+  color: var(--ink);
+}
+
+.wiki-quest[aria-current='true'] .wiki-quest-sub,
+.wiki-quest[aria-current='true'] .wiki-status {
+  color: var(--ink);
+}
+
+.wiki-quest[aria-current='true'] .wiki-quest-name {
+  font-weight: 600;
+}
+
+/* ---- the quest ----------------------------------------------------------------------------- */
+
+.wiki-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wiki-head {
+  flex: none;
+  background: #141413;
+  border-bottom: 1px solid #45463e;
+}
+
+.wiki-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.wiki-title-row > .portrait,
+.wiki-title-row > .initials {
+  width: 3.1rem;
+  height: 3.1rem;
+  flex: none;
+  margin: 0;
+}
+
+.wiki-title {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.wiki-title h2 {
+  overflow: hidden;
+  font-size: 1.4rem;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wiki-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+  color: var(--text-body);
+}
+
+.wiki-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.wiki-facts {
+  max-height: min(27vh, 24rem);
+  overflow: auto;
+  padding: 0.35rem 0.7rem 0.6rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.wiki-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 1.4rem;
+}
+
+.wiki-block {
+  margin-bottom: 0.5rem;
+}
+
+.wiki-block h3 {
+  margin-bottom: 0.2rem;
+  color: var(--gold);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wiki-block .hint {
+  color: var(--text-dim);
+}
+
+.wiki-needs li,
+.wiki-objectives li {
+  display: flex;
+  gap: 0.45rem;
+  color: var(--text-body);
+}
+
+.wiki-needs .icon,
+.wiki-objectives .icon {
+  margin-top: 0.1em;
+}
+
+.wiki-needs .met .icon,
+.wiki-objectives .done .icon {
+  color: var(--good);
+}
+
+.wiki-needs .unmet .icon {
+  color: var(--bad-text);
+}
+
+.wiki-needs .unknown .icon {
+  color: var(--text-dim);
+}
+
+.wiki-needs .link,
+.wiki-unlocks .link {
+  text-align: left;
+}
+
+.wiki-facts .item-row {
+  justify-content: flex-start;
+  gap: 0.3rem;
+}
+
+.wiki-facts .item-tile {
+  min-width: 0;
+  gap: 0.45rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+}
+
+.wiki-facts .item-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.wiki-facts .item-icon img {
+  max-width: calc(2.5rem - 4px);
+  max-height: calc(2.5rem - 4px);
+}
+
+.wiki-facts .item-icon.symbol .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* ---- the toolbar and the page -------------------------------------------------------------- */
+
+.wiki-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding: 0.25rem 0.55rem;
+  background: linear-gradient(180deg, #232420, #1a1b18);
+  border-bottom: 1px solid #45463e;
+}
+
+.wiki-tool[aria-disabled='true'] {
+  color: #6b6d65;
+  border-color: #34342f;
+  cursor: default;
+}
+
+.wiki-page-title {
+  flex: 1 1 8rem;
+  overflow: hidden;
+  color: var(--text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wiki-loading {
+  width: 6rem;
+}
+
+.wiki-note,
+.wiki-problem {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wiki-note {
+  color: #f1d9a5;
+}
+
+.wiki-note:empty {
+  display: none;
+}
+
+.wiki-problem {
+  flex-wrap: wrap;
+  color: var(--bad-text);
+}
+
+.wiki-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #0b0b0b;
+}
+
+.wiki-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1rem;
+  border: 2px dashed #55574d;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.wiki-placeholder .icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.wiki-placeholder-url {
+  overflow-wrap: anywhere;
+}
+
+/* The wiki view covers what is drawn under it, so messages move over the list. */
+#app:has(.wiki-screen:not([hidden])) .toasts {
+  right: auto;
+  left: 0.6rem;
+  max-width: clamp(14rem, 21vw, 24rem);
+}

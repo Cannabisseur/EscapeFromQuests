@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TarkovApp.App/TarkovApp.App.csproj" />
+    <Project Path="src/TarkovApp.Core/TarkovApp.Core.csproj" />
+    <Project Path="src/TarkovApp.Data/TarkovApp.Data.csproj" />
+    <Project Path="src/TarkovApp.Shell/TarkovApp.Shell.csproj" />
+    <Project Path="src/TarkovApp.TaskScreens/TarkovApp.TaskScreens.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TarkovApp.App.Tests/TarkovApp.App.Tests.csproj" />
+    <Project Path="tests/TarkovApp.Core.Tests/TarkovApp.Core.Tests.csproj" />
+    <Project Path="tests/TarkovApp.Data.Tests/TarkovApp.Data.Tests.csproj" />
+    <Project Path="tests/TarkovApp.TaskScreens.Tests/TarkovApp.TaskScreens.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MapCheck/MapCheck.csproj" />
+  </Folder>
+</Solution>

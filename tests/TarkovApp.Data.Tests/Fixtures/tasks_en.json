@@ -1,0 +1,9 @@
+{
+  "data": {
+    "q1 name": "Delivery", "q2 name": "Hunter", "q3 name": "Supplies",
+    "o1": "Find the case", "o2": "Plant the case", "o3": "Kill Killa", "o4": "Kill Scavs", "o5": "Extract through ZB-1011",
+    "o6": "Find items in raid", "o7": "Hand over the items", "o8": "Mark the truck", "o9": "Visit the train", "o10": "Sell items",
+    "qi1 name": "Secret case", "qi1 short": "Case",
+    "a1 name": "Courier", " ZB": "ZB-1011", "bossKilla": "Killa", "Savage": "Scavs", "part/Head": "Head"
+  }
+}

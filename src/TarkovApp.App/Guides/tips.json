@@ -1,0 +1,167 @@
+{
+  "about": "Short tips for quest guides, in this project's own words. \"checked\": false means nobody has tried it in the game. \"sources\" are the pages that were opened to support it; none of them is fandom.com, though some of them say they used its wiki as a reference. A tip without an \"objective\" belongs to the quest as a whole.",
+  "tips": [
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66aba85403e0ee310104287a",
+      "text": "Head underground by Klimova 16A, where the cosmonaut mural is. You cannot use the way down in a raid's first minute.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/en-dessous-des-rues/"
+      ]
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66aba85403e0ee310104287a",
+      "text": "Take the Labs access keycard you got with the quest: the passage needs it, and going into The Lab normally uses a card up.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://escapefromtarkov.party/en/guides/the-lab-guide/"
+      ]
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66aba85403e0ee3101042878",
+      "text": "Find the cosmonaut mural facing Klimova 16A: that is your landmark.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/en-dessous-des-rues/"
+      ]
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66b10eef0951e90ec383850b",
+      "text": "Go up a level and head for the Hangar Gate exit; the room is by it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/en-dessous-des-rues/"
+      ]
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66b090f5723e7bbe8b518ca8",
+      "text": "It is close to the control room, so do the two one after the other.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/en-dessous-des-rues/"
+      ]
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66b0910951c5294b9d213918",
+      "text": "Stay at ground level for this one and look around The Lab's central work area.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/beneath-the-streets/",
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/en-dessous-des-rues/"
+      ]
+    },
+    {
+      "quest": "66aba85403e0ee3101042877",
+      "objective": "66aba97b1000025218c82ea8",
+      "text": "Heading home, make for the orange dome: an office with a billiard table next to it tells you that you are there.",
+      "checked": false,
+      "sources": [
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/en-dessous-des-rues/"
+      ]
+    },
+    {
+      "quest": "67a0967c003a9986cb0f5ac1",
+      "objective": "67dc3861d5c0070b960c1bba",
+      "text": "No need to look for it: once the quest is yours, the moonshine is waiting in Ragman's message.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/sensory-analysis-part-1/"
+      ]
+    },
+    {
+      "quest": "67a0967c003a9986cb0f5ac1",
+      "objective": "67dc294d681db91b2fa3b279",
+      "text": "The BTR has to be standing still: climb aboard and give the driver the bottle. On Woods, try waiting at its USEC checkpoint stop.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/sensory-analysis-part-1/",
+        "https://tarkov.help/en/quest/organoleptic-analysis-1"
+      ]
+    },
+    {
+      "quest": "69e5583240c3e6c8ba0edbd5",
+      "text": "Pack a single Toolset: it stays with you after each repair, so you need no spares.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wiring-the-vessel/",
+        "https://www.tarkovhead.com/en/quest/regular/wiring-the-vessel"
+      ]
+    },
+    {
+      "quest": "69e5583240c3e6c8ba0edbd5",
+      "text": "The game can mark the wrong room as repaired. Do not worry: fix all three and every repair counts.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wiring-the-vessel/",
+        "https://www.tarkovhead.com/en/quest/regular/wiring-the-vessel"
+      ]
+    },
+    {
+      "quest": "69e5583240c3e6c8ba0edbd5",
+      "objective": "69e5594c6dd4d9e12fa3de0d",
+      "text": "You need a door code here. Read it off the pinboard in the overseeing cabin close by; each raid has a new one.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wiring-the-vessel/",
+        "https://www.tarkovhead.com/en/quest/regular/wiring-the-vessel"
+      ]
+    },
+    {
+      "quest": "69e5583240c3e6c8ba0edbd5",
+      "objective": "69e559bf4b53b554a2779130",
+      "text": "Finish the three repairs first, or this objective does not show. You lose the hacking device when you fit it.",
+      "checked": false,
+      "sources": [
+        "https://tarkov.aquapado.com/guide/en/quest/wiring-the-vessel/",
+        "https://www.tarkovhead.com/en/quest/regular/wiring-the-vessel"
+      ]
+    },
+    {
+      "quest": "6391d912f8e5dd32bf4e3ab2",
+      "objective": "6391dc3e744e45201147080b",
+      "text": "Flash it at your hideout's Intelligence Center (level 2), and keep the generator fuelled until it finishes.",
+      "checked": false,
+      "sources": [
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/faire-amende-honorable/"
+      ]
+    },
+    {
+      "quest": "6391d912f8e5dd32bf4e3ab2",
+      "objective": "63ab7189b4313a7bac606706",
+      "text": "Have the flashed transmitter on you to cross the bridge safely; everyone in your group needs one. Do not kill Zryachiy, or you lose the quest.",
+      "checked": false,
+      "sources": [
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/faire-amende-honorable/"
+      ]
+    },
+    {
+      "quest": "6391d9144b15ca31f76bc323",
+      "objective": "6391d9e7ee79ee703e3012e5",
+      "text": "Flash it at your hideout's Intelligence Center (level 2), and keep the generator fuelled until it finishes.",
+      "checked": false,
+      "sources": [
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/faire-amende-honorable/"
+      ]
+    },
+    {
+      "quest": "6391d9144b15ca31f76bc323",
+      "objective": "63ab6a89e842787ad2135719",
+      "text": "Have the flashed transmitter on you to cross the bridge safely; everyone in your group needs one. Do not kill Zryachiy, or you lose the quest.",
+      "checked": false,
+      "sources": [
+        "https://www.alucare.fr/en/wiki/escape-from-tarkov/quests/faire-amende-honorable/"
+      ]
+    }
+  ]
+}

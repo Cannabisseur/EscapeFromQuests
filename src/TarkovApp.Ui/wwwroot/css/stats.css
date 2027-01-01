@@ -1,0 +1,484 @@
+/* The STATS screen. Look: docs/UI.md. The two chart colours are checked against the dark panel for colour
+   blindness and contrast, and the lines are also named, so colour is never the only thing that tells them apart. */
+
+.stats-screen {
+  --stats-s1: #338ced;
+  --stats-s2: #e76624;
+  --stats-chart-bg: #050505;
+  overflow-y: auto;
+}
+
+.stats-screen.dropping {
+  outline: 2px dashed var(--gold);
+  outline-offset: -8px;
+}
+
+.stats-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 140rem;
+  margin: 0 auto;
+  padding: 0.8rem 1rem 1.6rem;
+}
+
+.stats-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.stats-asof {
+  color: var(--text-body);
+}
+
+.stats-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.stats-warning,
+.stats-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.stats-warning {
+  color: #e6c76c;
+}
+
+.stats-message {
+  padding: 0.55rem 0.8rem;
+  background: var(--panel);
+  border: 1px solid var(--bad-text);
+}
+
+.stats-message .icon {
+  color: var(--bad-text);
+}
+
+.stats-ask,
+.stats-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+}
+
+.stats-empty {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0.6rem auto;
+  border-color: #45463e;
+}
+
+.stats-ask h2,
+.stats-empty h2,
+.stats-panel h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stats-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.4rem;
+  list-style: decimal;
+  color: var(--text-body);
+}
+
+.stats-steps strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stats-note,
+.stats-none,
+.stats-extra,
+.stats-when {
+  color: var(--text-dim);
+}
+
+/* Main numbers */
+
+.stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2px;
+}
+
+.stats-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--row);
+}
+
+.stats-label {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stats-value {
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.stats-level .stats-value {
+  font-size: 2.8rem;
+}
+
+.stats-bar {
+  display: block;
+  height: 0.45rem;
+  background: var(--progress-track);
+  border: 1px solid var(--line);
+}
+
+.stats-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--nav-active);
+}
+
+/* Panels: one column each for the numbers, the history and what was earned; two columns on smaller screens. */
+
+.stats-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'numbers trend'
+    'numbers earned';
+  align-items: start;
+  gap: 0.8rem;
+}
+
+.stats-numbers {
+  grid-area: numbers;
+}
+
+.stats-trend {
+  grid-area: trend;
+}
+
+.stats-earned {
+  grid-area: earned;
+}
+
+.stats-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+@media (min-width: 1900px) {
+  .stats-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas: 'numbers trend earned';
+  }
+}
+
+.stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem 0.9rem;
+  background: var(--stats-chart-bg);
+  border: 1px solid #45463e;
+}
+
+.stats-scroll {
+  overflow-x: auto;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 0.28rem 0.6rem;
+  background: var(--row);
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-raids td {
+  white-space: nowrap;
+}
+
+.stats-table thead th {
+  background: #090909;
+  color: #b9b8aa;
+}
+
+.stats-table thead th:first-child,
+.stats-table tbody th,
+.stats-table tfoot th {
+  text-align: left;
+}
+
+.stats-table tfoot th,
+.stats-table tfoot td {
+  background: var(--objective);
+}
+
+.stats-sides thead th,
+.stats-sides td {
+  min-width: 6rem;
+  text-align: center;
+}
+
+.stats-sides td {
+  font-size: 1.15rem;
+}
+
+.stats-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.stats-changes > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.28rem 0.6rem;
+  background: var(--row);
+}
+
+.stats-changes dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Charts */
+
+.stats-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.stats-chart figcaption {
+  font-size: 1.15rem;
+}
+
+.stats-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  color: var(--text-body);
+}
+
+.stats-key {
+  display: inline-block;
+  width: 1rem;
+  height: 3px;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+}
+
+.stats-key.s1 {
+  background: var(--stats-s1);
+}
+
+.stats-key.s2 {
+  background: var(--stats-s2);
+}
+
+.stats-plot-hit {
+  cursor: crosshair;
+}
+
+.stats-plot-box {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stats-plot {
+  display: block;
+  font-size: 1rem;
+}
+
+.stats-grid {
+  stroke: var(--line-soft);
+}
+
+.stats-base {
+  stroke: var(--line);
+}
+
+.stats-axis {
+  fill: var(--text-dim);
+}
+
+.stats-end {
+  fill: var(--text);
+}
+
+.stats-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.stats-dot {
+  stroke: var(--stats-chart-bg);
+  stroke-width: 2;
+}
+
+.stats-series.s1 .stats-line {
+  stroke: var(--stats-s1);
+}
+
+.stats-series.s2 .stats-line {
+  stroke: var(--stats-s2);
+}
+
+.stats-series.s1 .stats-dot {
+  fill: var(--stats-s1);
+}
+
+.stats-series.s2 .stats-dot {
+  fill: var(--stats-s2);
+}
+
+.stats-cross {
+  stroke: var(--gold);
+}
+
+.stats-tip {
+  position: absolute;
+  top: 3.2rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.6rem;
+  background: #222320;
+  border: 1px solid var(--gold);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(0.6rem);
+}
+
+.stats-tip.before {
+  transform: translateX(calc(-100% - 0.6rem));
+}
+
+.stats-tip strong {
+  font-weight: 500;
+}
+
+.stats-imports summary {
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.stats-imports .stats-scroll {
+  margin-top: 0.5rem;
+}
+
+/* six columns in half a screen */
+.stats-imports .stats-table th,
+.stats-imports .stats-table td {
+  padding: 0.25rem 0.4rem;
+}
+
+.stats-remove.sure {
+  border-color: var(--bad-text);
+  color: var(--bad-text);
+}
+
+/* Skills and achievements */
+
+.stats-skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 2px;
+}
+
+.stats-skills li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.5rem;
+  padding: 0.3rem 0.6rem 0.4rem;
+  background: var(--row);
+}
+
+.stats-skills .stats-bar {
+  grid-column: 1 / -1;
+}
+
+.stats-skill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-achievements ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats-achievements li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 7.5rem;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.3rem 0.6rem;
+  background: var(--row);
+}
+
+.stats-achievement-name {
+  font-size: 1.15rem;
+}
+
+.stats-rarity {
+  color: var(--text-dim);
+}
+
+.stats-rarity.rare {
+  color: var(--good);
+}
+
+.stats-rarity.legendary {
+  color: #e7b84e;
+}
+
+.stats-rarity.seasonal {
+  color: #c9a0ff;
+}
+
+.stats-achievements > .btn {
+  align-self: flex-start;
+}
+
+.stats-when {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

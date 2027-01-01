@@ -1,0 +1,26 @@
+<Project>
+
+  <!-- The one place of the app's name, what is said about it, and its version. -->
+  <PropertyGroup>
+    <!-- What a player sees: window title, About, file details, installer, shortcuts. -->
+    <AppName>Escape From Quests</AppName>
+    <!-- The exe and the names of the downloads. -->
+    <AppShortName>EFQ</AppShortName>
+    <!-- Velopack's package id: the install folder, and what installed copies find their updates by,
+         so it cannot change after the first public release. -->
+    <AppPackId>EscapeFromQuests</AppPackId>
+    <AppDescription>Companion app for Escape from Tarkov: helps you with your tasks and hideout needs.</AppDescription>
+    <AppDisclaimer>Unofficial fan project. Not affiliated with or endorsed by Battlestate Games.</AppDisclaimer>
+    <!-- release.ps1 -Version gives a release its version; any other build is a development build. -->
+    <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <!-- release.ps1 sets ReleasePackage: no debug files and no paths of this PC in what is shipped. -->
+  <PropertyGroup Condition="'$(ReleasePackage)' == 'true'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+
+</Project>

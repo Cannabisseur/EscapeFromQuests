@@ -1,0 +1,3 @@
+# Where installed copies look for updates, built into the program: the address of the public GitHub
+# repository that holds the releases. Empty switches updates off.
+https://github.com/Cannabisseur/EscapeFromQuests

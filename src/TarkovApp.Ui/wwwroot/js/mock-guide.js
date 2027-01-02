@@ -218,6 +218,10 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
   const methods = {
     'guide.get': ({ id }) => structuredClone(guideOf(id)),
     'guide.screenshots': args => screenshots(args),
+    // one screenshot for each of the first spots of the map, looking at it from 9 m
+    'maps.shots': ({ map }) => (maps.get(map)?.objectivePins ?? []).slice(0, 5).map((pin, index) => ({
+      url: drawing(`screenshot ${index + 1}`), x: pin.x, y: pin.y, z: pin.z - 9, yaw: 0, takenAt: new Date(now() - index * 60_000).toISOString(),
+    })),
     'spot.save': ({ questId, objectiveId, screenshot }) => {
       stepIn(questId, objectiveId);
       const shot = offered?.id === screenshot ? offered : screenshots({ questId, objectiveId }).find(s => s.id === screenshot);

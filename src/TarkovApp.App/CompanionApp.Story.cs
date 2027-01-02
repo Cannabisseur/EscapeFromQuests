@@ -105,12 +105,14 @@ public sealed partial class CompanionApp
                 start.Area,
                 start.Confirmed))],
             [.. chapter.Steps.Select(step => new ChapterStep(
-                step.Id, step.Text, step.Map, progress.Done.Contains((chapter.Id, step.Id)), step.Confirmed))],
+                step.Id, step.Text, step.Map, progress.Done.Contains((chapter.Id, step.Id)), step.Confirmed,
+                [.. (step.Places ?? []).Select((place, index) => new StepPlace(
+                    StoryPins.Id(chapter, step, index), place.Map, place.Title, place.Radius, place.Confirmed))]))],
             // the WIKI screen shows the page of a quest of the list; a chapter is none
             WikiUrl: null))];
     }
 
-    /// <summary>The map with the places where chapters not yet begun start.</summary>
+    /// <summary>The map with the places where chapters not yet begun start, and where those begun go on.</summary>
     private MapDetail WithStory(MapDetail map)
     {
         lock (_state)
@@ -121,7 +123,19 @@ public sealed partial class CompanionApp
                 .Where(chapter => StatusOf(chapter, progress) != OpenChapter)
                 .Select(chapter => chapter.Id)
                 .ToHashSet();
-            return map with { Pins = [.. map.Pins, .. StoryPins.On(StoryBook.Shipped, map.Map, begun)] };
+            var active = StoryBook.Shipped.Chapters
+                .Where(chapter => StatusOf(chapter, progress) == ActiveChapter)
+                .Select(chapter => chapter.Id)
+                .ToHashSet();
+            return map with
+            {
+                Pins =
+                [
+                    .. map.Pins,
+                    .. StoryPins.On(StoryBook.Shipped, map.Map, begun),
+                    .. StoryPins.Next(StoryBook.Shipped, map.Map, active, progress.Done),
+                ],
+            };
         }
     }
 }

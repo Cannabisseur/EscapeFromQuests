@@ -64,4 +64,15 @@ internal sealed record StoryStart(
     IReadOnlyList<string> Sources,
     bool Confirmed);
 
-internal sealed record StoryStep(string Id, string Text, string? Map, IReadOnlyList<string> Sources, bool Confirmed);
+/// <summary>A step; <paramref name="Places"/> are where to go for it, as far as that is known.</summary>
+internal sealed record StoryStep(
+    string Id,
+    string Text,
+    string? Map,
+    IReadOnlyList<string> Sources,
+    bool Confirmed,
+    IReadOnlyList<StoryPlace>? Places = null);
+
+/// <summary>Where a step is done, put by hand as the start spots are.</summary>
+internal sealed record StoryPlace(
+    string Map, string Title, IReadOnlyList<double> At, double Radius, string Anchor, bool Confirmed);

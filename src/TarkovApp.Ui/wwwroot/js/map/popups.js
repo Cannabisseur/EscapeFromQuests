@@ -4,6 +4,7 @@ import { icon } from '../icons.js';
 import { floorsOf } from '../projection.js';
 import { go } from '../router.js';
 import { KINDS, SIDE_WORDS } from './filters.js';
+import { pinPictures } from './pictures.js';
 import { upperFloors } from './lists.js';
 import { WORK_WORDS, workOf } from './work.js';
 
@@ -39,9 +40,10 @@ export function pinPopup(pin, detail, openQuest, removeSpot) {
  * Everything about an objective, a short form otherwise. `questDetail(id)` gives the answer of
  * quests.get, or null while it is asked for; `traderOf(id)` gives the trader's name.
  */
-export function pinCard(pin, detail, { questDetail, traderOf, fromYou = () => null }) {
+export function pinCard(pin, detail, { questDetail, traderOf, fromYou = () => null, picturesOf = () => [], shots = [] }) {
   const floors = detail.floors;
-  const on = pin.kind === 'objective' && floors.length > 1
+  const placed = (pin.x ?? null) !== null || (pin.y ?? null) !== null;
+  const on = !placed ? [] : pin.kind === 'objective' && floors.length > 1
     ? floorsOf(pin, floors).map(id => floors.find(f => f.id === id).name)
     : upperFloors(pin, floors);
   const line = (label, text) => (text ? h('p', { class: 'popup-sub' }, h('span', { class: 'popup-label' }, `${label}: `), text) : null);
@@ -51,7 +53,10 @@ export function pinCard(pin, detail, { questDetail, traderOf, fromYou = () => nu
     return [head(pin), line('Used by', SIDE_WORDS[pin.faction] ?? 'side not known'), conditions.map(plain), floor];
   }
   if (pin.kind === 'btr') return [head(pin), line('From your last screenshot', fromYou(pin)), plain('The BTR stops here on its round. Where it is now is not known.')];
-  if (pin.kind !== 'objective') return [head(pin), pin.subtitle === 'Transit' ? null : plain(pin.subtitle), floor];
+  if (pin.kind !== 'objective') {
+    return [head(pin), pin.subtitle === 'Transit' ? null : plain(pin.subtitle), floor,
+      pin.kind === 'story' || pin.kind === 'key' ? pinPictures(pin, detail, { shots }) : null];
+  }
 
   const quest = questDetail(pin.questId);
   const objective = quest?.objectives.find(o => o.id === pin.objectiveId);
@@ -73,5 +78,6 @@ export function pinCard(pin, detail, { questDetail, traderOf, fromYou = () => nu
     objective?.foundInRaid ? plain('Must be found in raid') : null,
     here.length ? line('Key', here.join(', ')) : null,
     !here.length && quest?.requiredKeys.length ? line('Keys for this quest', quest.requiredKeys.map(k => k.name).join(', ')) : null,
+    pinPictures(pin, detail, { pictures: picturesOf(pin), shots, items }),
   ];
 }

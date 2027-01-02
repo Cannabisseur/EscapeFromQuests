@@ -50,7 +50,8 @@ export function createHoverCard(host, content) {
     const { width, height } = card.getBoundingClientRect();
     const x = clamp(pin.left + pin.width / 2 - width / 2, box.left + EDGE, box.right - EDGE - width);
     const y = clamp(pin.top + pin.height / 2 - height / 2, box.top + EDGE, box.bottom - EDGE - height);
-    const spots = [[pin.right + SPACE, y], [pin.left - SPACE - width, y], [x, pin.bottom + SPACE], [x, pin.top - SPACE - height]];
+    // (a row of the list stands beside the map: then the near edge of the map is where the popup goes)
+    const spots = [[Math.max(pin.right + SPACE, box.left + EDGE), y], [Math.min(pin.left - SPACE, box.right - EDGE) - width, y], [x, pin.bottom + SPACE], [x, pin.top - SPACE - height]];
     const fits = ([left, top]) => left >= box.left + EDGE && top >= box.top + EDGE
       && left + width <= box.right - EDGE && top + height <= box.bottom - EDGE;
     const middle = box => [box.left + box.width / 2, box.top + box.height / 2];
@@ -59,7 +60,7 @@ export function createHoverCard(host, content) {
       .map(node => node.getBoundingClientRect())
       .filter(other => Math.hypot(middle(other)[0] - cx, middle(other)[1] - cy) < 90);
     const hides = ([left, top]) => near.filter(o => o.left < left + width && o.right > left && o.top < top + height && o.bottom > top).length;
-    const [left, top] = spots.filter(fits).sort((a, b) => hides(a) - hides(b))[0] ?? spots[0];
+    const [left, top] = spots.filter(fits).sort((a, b) => hides(a) - hides(b))[0] ?? [clamp(spots[0][0], box.left + EDGE, box.right - EDGE - width), y];
     card.style.left = `${Math.round(left - box.left)}px`;
     card.style.top = `${Math.round(top - box.top)}px`;
   }
@@ -99,6 +100,8 @@ export function createHoverCard(host, content) {
     leave,
     focus: open,
     close,
+    /** Closes the popup of an element that is no longer there, such as a row of a list drawn again. */
+    tidy: () => { if (shown && !shown.anchor.isConnected) close(); },
     /** What the popup says has changed. */
     redraw: () => { if (card) draw(); },
   };

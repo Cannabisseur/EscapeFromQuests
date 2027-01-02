@@ -341,6 +341,10 @@ public sealed partial class CompanionApp
             .Select(f => (f.Name, new DateTimeOffset(f.LastWriteTimeUtc, TimeSpan.Zero)))]
         : [];
 
+    // The screenshots read as pictures of the Tasks screen. Inside _state.
+    private HashSet<string> TaskScreenFiles() =>
+        [.. _screenFiles.Values.Where(f => f.Outcome == "read").Select(f => f.Name)];
+
     private void Keep(StoredScreenFile file)
     {
         _store.SaveScreenFile(file);

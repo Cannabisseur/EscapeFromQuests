@@ -612,7 +612,7 @@ function storyMock() {
         confirmed: start.confirmed,
         floor: start.floor ?? null,
       })),
-      steps: chapter.steps.map(step => ({ id: step.id, text: step.text, map: step.map ?? null, confirmed: step.confirmed })),
+      steps: chapter.steps.map(step => ({ id: step.id, text: step.text, map: step.map ?? null, confirmed: step.confirmed, places: step.places ?? [] })),
     })),
   };
 }

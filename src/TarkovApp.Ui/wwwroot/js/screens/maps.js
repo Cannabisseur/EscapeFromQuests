@@ -10,7 +10,7 @@ import { createMapView, pinFace } from '../map/view.js';
 import { createHoverCard } from '../map/hover.js';
 import { fromYou, nearStops } from '../map/btr.js';
 import { renderLists, upperFloors } from '../map/lists.js';
-import { FILTERS, SIDE_WORDS, filtersNow, questShown, raidChanged, shownBy, switched } from '../map/filters.js';
+import { FILTERS, SIDE_WORDS, filtersNow, pointedAt, questShown, raidChanged, shownBy, switched } from '../map/filters.js';
 import { pinCard, pinPopup } from '../map/popups.js';
 import { spotPins, wantedSpot } from '../guide/map-spot.js';
 import { WORK_WORDS, workOf } from '../map/work.js';
@@ -41,6 +41,9 @@ export function createMapsScreen(app) {
     map: null,
     detail: null,
     bring: null, // what to take along there: the maps.bring answer, or { error }
+    shots: [], // the own screenshots taken on this map, for the card of a pin
+    story: null, // the chapters of the main story, for what comes next in them
+    storyOpen: recall('map-story-open', true),
     bringOpen: recall('map-bring-open', true),
     error: null,
     view: null,
@@ -81,6 +84,7 @@ export function createMapsScreen(app) {
 
   new ResizeObserver(() => { if (!el.hidden) ui.view?.invalidate(); }).observe(area);
   const hover = createHoverCard(area, cardFor);
+  const guidePictures = new Map(); // quest id -> step -> the player's pictures of it, or null while asked for
   const details = new Map(); // quest id -> the quests.get answer, or null while it is asked for
 
   /* ---- data -------------------------------------------------------------------------------- */
@@ -131,6 +135,8 @@ export function createMapsScreen(app) {
     });
     lists.scrollTop = 0;
     renderAll();
+    ui.shots = [];
+    loadShots();
     loadBring();
     try {
       const detail = await app.call('maps.get', { map: name });
@@ -149,8 +155,27 @@ export function createMapsScreen(app) {
     if (blank()) applyPending();
   }
 
+  function loadStory() {
+    app.call('story.list').then(chapters => { ui.story = chapters; renderSide(); }, () => {}); // the STORY tab says what is wrong
+  }
+
+  async function storyDone(id, stepId) {
+    try {
+      await app.call('story.setStep', { id, stepId, done: true }); // story.changed brings the next one
+      app.toast('Ticked. To undo it, open the chapter under Quests, Story.');
+    } catch (error) {
+      app.toast(`Not saved: ${error.message}`, { kind: 'error' });
+    }
+  }
+
   // Beside the map, in its own time: the pins do not wait for it.
   let bringToken = 0;
+  async function loadShots() {
+    const map = ui.map;
+    const shots = await app.call('maps.shots', { map }).catch(() => []); // the card does without
+    if (map === ui.map) ui.shots = shots;
+  }
+
   async function loadBring() {
     const mine = ++bringToken;
     const answer = await app.call('maps.bring', { map: ui.map }).catch(error => ({ error: error.message }));
@@ -282,9 +307,20 @@ export function createMapsScreen(app) {
     return details.get(id);
   }
 
+  function picturesOf(pin) {
+    if (!guidePictures.has(pin.questId)) {
+      guidePictures.set(pin.questId, null);
+      app.call('guide.get', { id: pin.questId }).then(guide => {
+        guidePictures.set(pin.questId, new Map(guide.steps.map(step => [step.objectiveId, step.pictures])));
+        if (guide.steps.some(step => step.pictures.length)) hover.redraw();
+      }, () => guidePictures.delete(pin.questId));
+    }
+    return guidePictures.get(pin.questId)?.get(pin.objectiveId) ?? [];
+  }
+
   // What the popup of a resting pointer says.
   function cardFor(pin) {
-    return pinCard(pin, ui.detail, { questDetail, traderOf: id => ui.quests.get(id)?.trader.name, fromYou: stop => (positionHere() ? fromYou(positionHere(), stop) : null) });
+    return pinCard(pin, ui.detail, { questDetail, traderOf: id => ui.quests.get(id)?.trader.name, fromYou: stop => (positionHere() ? fromYou(positionHere(), stop) : null), picturesOf, shots: ui.shots });
   }
 
   /** Shows these pins: their kinds switched on, their floor chosen, the map moved to them. */
@@ -312,6 +348,22 @@ export function createMapsScreen(app) {
     setFloor('all');
     renderSide();
     renderNotes();
+  }
+
+  // From a list: what is pointed at already is let go by the same click.
+  function togglePins(pins, quest) {
+    if (pointedAt(ui.selection, pins)) clearSelection();
+    else focusPins(pins, quest);
+  }
+
+  async function toggleObjective(quest, objective) {
+    const asked = `${quest}/${objective}`;
+    if (ui.selection.asked === asked) {
+      clearSelection();
+      return;
+    }
+    await showQuest(quest, objective);
+    if (ui.selection.focus === quest) ui.selection.asked = asked; // gone with the next selection
   }
 
   // The pins of a quest, or of one of its objectives. A shared pin (an exit, a door, a boss area)
@@ -507,6 +559,8 @@ export function createMapsScreen(app) {
       }
       renderLists(lists, {
         detail: ui.detail,
+        story: ui.story,
+        storyOpen: ui.storyOpen,
         bring: ui.bring,
         bringOpen: ui.bringOpen,
         questName,
@@ -516,15 +570,25 @@ export function createMapsScreen(app) {
         hidden: ui.hiddenQuests,
         actions: {
           hide: hideQuests,
-          focus: focusPins,
-          showObjective: showQuest,
+          peek: (pin, row) => hover.enter(pin, row),
+          unpeek: () => hover.leave(),
+          focus: togglePins,
+          showObjective: toggleObjective,
           open: id => go('quests', '', { quest: id }),
+          storyDone,
+          storyToggled: isOpen => { ui.storyOpen = isOpen; remember('map-story-open', isOpen); },
+          openStory: () => go('quests', '', { tab: 'story' }),
+          openMap: (map, pin) => {
+            if (raidNow() && map !== raidNow().map) ui.follow = false;
+            go('maps', map, pin ? { pin } : null);
+          },
           bringToggled: isOpen => { ui.bringOpen = isOpen; remember('map-bring-open', isOpen); },
           anyToggled: isOpen => { ui.anyOpen = isOpen; },
           typeIcon: typeKey,
         },
       });
     });
+    hover.tidy();
   }
 
   function renderTools() {
@@ -642,7 +706,7 @@ export function createMapsScreen(app) {
         fill(status, icon('position'), h('span', null, `You were here${floor ? `, ${floor}` : ''} (screenshot ${ago(position.takenAt)})`),
           stops.length
             ? h('div', { class: 'near-stops' }, icon('btr'), h('span', null, 'BTR stops near you:'),
-              stops.map(({ pin }) => h('button', { type: 'button', class: 'link', title: 'Show this stop', dataset: { focus: pin.id }, onclick: () => focusPins([pin], null) },
+              stops.map(({ pin }) => h('button', { type: 'button', class: 'link', title: 'Show this stop', dataset: { focus: pin.id }, onclick: () => togglePins([pin], null) },
                 `${pin.title} (${fromYou(position, pin)})`)))
             : null);
       } else if (app.state.appState?.readScreenshots === false) {
@@ -698,25 +762,33 @@ export function createMapsScreen(app) {
     renderAll();
     await loadList();
     loadQuestNames();
+    loadStory();
     const name = ui.map ?? defaultMap();
     if (name) await open(name);
     else renderAll();
   }
 
+  app.on('guide.changed', ({ questId }) => guidePictures.delete(questId));
   app.on('quests', async () => {
     if (!ui.loaded) return;
     details.clear();
     await loadList();
     renderTabs();
     loadQuestNames();
+    loadStory(); // a new wipe drops its ticks
     await refresh();
   });
   app.on('items', () => { if (ui.loaded && ui.map) loadBring(); }); // comes with every change of a quest, too
-  app.on('story', () => { if (ui.loaded) refresh(); }); // a begun chapter takes its start pins with it
+  app.on('story', () => {
+    if (!ui.loaded) return;
+    loadStory();
+    refresh();
+  }); // a begun chapter takes its start pins with it
   app.on('state', ({ state, previous }) => {
     if (!ui.loaded) return;
     if (previous && previous.mode !== state.mode) {
       details.clear();
+      guidePictures.clear();
       start();
       return;
     }
@@ -736,6 +808,7 @@ export function createMapsScreen(app) {
   });
   app.on('position', position => {
     if (!ui.loaded || el.hidden) return;
+    if (position.map === ui.map) loadShots(); // a new screenshot of this map
     if (position.map !== ui.map && ui.follow && isMap(position.map)) {
       go('maps', position.map, undefined, { replace: true });
       return;

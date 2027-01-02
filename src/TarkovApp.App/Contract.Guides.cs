@@ -109,6 +109,9 @@ public sealed record Tip(string Text, bool Checked);
 public sealed record RecentScreenshot(
     string Id, DateTimeOffset TakenAt, string? Map, double? X, double? Y, double? Z, string? Floor, string? Url);
 
+/// <summary>A screenshot taken in a raid on a map: a small picture of it, where from and which way it looks.</summary>
+public sealed record MapShot(string Url, double X, double Y, double Z, double Yaw, DateTimeOffset TakenAt);
+
 /// <summary>The addresses the pictures are served at.</summary>
 internal static class PictureAddress
 {

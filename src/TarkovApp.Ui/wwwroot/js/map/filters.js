@@ -36,6 +36,10 @@ const ALWAYS = new Set(['extract', 'transit']);
 export const questShown = (hidden, asked) => pin => !pin.questId || !hidden.has(pin.questId)
   || ALWAYS.has(pin.kind) || asked.has(pin.id);
 
+/** Whether exactly these pins are pointed at now: then the same click lets them go. */
+export const pointedAt = (selection, pins) => pins.length > 0 && selection.pinIds.size === new Set(pins.map(pin => pin.id)).size
+  && pins.every(pin => selection.pinIds.has(pin.id));
+
 // During a raid the extracts follow your side. The choice made outside a raid is kept apart, so it is
 // back when the raid ends; a change by hand during a raid holds for that raid.
 const OTHER = { pmc: 'scav', scav: 'pmc' };

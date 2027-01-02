@@ -278,33 +278,44 @@ button.entry:hover {
 
 /* What to take along: the picture of the item beside what it is for */
 
-.bring {
+.bring,
+.story-next-list {
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--line);
 }
 
-.bring summary {
+.bring summary,
+.story-next-list summary {
   padding: 0.1rem 0.2rem;
   color: var(--gold);
   cursor: pointer;
 }
 
-.bring summary h2 {
+.bring summary h2,
+.story-next-list summary h2 {
   display: inline;
 }
 
-.bring summary {
+.bring summary,
+.story-next-list summary {
   margin-top: 0.6rem;
 }
 
-.bring .groups {
+.bring .groups,
+.story-next-list .groups {
   gap: 2px;
   margin-top: 0.35rem;
 }
 
-.bring .entry {
+.bring .entry,
+.story-next-list .entry {
   background: var(--row);
   border-top: 0;
+}
+
+.bring .entry[aria-current='true'],
+.story-next-list .entry[aria-current='true'] {
+  background: var(--row-selected);
 }
 
 .bring .item-icon {
@@ -315,6 +326,38 @@ button.entry:hover {
 .bring .item-icon img {
   max-width: calc(2.6rem - 4px);
   max-height: calc(2.6rem - 4px);
+}
+
+/* What comes next in the main story: a step of this map has the colour of its pin. */
+
+.story-next-list li {
+  background: var(--row);
+  border-left: 3px solid transparent;
+}
+
+.story-next-list li.here {
+  border-left-color: #d9bcff;
+}
+
+.story-next-list .entry:not([aria-current='true']) > .icon {
+  color: #d9bcff;
+}
+
+.entry-step {
+  display: block;
+}
+
+.story-actions {
+  background: var(--row);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem 0.45rem 2.2rem;
+}
+
+.story-next-list > .hint {
+  padding: 0.4rem 0.2rem 0;
+  color: var(--text-dim);
 }
 
 /* The map and what floats on it */
@@ -567,6 +610,70 @@ button.entry:hover {
 
 .leaflet-container a.leaflet-popup-close-button {
   color: var(--text);
+}
+
+/* Pictures in the card. Their sizes are set, so that the card does not jump when they arrive. */
+
+.card-pictures {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.card-picture {
+  margin: 0;
+}
+
+.card-picture figcaption {
+  color: var(--text-dim);
+}
+
+.own-picture,
+.from-above {
+  display: block;
+  width: 20rem;
+  max-width: 100%;
+  border: 1px solid #0a0a09;
+  background: #0a0a09;
+}
+
+.own-picture {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.from-above {
+  position: relative;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+}
+
+.from-above img {
+  position: absolute;
+  max-width: none;
+}
+
+.from-above-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem 0 0 -0.75rem;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000;
+}
+
+.card-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.card-items .item-icon {
+  width: 3.4rem;
+  height: 3.4rem;
 }
 
 .hover-card {

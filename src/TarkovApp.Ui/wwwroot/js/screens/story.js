@@ -5,6 +5,7 @@ import { fill, h } from '../dom.js';
 import { icon } from '../icons.js';
 import { go, leaving } from '../router.js';
 import { itemTile } from '../ui/items.js';
+import { nextStep } from '../map/story.js';
 import { errorState, loadingState } from '../ui/states.js';
 
 const STATUSES = [
@@ -129,9 +130,21 @@ export function createStoryTab(app) {
     ];
   }
 
+  // Under the step that comes next: where it is on the map.
+  function nextRow(step) {
+    const mapName = map => app.state.mapNames.get(map) ?? map;
+    return h('div', { class: 'story-next-row' },
+      h('span', { class: 'story-next' }, 'Next'),
+      step.places.map(place => h('button', {
+        type: 'button', class: 'btn small', dataset: { focus: `place:${place.id}` }, onclick: () => go('maps', place.map, { pin: place.id }),
+      }, icon('maps'), `${mapName(place.map)}: ${place.title}`)),
+      !step.places.length && step.map ? h('span', { class: 'hint' }, 'No exact spot to show.') : null);
+  }
+
   function steps(chapter) {
     if (!chapter.steps.length) return h('p', { class: 'hint' }, 'No steps listed.');
-    return h('ul', { class: 'objectives' }, chapter.steps.map(step => h('li', { class: `objective${step.done ? ' done' : ''}` },
+    const next = chapter.status === 'active' ? nextStep(chapter) : null;
+    return h('ul', { class: 'objectives' }, chapter.steps.map(step => h('li', { class: `objective${step.done ? ' done' : ''}`, dataset: step.places.length ? { start: step.places[0].id } : {} },
       h('div', { class: 'objective-bar' },
         h('button', {
           type: 'button', class: 'objective-main focus-inset', 'aria-pressed': step.done,
@@ -144,7 +157,8 @@ export function createStoryTab(app) {
           step.map ? h('span', { class: 'optional' }, app.state.mapNames.get(step.map) ?? step.map) : null,
           step.confirmed ? null : unconfirmed()),
         h('span', { class: 'tick' }, step.done ? icon('check') : null,
-          h('span', { class: 'visually-hidden' }, step.done ? 'done' : 'not done')))))));
+          h('span', { class: 'visually-hidden' }, step.done ? 'done' : 'not done')))),
+      step === next ? nextRow(step) : null)));
   }
 
   function chapterPage(chapter, index, next) {
@@ -190,7 +204,7 @@ export function createStoryTab(app) {
     const asked = ui.asked;
     ui.asked = null;
     // a start asked for by the address (a pin on the map) opens its chapter
-    ui.selected = chapters.find(c => c.starts.some(s => s.id === asked))?.id ?? ui.selected;
+    ui.selected = chapters.find(c => c.starts.some(s => s.id === asked) || c.steps.some(s => s.places.some(p => p.id === asked)))?.id ?? ui.selected;
     const chapter = chapters.find(c => c.id === ui.selected) ?? next ?? chapters[0];
     ui.selected = chapter?.id ?? null;
     fill(list, h('ol', null, chapters.map((c, i) => entry(c, i, next))));

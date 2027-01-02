@@ -31,6 +31,7 @@ Request `{ "id": 1, "method": "quests.list", "params": {} }`, answer `{ "id": 1,
 | `quests.suggestions` | none | `[{ id, name, reason }]`: probably finished, not confirmed |
 | `maps.list` | none | `MapRow[]` |
 | `maps.get` | `{ map }` normalized name | `MapDetail` |
+| `maps.shots` | `{ map }`: the player's screenshots from raids there, newest first, without those of the Tasks screen; empty while positions are off | `{ url, x, y, z, yaw, takenAt }[]` |
 | `maps.bring` | `{ map }`: what the open steps there need taken along; ask again on `items.changed` | `MapBring` |
 
 Events: `state.changed` (`AppState`), `quests.changed` (none), `raid.changed` (`Raid` or null), `position.changed` (`Position`).
@@ -208,6 +209,7 @@ Chapter { id, name, status: "open"|"active"|"done", automatic, howToStart, start
 ```
 
 Start spots are pins of kind `story` until the chapter is active or done. `approximate` ones say so.
+A step has `places: [{ id, map, title, radius, confirmed }]`, empty where none is known. Of an active chapter the first step not ticked is the next one: its places are pins of kind `story` on `maps.get`, with the place's id.
 As built: starts also have `radius`, `area`, `confirmed` and may lack x/y/z (area only); steps have `confirmed`; a start's id is its pin's id. Ticking a step makes an open chapter active. `operational.get` gives the daily and weekly completions per trader that the logs have. The maps route takes `?pin=`. `wikiUrl` is null for now.
 
 Wiki ad blocker (branch `wikiads`): setting `blockWikiAds` (bool, on at first), also a field of AppState. No new methods.

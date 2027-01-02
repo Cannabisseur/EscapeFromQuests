@@ -12,7 +12,7 @@ The app is not signed with a paid certificate, so Windows may warn you the first
 ## What it does
 - **Quests:** reads your current quests from the game's log files. You can correct anything by hand, or take a screenshot of your Tasks screen to add your progress.
 - **Guides:** every step in order, with a small map, the floor, the keys and the items to hand in. Add your own notes, pictures and spots.
-- **Main story:** how and where to start each chapter. You tick off the steps yourself, because the game doesn't log them.
+- **Main story:** how and where to start each chapter, and where its next step is on the map. You tick off the steps yourself, because the game doesn't log them.
 - **Maps:** your objectives, extracts (PMC and Scav), transits, bosses and key doors. Take a screenshot in a raid and the map shows where you are.
 - **Items:** what your quests and hideout still need.
 - **Stats:** level, survival rate, kills per death, skills and raids per map, with history. Save your profile on tarkov.dev and import the file.

@@ -38,4 +38,8 @@ public sealed record ChapterStart(
     string? Area,
     bool Confirmed);
 
-public sealed record ChapterStep(string Id, string Text, string? Map, bool Done, bool Confirmed);
+public sealed record ChapterStep(
+    string Id, string Text, string? Map, bool Done, bool Confirmed, IReadOnlyList<StepPlace> Places);
+
+/// <summary>Where a step is done; <paramref name="Id"/> is its pin's id while the step is the chapter's next.</summary>
+public sealed record StepPlace(string Id, string Map, string Title, double Radius, bool Confirmed);

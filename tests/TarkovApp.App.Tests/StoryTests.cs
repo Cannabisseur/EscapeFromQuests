@@ -141,7 +141,7 @@ public sealed class StoryTests
 
         await app.CallAsync("story.set", new { id = "batya", status = "active" });
         await app.CallAsync("story.set", new { id = "accidental-witness", status = "done" });
-        Assert.Equal(["story:taah-customs"], await StoryPinsAsync(app, "customs"));
+        Assert.Equal(["story:taah-customs", "story-step:batya:patch:2"], await StoryPinsAsync(app, "customs"));
 
         await app.CallAsync("story.set", new { id = "batya", status = "open" });
         Assert.Equal(["story:batya-customs", "story:taah-customs"], await StoryPinsAsync(app, "customs"));
@@ -152,6 +152,41 @@ public sealed class StoryTests
         await app.CallAsync("story.set", new { id = "they-are-already-here", status = "done" });
         Assert.Equal(before, (await app.CallAsync("maps.list")).EnumerateArray()
             .Single(m => m.Text("map") == "customs").Number("pinCount"));
+    }
+
+    [Fact]
+    public async Task The_map_shows_where_the_next_step_of_a_chapter_is()
+    {
+        await using var app = await StartAsync();
+        async Task<List<string?>> NextAsync() =>
+            [.. (await StoryPinsAsync(app, "customs")).Where(id => id!.StartsWith("story-step:", StringComparison.Ordinal))];
+        Task TickAsync(string step, bool done = true) =>
+            app.CallAsync("story.setStep", new { id = "accidental-witness", stepId = step, done });
+
+        Assert.Empty(await NextAsync()); // not begun: its start is shown instead
+
+        await app.CallAsync("story.set", new { id = "accidental-witness", status = "active" });
+        Assert.Equal(["story-step:accidental-witness:room-110:0"], await NextAsync());
+        var pin = (await app.CallAsync("maps.get", new { map = "customs" })).List("pins")
+            .Single(p => p.Text("id") == "story-step:accidental-witness:room-110:0");
+        Assert.Equal("Accidental Witness: next", pin.Text("title"));
+        Assert.StartsWith("Dorm room 110. ", pin.Text("subtitle"), StringComparison.Ordinal);
+        Assert.Contains("Approximate: within about 5 m.", pin.Text("subtitle"), StringComparison.Ordinal);
+        var place = (await ChapterAsync(app, "accidental-witness")).List("steps")[0].List("places").Single();
+        Assert.Equal((pin.Text("id"), "customs", "Dorm room 110"), (place.Text("id"), place.Text("map"), place.Text("title")));
+
+        await TickAsync("room-110");
+        Assert.Empty(await NextAsync()); // Skier is next, who is on no map
+        foreach (var step in new[] { "skier", "zmeisky", "traders", "mailbox" })
+        {
+            await TickAsync(step);
+        }
+
+        Assert.Equal(["story-step:accidental-witness:bicycle:0"], await NextAsync());
+        await TickAsync("room-110", done: false);
+        Assert.Equal(["story-step:accidental-witness:room-110:0"], await NextAsync());
+        await app.CallAsync("story.set", new { id = "accidental-witness", status = "done" });
+        Assert.Empty(await NextAsync());
     }
 
     [Fact]

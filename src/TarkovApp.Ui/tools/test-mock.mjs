@@ -52,7 +52,8 @@ const SHAPES = {
   Chapter: 'id name status automatic howToStart startConfirmed requires keys starts steps wikiUrl',
   ChapterNeed: 'id name met',
   ChapterStart: 'id map mapName x y z title text approximate radius area confirmed',
-  ChapterStep: 'id text map done confirmed',
+  ChapterStep: 'id text map done confirmed places',
+  StepPlace: 'id map title radius confirmed',
   Operational: 'resetAt total traders recent',
   OperationalTrader: 'trader total lastWeek lastAt',
   OperationalCompletion: 'trader at',
@@ -252,6 +253,7 @@ assert.ok(!everything.items.some(row => row.sources.some(s => s.kind === 'hideou
 // What to take to a map: the steps its pins and lists show, and no others.
 let carried = 0;
 for (const { map } of await mock.request('maps.list')) {
+  (await mock.request('maps.shots', { map })).forEach(shot => assert.deepEqual(Object.keys(shot).sort(), ['takenAt', 'url', 'x', 'y', 'yaw', 'z']));
   const bring = await mock.request('maps.bring', { map });
   shape(bring, 'MapBring', map);
   Object.values(bring.owned).forEach(o => shape(o, 'Owned', map));
@@ -274,7 +276,10 @@ const shapeStory = (list, where) => list.forEach(chapter => {
   chapter.requires.forEach(need => shape(need, 'ChapterNeed', where));
   chapter.keys.forEach(key => shape(key, 'Item', where));
   chapter.starts.forEach(start => shape(start, 'ChapterStart', where));
-  chapter.steps.forEach(step => shape(step, 'ChapterStep', where));
+  chapter.steps.forEach(step => {
+    shape(step, 'ChapterStep', where);
+    step.places.forEach(place => shape(place, 'StepPlace', where));
+  });
 });
 shapeStory(chapters, 'story.list');
 assert.equal(chapters[0].status, 'active', 'the Tour starts by itself');
@@ -283,6 +288,10 @@ const batya = chapters.find(c => c.id === 'batya');
 assert.ok((await startPins('customs')).includes(batya.starts[0].id));
 shapeStory(await mock.request('story.set', { id: 'batya', status: 'active' }), 'story.set');
 assert.ok(!(await startPins('customs')).includes(batya.starts[0].id), 'a begun chapter has no start pin');
+const nextPin = batya.steps[0].places.find(place => place.map === 'customs');
+assert.ok((await startPins('customs')).includes(nextPin.id), 'a begun chapter shows its next step');
+await mock.request('story.setStep', { id: 'batya', stepId: batya.steps[0].id, done: true });
+assert.ok(!(await startPins('customs')).includes(nextPin.id), 'until it is ticked');
 const fire = chapters.find(c => c.id === 'blue-fire');
 const stepped = await mock.request('story.setStep', { id: fire.id, stepId: fire.steps[0].id, done: true });
 shapeStory(stepped, 'story.setStep');

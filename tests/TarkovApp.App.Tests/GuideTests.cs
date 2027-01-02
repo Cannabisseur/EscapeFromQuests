@@ -197,6 +197,11 @@ public sealed class GuideTests
         Assert.Equal(JsonValueKind.Undefined, menu.ValueKind);
         var all = await app.CallAsync("guide.screenshots");
         Assert.Equal(["customs", null], all.EnumerateArray().Select(s => s.Text("map")));
+        var shown = (await app.CallAsync("maps.shots", new { map = "customs" })).EnumerateArray().Single();
+        var listed = all.EnumerateArray().First();
+        Assert.Equal((listed.Text("url"), listed.GetProperty("x").GetDouble()), (shown.Text("url"), shown.GetProperty("x").GetDouble()));
+        Assert.InRange(shown.GetProperty("yaw").GetDouble(), 0, 360);
+        Assert.Empty((await app.CallAsync("maps.shots", new { map = "woods" })).EnumerateArray());
         var forStep = await app.CallAsync("guide.screenshots", new { questId = Q.Delivery, objectiveId = Q.Scout });
         Assert.Single(forStep.EnumerateArray());
 

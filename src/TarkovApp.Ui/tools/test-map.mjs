@@ -4,9 +4,11 @@
 import assert from 'node:assert/strict';
 import { bringNotes, bringRows } from '../wwwroot/js/map/bring.js';
 import { fromYou, nearStops, wayTo } from '../wwwroot/js/map/btr.js';
-import { FILTERS, filtersNow, questShown, raidChanged, shownBy, switched } from '../wwwroot/js/map/filters.js';
+import { FILTERS, filtersNow, pointedAt, questShown, raidChanged, shownBy, switched } from '../wwwroot/js/map/filters.js';
 import { pinAfter } from '../wwwroot/js/map/keys.js';
 import { renderLists } from '../wwwroot/js/map/lists.js';
+import { nextStep, storyRows } from '../wwwroot/js/map/story.js';
+import { aboveOf, pinPictures, shotOf } from '../wwwroot/js/map/pictures.js';
 import { pinCard, pinPopup } from '../wwwroot/js/map/popups.js';
 import { installDom } from './dom-stub.mjs';
 
@@ -156,6 +158,14 @@ press(beside(['q2'], (ids, on) => calls.push([ids, on])), 'eyes-hide');
 assert.deepEqual(calls, [[['q2'], true], [['q2'], false], [['q2'], false], [['q1', 'q2'], true]], 'all means those of this map');
 console.log('ok  quests shown and hidden one by one');
 
+const held = { quest: 'q1', focus: 'q1', pinIds: new Set(['a', 'b']) };
+assert.equal(pointedAt(held, [{ id: 'a' }, { id: 'b' }]), true);
+assert.equal(pointedAt(held, [{ id: 'b' }]), false, 'one place of a shown quest is a new choice');
+assert.equal(pointedAt(held, [{ id: 'a' }, { id: 'b' }, { id: 'c' }]), false);
+assert.equal(pointedAt({ pinIds: new Set() }, []), false);
+assert.equal(beside([], undefined, { selection: { quest: 'q2', focus: 'q2', pinIds: new Set(['p2']) } }).querySelector('[data-focus="quest:q2"]').attributes.title, 'Let go of these pins');
+console.log('ok  a second click lets go');
+
 /* ---- what to bring ------------------------------------------------------------------------------- */
 
 const need = (questId, objectiveId, type, count, ids, more) => ({
@@ -185,8 +195,8 @@ assert.deepEqual(rowsFor('q1', 'q2'), []);
 const beforeQuests = beside([], undefined, { bring }).textContent;
 assert.match(beforeQuests, /Bring to this map \(3\).*Item a x4.*Pinned here/);
 assert.ok(!/Bring to this map/.test(beside(['q1', 'q2'], undefined, { bring }).textContent), 'nothing to bring, no heading');
-const pointedAt = { quest: null, focus: 'q1', pinIds: new Set() };
-assert.match(beside(['q1', 'q2'], undefined, { bring, selection: pointedAt }).textContent, /Bring to this map \(2\)/);
+const holding = { quest: null, focus: 'q1', pinIds: new Set() };
+assert.match(beside(['q1', 'q2'], undefined, { bring, selection: holding }).textContent, /Bring to this map \(2\)/);
 const shownPins = [];
 press(beside([], undefined, { bring, actions: { hide() {}, focus: (pins, quest) => shownPins.push([pins.map(p => p.id), quest]), typeIcon: type => type } }), 'bring:a');
 assert.deepEqual(shownPins, [[['p1', 'p2'], null]], 'a line shows where its items go');
@@ -209,6 +219,68 @@ assert.deepEqual(nearStops(me, stops).map(({ pin, metres }) => [pin.id, metres])
 assert.deepEqual(nearStops(null, stops), [], 'no screenshot, no guess');
 assert.match(lines(pinCard(stops[1], detail, { ...answers, fromYou: pin => fromYou(me, pin) })).join('|'), /^BTR stop\|near\|From your last screenshot: 50 m, ahead\|.*not known/);
 console.log('ok  the stops of the BTR near you');
+
+/* ---- what comes next in the main story ------------------------------------------------------------ */
+
+const told = (id, map, done, places = []) => ({ id, text: `Step ${id}`, map, done, confirmed: true, places: places.map((m, i) => ({ id: `${id}:${i}`, map: m, title: `At ${m}`, radius: 5, confirmed: true })) });
+const chapter = (id, status, ...steps) => ({ id, name: `Chapter ${id}`, status, steps });
+const story = [
+  chapter('far', 'active', told('f1', 'woods', true), told('f2', 'reserve', false, ['reserve'])),
+  chapter('talk', 'active', told('t1', null, false)),
+  chapter('here', 'active', told('h1', null, false, ['woods', 'customs']), told('h2', 'customs', false, ['customs'])),
+  chapter('vague', 'active', told('v1', 'customs', false)),
+  chapter('later', 'open', told('l1', 'customs', false, ['customs'])), chapter('over', 'active', told('o1', 'customs', true)),
+];
+assert.equal(nextStep(story.at(-1)), null);
+assert.deepEqual(storyRows(story, 'customs').map(row => [row.chapter.id, row.step.id, row.here, row.elsewhere.map(e => `${e.map}=${e.pin}`).join()]), [
+  ['vague', 'v1', true, ''], ['here', 'h1', true, 'woods=h1:0'], ['talk', 't1', false, ''], ['far', 'f2', false, 'reserve=f2:0'],
+], 'this map, then no map, then others; only chapters you have, and only their next step');
+const done = [];
+const nextBox = beside([], undefined, {
+  story, storyOpen: true, detail: { map: 'customs', floors, unplaced: [], pins: [{ id: 'h1:1', kind: 'story', title: 'x', y: 0 }] },
+  actions: { storyDone: (...args) => done.push(args), openMap: (...args) => done.push(args), focus: pins => done.push(pins.map(p => p.id)), typeIcon: type => type },
+});
+assert.match(nextBox.textContent, /Main story: do next \(4\).*Chapter vague.*no exact spot to show.*Set them under Story/);
+press(nextBox, 'story:here');
+press(nextBox, 'story-done:here');
+press(nextBox, 'story-map:far:reserve');
+assert.deepEqual(done, [['h1:1'], ['here', 'h1'], ['reserve', 'f2:0']]);
+console.log('ok  what comes next in the main story');
+
+/* ---- the pictures in the card of a pin ------------------------------------------------------------ */
+
+const shotAt = (x, z, yaw, more = {}) => ({ url: 'data:image/png;base64,AA', x, y: 1, z, yaw, takenAt: '', ...more });
+const thePlace = { id: 'o', kind: 'objective', questId: 'q1', objectiveId: 'o1', title: 'Here', x: 100, y: 1, z: 50 };
+assert.equal(shotOf(thePlace, [shotAt(100, 30, 0), shotAt(85, 50, 90)]).metres, 15, 'the nearest that looks at it');
+assert.equal(shotOf(thePlace, [shotAt(85, 50, 270), shotAt(100, 30, 355)]).metres, 20, 'not one that looks away');
+assert.equal(shotOf(thePlace, [shotAt(101, 50, 180)]).metres, 1, 'right at it, whichever way');
+assert.equal(shotOf(thePlace, [shotAt(100, 15, 0), shotAt(100, 45, 0, { y: 9 })]), null, 'too far, or on another floor');
+const tiled = {
+  projection: { rotation: 180, transform: [0.2, 100, 0.2, 100], maxZoom: 6 },
+  floors: [{ id: 'base', name: 'Ground', tileUrl: 'https://assets.tarkov.dev/maps/x/{z}/{x}/{y}.png' },
+    { id: 'two', name: '2nd', tileUrl: 'https://assets.tarkov.dev/maps/x2/{z}/{x}/{y}.png', extents: [{ height: [5, 9], bounds: null }] }],
+  pins: [],
+};
+const above = aboveOf(thePlace, tiled);
+assert.equal(above.across, 60);
+// the spot, 2^5 (0.2 * -100 + 100) = 2560 and 2^5 (0.2 * 50 + 100) = 3520, is in the middle of the picture
+const tileMid = above.tiles.find(tile => tile.left <= 0.5 && tile.left + tile.size > 0.5 && tile.top <= 0.5 && tile.top + tile.size * 1.6 > 0.5);
+assert.equal(tileMid.url, 'https://assets.tarkov.dev/maps/x/5/10/13.png');
+assert.ok(Math.min(...above.tiles.map(t => t.left)) <= 0 && Math.max(...above.tiles.map(t => t.left + t.size)) >= 1, 'it is covered');
+assert.ok(aboveOf({ ...thePlace, y: 6 }, tiled).tiles.some(tile => tile.url.includes('/x2/')), 'the floor of the spot lies on the ground');
+assert.equal(aboveOf({ ...thePlace, outline: [{ x: 150, z: 50 }] }, tiled).across, 180, 'an area is shown whole');
+assert.equal(aboveOf(thePlace, { ...tiled, floors: [{ id: 'base', tileUrl: null }] }), null, 'a map that is only drawn has none');
+assert.equal(aboveOf(thePlace, { ...tiled, floors: [{ id: 'base', tileUrl: 'https://elsewhere.example/{z}/{x}/{y}.png' }] }), null);
+const captions = (...args) => pinPictures(...args)?.textContent ?? null;
+assert.match(captions(thePlace, tiled, { shots: [shotAt(85, 50, 90)] }), /Your screenshot, from 15 m away.*From above, 60 m across/);
+assert.match(captions(thePlace, tiled, { shots: [shotAt(85, 50, 90)], pictures: [{ url: 'data:image/png;base64,AA' }] }), /^Your picture of this stepFrom above/);
+assert.equal(captions({ ...thePlace, x: null, y: null, z: null }, tiled, { shots: [shotAt(0, 0, 0)] }), null, 'no place, no picture of it');
+assert.equal(captions(thePlace, { ...tiled, floors: [] }, { shots: [shotAt(85, 50, 90, { url: 'https://elsewhere.example/a.jpg' })] }), null);
+const peeked = [];
+const rowsBeside = beside([], undefined, { actions: { peek: pin => peeked.push(pin.id), unpeek() {}, typeIcon: type => type } });
+rowsBeside.querySelector('[data-focus="entry:o1"]').listeners.pointerenter({ currentTarget: null });
+assert.deepEqual(peeked, ['p1'], 'a row of the list tells as its pin does');
+console.log('ok  pictures in the card of a pin');
 
 /* ---- the arrow keys on pins ------------------------------------------------------------------ */
 

@@ -136,6 +136,41 @@ public sealed partial class CompanionApp
         return [.. shots.Take(RecentShots).Select(shot => Recent(shot.Name, shot.Written, shot.Place, data))];
     }
 
+    /// <summary>
+    /// "maps.shots": the player's newest screenshots from raids on a map, to show a place of it. None while
+    /// positions from screenshots are off. Those read as pictures of the Tasks screen show no place.
+    /// </summary>
+    private async Task<IReadOnlyList<MapShot>> MapShotsAsync(string map, CancellationToken cancellationToken)
+    {
+        var data = await DataAsync(cancellationToken).ConfigureAwait(false);
+        var mode = data.Mode.ApiName();
+        string folder;
+        IReadOnlyList<RaidRecord> raids;
+        HashSet<string> tasks;
+        lock (_state)
+        {
+            if (_settings is not { ReadScreenshots: true, ReadLogs: true } || ScreenshotFolder is not { } shown)
+            {
+                return [];
+            }
+
+            folder = shown;
+            raids = Raids();
+            tasks = TaskScreenFiles();
+        }
+
+        return
+        [
+            .. from file in Screenshots(folder)
+               where !tasks.Contains(file.Name)
+               orderby file.Written descending
+               let place = RaidPlace(file.Name, file.Written, raids, mode)
+               where place is not null && place.Value.Map == map
+               let at = place.Value.At
+               select new MapShot(PictureAddress.Shot(ScreenshotId(file.Name)), at.X, at.Y, at.Z, at.Yaw, file.Written),
+        ];
+    }
+
     // both ids may be left out: then every recent screenshot is listed
     private static string? IfGiven(Request request, string name) =>
         request.Params.ValueKind == JsonValueKind.Object && request.Params.TryGetProperty(name, out var value)

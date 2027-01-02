@@ -2,6 +2,7 @@
 // makes from the app's own story data. What is ticked here is invented and forgotten on reload.
 
 const CIRCLE = 24;
+const placeId = (chapter, step, index) => `story-step:${chapter.id}:${step.id}:${index}`;
 
 const circle = (x, z, radius) => Array.from({ length: CIRCLE }, (_, step) => {
   const angle = (2 * Math.PI * step) / CIRCLE;
@@ -44,18 +45,29 @@ export function createMockStory({ load, scenario, taint, mode, changed }) {
       }),
       keys: chapter.keys.map(key => ({ ...key, name: taint(key.name) })),
       starts: chapter.starts.map(({ floor, ...start }) => ({ ...start, title: taint(start.title), text: taint(start.text) })),
-      steps: chapter.steps.map(step => ({ ...step, text: taint(step.text), done: marksOf(mode()).done.has(`${chapter.id}/${step.id}`) })),
+      steps: chapter.steps.map(step => ({ ...step, text: taint(step.text), places: step.places.map(({ map, title, radius, confirmed }, i) => ({ id: placeId(chapter, step, i), map, title: taint(title), radius, confirmed })), done: marksOf(mode()).done.has(`${chapter.id}/${step.id}`) })),
       wikiUrl: null,
     };
   };
 
   const list = () => book.chapters.map(shown);
 
+  // The places of the step that comes next in each chapter under way.
+  const nextOn = map => book.chapters.filter(chapter => statusOf(chapter) === 'active').flatMap(chapter => {
+    const step = chapter.steps.find(s => !marksOf(mode()).done.has(`${chapter.id}/${s.id}`));
+    return (step?.places ?? []).flatMap(({ at: [x, y, z], ...place }, i) => (place.map !== map ? [] : [{
+      id: placeId(chapter, step, i), kind: 'story', x, y, z, top: null, bottom: null, outline: circle(x, z, place.radius),
+      title: `${chapter.name}: next`,
+      subtitle: `${place.title}. ${step.text} Approximate: within about ${Math.round(place.radius)} m.${place.confirmed ? '' : ' Not confirmed.'}`,
+      questId: null, objectiveId: null, objectiveType: null, faction: null, mine: false,
+    }]));
+  });
+
   return {
     async init() {
       book = await load('story.json');
     },
-    /** The start pins on a map of the chapters not yet begun. */
+    /** The start pins on a map of the chapters not yet begun, and the next places of those begun. */
     pinsOn(map) {
       return book.chapters.filter(chapter => statusOf(chapter) === 'open').flatMap(chapter => chapter.starts
         .filter(start => start.map === map && start.x !== null)
@@ -65,7 +77,7 @@ export function createMockStory({ load, scenario, taint, mode, changed }) {
           title: `${chapter.name}: start`,
           subtitle: `${start.title}. Approximate: within about ${Math.round(start.radius)} m.${start.confirmed ? '' : ' Not confirmed.'}`,
           questId: null, objectiveId: null, objectiveType: null, faction: null, mine: false,
-        })));
+        }))).concat(nextOn(map));
     },
     methods: {
       'story.list': list,

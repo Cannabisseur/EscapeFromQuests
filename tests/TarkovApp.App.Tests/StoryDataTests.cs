@@ -123,6 +123,25 @@ public sealed class StoryDataTests
     }
 
     [Fact]
+    public void The_places_of_a_step_say_where_from_and_include_the_map_it_names()
+    {
+        var steps = Book.Chapters.SelectMany(chapter => chapter.Steps).Where(step => step.Places is not null).ToList();
+        Assert.True(steps.Count >= 50, $"{steps.Count} steps with places");
+        Assert.All(steps, step =>
+        {
+            Assert.NotEmpty(step.Places!);
+            Assert.True(step.Map is null || step.Places!.Any(place => place.Map == step.Map), step.Text);
+            Assert.All(step.Places!, place =>
+            {
+                Assert.NotEmpty(place.Title);
+                Assert.NotEmpty(place.Anchor);
+                Assert.Equal(3, place.At.Count);
+                Assert.InRange(place.Radius, 1, 80);
+            });
+        });
+    }
+
+    [Fact]
     public void A_pin_carries_a_circle_and_says_how_sure_it_is()
     {
         var pins = StoryPins.On(Book, "shoreline", new HashSet<string>()).ToList();
@@ -164,13 +183,16 @@ public sealed class StorySpotTests(ITestOutputHelper output)
         var spots = StoryBook.Shipped.Chapters
             .SelectMany(chapter => chapter.Starts.Select(start => (Chapter: chapter, Start: start)))
             .ToList();
-        foreach (var group in spots.GroupBy(spot => spot.Start.Map))
+        var maps = spots.Select(spot => spot.Start.Map)
+            .Concat(StoryBook.Shipped.Chapters.SelectMany(c => c.Steps).SelectMany(s => s.Places ?? []).Select(p => p.Map))
+            .Distinct();
+        foreach (var group in maps.Select(map => (Key: map, Spots: spots.Where(spot => spot.Start.Map == map).ToList())))
         {
             var map = await app.CallAsync("maps.get", new { map = group.Key });
             Assert.NotEqual("none", map.GetProperty("projection").Text("kind"));
             var bounds = map.GetProperty("projection").GetProperty("bounds").Deserialize<double[][]>()!;
             var floors = map.GetProperty("floors").Deserialize<MapFloor[]>(JsonSerializerOptions.Web)!;
-            foreach (var (chapter, start) in group.Where(spot => spot.Start.At is not null))
+            foreach (var (chapter, start) in group.Spots.Where(spot => spot.Start.At is not null))
             {
                 var (x, y, z) = (start.At![0], start.At[1], start.At[2]);
                 Assert.InRange(x, Math.Min(bounds[0][0], bounds[1][0]), Math.Max(bounds[0][0], bounds[1][0]));
@@ -195,10 +217,21 @@ public sealed class StorySpotTests(ITestOutputHelper output)
                 output.WriteLine($"{chapter.Name}: {start.Title} on {group.Key} ({x}, {y}, {z}), {start.Radius} m");
             }
 
+            foreach (var (chapter, step, place) in StoryBook.Shipped.Chapters
+                .SelectMany(c => c.Steps.SelectMany(s => (s.Places ?? []).Select(p => (c, s, p))))
+                .Where(entry => entry.p.Map == group.Key))
+            {
+                var (x, y, z) = (place.At[0], place.At[1], place.At[2]);
+                Assert.InRange(x, Math.Min(bounds[0][0], bounds[1][0]), Math.Max(bounds[0][0], bounds[1][0]));
+                Assert.InRange(z, Math.Min(bounds[0][1], bounds[1][1]), Math.Max(bounds[0][1], bounds[1][1]));
+                var on = floors.Where(floor => floor.Id != MapFloors.BaseId && MapFloors.Match(floor, x, y, z) != FloorMatch.None);
+                output.WriteLine($"STEP {group.Key}: {chapter.Name}/{step.Id}: {place.Title} [{string.Join(", ", on.Select(f => f.Name))}] {place.Radius} m");
+            }
+
             // a named area has no pin
             Assert.DoesNotContain(
                 map.List("pins"),
-                pin => group.Any(spot => spot.Start.At is null && pin.Text("id") == "story:" + spot.Start.Id));
+                pin => group.Spots.Any(spot => spot.Start.At is null && pin.Text("id") == "story:" + spot.Start.Id));
         }
     }
 }

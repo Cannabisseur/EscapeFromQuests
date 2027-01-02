@@ -1,5 +1,6 @@
 // What the player keeps on a step, or on the quest as a whole: saved spots, a note and pictures.
-// One panel is open at a time: the screenshots for a spot or a picture, or the note being written.
+// `actions` are the quiet icon buttons that add them, `el` shows what is kept and the one panel open at a
+// time: the screenshots for a spot or a picture, or the note being written.
 import { fill, h } from '../dom.js';
 import { ago } from '../format.js';
 import { icon } from '../icons.js';
@@ -20,11 +21,13 @@ export function createStepTools(app, { questId, drafts }) {
   const note = h('p', { class: 'guide-note' });
   const pictures = h('ul', { class: 'guide-pictures', 'aria-label': 'Your pictures' });
   const opener = (name, iconName, label) => h('button', {
-    type: 'button', class: 'btn small', 'aria-expanded': false, onclick: () => (panel === name ? close() : open(name)),
-  }, icon(iconName), h('span', null, label));
+    type: 'button', class: 'qact', 'aria-expanded': false, 'aria-label': label, title: label,
+    onclick: () => (panel === name ? close() : open(name)),
+  }, icon(iconName));
   const openers = { spot: opener('spot', 'position', 'Save my spot'), note: opener('note', 'edit', 'Add note'), picture: opener('picture', 'camera', 'Add picture') };
   const box = h('div', { class: 'guide-panel', hidden: true });
-  const el = h('div', { class: 'guide-tools' }, saved, note, pictures, h('div', { class: 'guide-tool-row' }, Object.values(openers)), box);
+  const el = h('div', { class: 'guide-tools' }, saved, note, pictures, box);
+  const actions = h('span', { class: 'qrow-actions', role: 'group', 'aria-label': 'Your spot, note and pictures' }, Object.values(openers));
 
   const key = () => `${questId()}:${target.objectiveId ?? ''}`;
   const mapName = map => app.state.mapNames.get(map) ?? map;
@@ -154,6 +157,9 @@ export function createStepTools(app, { questId, drafts }) {
 
   return {
     el,
+    actions,
+    /** Whether a panel is open or a note of this step is typed and not saved: its block stays open then. */
+    busy: objectiveId => panel !== null || drafts.has(`${questId()}:${objectiveId ?? ''}`),
     /** Closes the panel, for another quest. */
     reset: close,
     update(next) {
@@ -183,7 +189,14 @@ export function createStepTools(app, { questId, drafts }) {
       const spottable = (SPOTTED.has(target.type) || ((target.source === 'screenshot' || target.source === 'guides') && target.objectiveId !== null)) && !target.done;
       openers.spot.hidden = !spottable;
       if (!spottable && panel === 'spot') close();
-      openers.note.lastChild.textContent = target.note ? 'Edit note' : 'Add note';
+      const whose = target.objectiveId === null ? ' on the quest' : '';
+      const name = (button, word) => {
+        button.title = word;
+        button.setAttribute('aria-label', word);
+      };
+      name(openers.note, `${target.note ? 'Edit note' : 'Add note'}${whose}`);
+      name(openers.picture, target.objectiveId === null ? 'Add picture to the quest' : 'Add picture');
+      if (whose) actions.setAttribute('aria-label', 'Your note and pictures on the quest');
       for (const [name, button] of Object.entries(openers)) button.dataset.focus = `open:${name}:${target.objectiveId}`;
       // what was being typed when the card was made anew
       if (drafts.has(key()) && panel !== 'note') open('note', { focus: false });

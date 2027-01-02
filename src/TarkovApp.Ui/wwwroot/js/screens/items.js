@@ -5,7 +5,7 @@ import { fill, h, image } from '../dom.js';
 import { plural } from '../format.js';
 import { icon } from '../icons.js';
 import { missing, missingFromBoth, parseCount, shownNeed, stepFor } from '../needs.js';
-import { href } from '../router.js';
+import { href, leaving } from '../router.js';
 import { formatCount, itemIcon } from '../ui/items.js';
 import { emptyState, errorState } from '../ui/states.js';
 
@@ -524,6 +524,7 @@ export function createItemsScreen(app) {
   }
 
   function showStation(id) {
+    leaving(); // from the item to the station: Back returns
     selectTab('hideout');
     ui.station = id;
     render();
@@ -683,8 +684,30 @@ export function createItemsScreen(app) {
     load();
   });
 
+  /* ---- back and forward --------------------------------------------------------------------- */
+
+  function restore(state) {
+    const scope = ui.scope;
+    Object.assign(ui, {
+      tab: state.tab, scope: state.scope, checks: { ...state.checks }, search: state.search,
+      selected: state.selected, station: state.station,
+    });
+    ui.pinned.clear();
+    search.value = ui.search;
+    render();
+    if (!ui.lists || ui.scope !== scope) load();
+    else if (ui.stale) load({ quiet: true });
+  }
+
   return {
     el,
+    place: () => (ui.tab === 'items' ? 'Items' : `Items: ${TABS.find(t => t.id === ui.tab).label}`),
+    isAt: route => !route.params.get('tab') || route.params.get('tab') === ui.tab,
+    snapshot: () => ({
+      tab: ui.tab, scope: ui.scope, checks: { ...ui.checks }, search: ui.search, selected: ui.selected, station: ui.station,
+    }),
+    restore,
+    scrollers: () => ({ list: scroller, detail }),
     show(route) {
       const wanted = route.params.get('tab');
       if (TABS.some(t => t.id === wanted)) ui.tab = wanted;

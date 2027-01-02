@@ -32,7 +32,7 @@ The app follows the look of the game's own menus, above all the character's Task
 - Top tabs are flat with a slanted right edge; the active tab is light with dark text.
 - A fixed bottom bar holds the main navigation, icon plus capitals, the active button light.
 - Tables have a header row and one tall row per quest: trader portrait, type icon, level badge, name, location, status, progress. The selected row expands in place into picture and text, objectives, items and rewards.
-- Objectives are full-width bars with centred icon and text, and a tick when done.
+- A story chapter's steps are full-width bars with centred text and a tick when done. A side or operational quest's steps are the list under "A quest's steps".
 - Items are square bordered tiles, name on the right, small tick mark for found in raid.
 - Panel backgrounds have a very faint dark gradient or grain made in CSS.
 - Font: a squared technical sans like the game's. Bender only if its licence clearly allows bundling; otherwise an open-licensed look-alike. Bundle it locally and keep the licence file next to it. Navigation and tabs in capitals; sentences in normal case.
@@ -48,6 +48,22 @@ The app follows the look of the game's own menus, above all the character's Task
 - Map pins: each kind of objective has its own pin (go to, pick up, plant, mark, kill, use, other), told apart by icon and shape or colour. Resting the pointer on a pin for half a second, or focusing it, opens a popup that says what it is.
 
 - Name shown to players: "Escape From Quests", short "EFQ".
+
+## A quest's steps
+The guide (WIKI) and the quest details (QUESTS) read alike: the same order, numbers and rows (`js/ui/steps.js`, `css/steps.css`).
+- One column, top to bottom, never side by side, at most 56rem wide. A step is one calm row: number, tick, type icon, text, and a counter next to it when it wants more than one.
+- Finding a thing and handing it over are one block with one number, each half with its own tick and counter. They stay apart when a step between them uses the thing or asks to survive and extract.
+- A finished block is one quiet line (ticks, map, text) that opens again.
+- Each fact is said once. The map stands at the quest's head; a step names its map only when the quest has several ("Any map" for a step tied to none). "Found in raid" is said once per block, and not at all where the step's own words say it. A thing the text names is a picture in the row; anything else gets one labelled line under it.
+- On a wide screen what is needed before and after (before you start, bring, keys, hand in, before this, unlocks, rewards) stands in a column beside the steps, on a narrow one above and below them.
+- Notes, pictures and "save my spot" are small icon buttons with a tooltip and a spoken name. What the player added shows with its step.
+
+## Back and Forward
+A thin bar at the top, always in the same place (`js/history.js`, `js/ui/history-bar.js`).
+- Back, with the name of where it leads ("Back to Items", "Back to Maps: Customs"), Forward, and two earlier places to jump to. Both are greyed out when there is nowhere to go. Alt+Left, Alt+Right and the mouse's side buttons do the same; none of them act while a dialog is open.
+- A step is another screen or another thing on it: a quest on the wiki, a map, a story chapter, a link. A change of a filter, a search, a tab, a sort, a floor or an opened row is not one, and neither is a move the app makes by itself (the map following a raid).
+- Going back shows the screen as it was left: tab, filters, search, what was selected and open, scroll, keyboard place, and the map's view.
+- The wiki page's own Back and Forward are named for what they move through ("In the wiki", "Previous wiki page"). Inside the page itself, Alt+Left and the side buttons are the page's.
 
 ## Usability comes first
 - Readable at a glance on a second monitor: body text at least 15 px, names at least 17 px, contrast at least 4.5:1.

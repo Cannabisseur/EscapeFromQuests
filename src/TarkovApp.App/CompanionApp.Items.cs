@@ -109,10 +109,10 @@ public sealed partial class CompanionApp
     private static NeededItems Needed(Player player, NeededScope scope)
     {
         var input = player.View.NeededInput(station => player.Stash.Hideout.TryGetValue(station, out var level) ? level : null);
-        // a quest borrowed from another mode counts only for who has it, one probably gone only while active
+        // a quest borrowed from another mode counts only for who has it, one probably gone or over only while active
         var quests = player.Data.Quests.All.Where(q =>
             (q.OtherMode is null || player.Log.Quests.ContainsKey(q.Id))
-            && (!q.Removed || player.Log.Quests.GetValueOrDefault(q.Id)?.Status == QuestStatus.Active));
+            && (!q.SetAside || player.Log.Quests.GetValueOrDefault(q.Id)?.Status == QuestStatus.Active));
         var lists = NeededBuilder.Build(quests, player.Data.Items.Hideout, input, scope);
 
         IReadOnlyList<NeededItem> WithOwned(IReadOnlyList<NeededRow> rows) =>

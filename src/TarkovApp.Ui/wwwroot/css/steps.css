@@ -1,0 +1,359 @@
+/* A quest's steps, in the guide and in the quest list: one column of numbered blocks. A step is one calm
+   row, a find and its hand over share a block, and a finished block shrinks to one quiet line. */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.qblock {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  min-width: 0;
+  background: #141413;
+  border: 1px solid var(--line);
+}
+
+.qblock-number {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 0.6rem;
+  background: #252623;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.qblock-rows {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.qblock-side {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+}
+
+.qblock-body {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2 / -1;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+  padding: 0.1rem 0.6rem 0.6rem 2.45rem;
+}
+
+/* nothing under the rows: no empty strip either */
+.qblock-body:not(:has(.qblock-maps > *, .qblock-info > *, .guide-tools > :not([hidden]))) {
+  display: none;
+}
+
+/* ---- a row ---------------------------------------------------------------------------------- */
+
+.qrow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding-right: 0.3rem;
+}
+
+.qrow + .qrow {
+  border-top: 1px solid var(--line-soft);
+}
+
+.qrow-main {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.55rem;
+  color: #d2d9dc;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+button.qrow-main:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.qrow-box {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid #8b8d85;
+}
+
+.qrow.done .qrow-box {
+  border-color: transparent;
+}
+
+.qrow-box .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--good);
+}
+
+.qrow-type {
+  display: flex;
+  flex: none;
+  color: var(--text-body);
+}
+
+.qrow-type .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* the thing the text names, and the place kept for it on the other rows of the block */
+.qrow-item {
+  display: flex;
+  flex: none;
+  gap: 0.2rem;
+  min-width: 2.2rem;
+}
+
+.qrow-picture {
+  display: flex;
+}
+
+.qrow-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qrow-map {
+  margin-right: 0.5rem;
+  padding: 0 0.4rem;
+  background: #2b2920;
+  border: 1px solid #6f6a50;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.qrow-text .optional,
+.qrow-text .from-screenshot {
+  margin-left: 0.6rem;
+}
+
+.qrow-mark {
+  margin-left: 0.5rem;
+  color: #8fd0ff;
+}
+
+.qrow > .stepper {
+  flex: none;
+  gap: 0.25rem;
+  padding: 0;
+}
+
+.qrow .step {
+  width: 2rem;
+  height: 2rem;
+}
+
+.qrow .stepper .count {
+  min-width: 3.6rem;
+}
+
+/* quiet controls at the far end of the row */
+.qrow-actions {
+  display: flex;
+  flex: none;
+  gap: 0.1rem;
+  margin-left: auto;
+}
+
+.qact,
+.qblock-fold {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+}
+
+.qact:hover,
+.qblock-fold:hover,
+.qact[aria-expanded='true'] {
+  background: #22231f;
+  border-color: #54534b;
+  color: var(--text);
+}
+
+.qblock-fold {
+  margin: 0.3rem 0.3rem 0 0;
+}
+
+/* ---- finished: quiet, and one line until opened --------------------------------------------- */
+
+.qblock.done {
+  background: #0d1215;
+  border-color: #212a30;
+}
+
+.qblock.done .qblock-number {
+  background: #18212a;
+  color: var(--text-dim);
+}
+
+.qrow.done .qrow-main,
+.qrow.done .qrow-type {
+  color: var(--text-dim);
+}
+
+.qblock.closed .qblock-number {
+  padding-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.qblock.closed .qblock-rows {
+  display: flex;
+}
+
+.qblock.closed .qrow {
+  flex: 0 1 auto;
+  min-height: 2rem;
+  padding-right: 0;
+}
+
+.qblock.closed .qrow + .qrow {
+  border-top: 0;
+  border-left: 1px solid var(--line-soft);
+}
+
+.qblock.closed .qrow-main {
+  min-height: 2rem;
+  padding-block: 0.1rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.qblock.closed .qrow-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qblock.closed .qblock-fold {
+  height: 1.8rem;
+  margin-top: 0.1rem;
+}
+
+/* ---- under the rows ------------------------------------------------------------------------- */
+
+.qblock-maps {
+  display: flex;
+  flex: 0 1 18rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 13rem;
+}
+
+.qblock-maps:empty,
+.qblock-info:empty {
+  display: none;
+}
+
+.qblock-detail {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.qblock-info,
+.qpart {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.qpart:not(:has(> .guide-tools > :not([hidden]))) {
+  display: none;
+}
+
+.qblock-info > .hint {
+  color: var(--text-dim);
+}
+
+.qneed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.qneed-label {
+  color: var(--text-dim);
+}
+
+.steps .item-row {
+  justify-content: flex-start;
+  gap: 0.3rem;
+}
+
+.steps .item-tile {
+  min-width: 0;
+  gap: 0.45rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.15rem;
+}
+
+.steps .item-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.steps .item-icon img {
+  max-width: calc(2.4rem - 4px);
+  max-height: calc(2.4rem - 4px);
+}
+
+/* not only in the steps: the long lists beside them */
+.guide-kit-block.pictures .item-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.guide-kit-block.pictures .item-tile {
+  position: relative;
+  padding-right: 0.15rem;
+}
+
+.steps .item-icon.tiny {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.steps .item-icon.tiny img {
+  max-width: calc(2.2rem - 4px);
+  max-height: calc(2.2rem - 4px);
+}

@@ -13,11 +13,9 @@ const SHAPES = {
   About: 'name description disclaimer version',
   AppState: 'mode readLogs readScreenshots readTaskScreens autoUpdate blockWikiAds gameFolder screenshotFolder dataUpdated logsReadUntil raid warnings',
   UpdateState: 'version state newVersion notes progress checkedAt message',
-  QuestRow: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount removed gameProgress fromGuides likelyNames',
-  QuestDetail: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount removed gameProgress fromGuides likelyNames description imageUrl wikiUrl objectives requirements requiredKeys startItems rewards unlocks fails closes restartable otherMode',
+  QuestRow: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount removed eventOver eventEndUnknown oldName gameProgress fromGuides',
+  QuestDetail: 'id name known group trader type loyaltyLevel minLevel maps status source since objectivesDone objectivesTotal pinCount removed eventOver eventEndUnknown oldName gameProgress fromGuides description imageUrl wikiUrl objectives requirements requiredKeys startItems rewards unlocks fails closes restartable otherMode',
   QuestRef: 'id name',
-  NotSeenQuests: 'quests replaced',
-  Replaced: 'id questId',
   WikiState: 'url title loading canGoBack canGoForward error questIds',
   Objective: 'id type text optional done doneSource count target foundInRaid maps items anyItem pinIds conditions build',
   Condition: 'kind text items',
@@ -99,47 +97,20 @@ for (const row of rows) {
   detail.unlocks.forEach(q => shape(q, 'QuestRef', row.id));
 }
 
-// The quests player guides name that are not in the logs: in the wiki and nowhere else, with nothing to keep.
-const guides = await mock.request('quests.notSeen');
-shape(guides, 'NotSeenQuests', 'quests.notSeen');
-guides.quests.forEach(q => shape(q, 'QuestRow', `quests.notSeen ${q.id}`));
-guides.replaced.forEach(r => shape(r, 'Replaced', r.id));
-assert.ok(guides.quests.length > 20);
-assert.ok(guides.quests.every(q => q.status === 'notSeen' && q.id.startsWith('guide:') && q.fromGuides && !q.known));
-assert.ok(rows.every(r => r.status !== 'notSeen' && !r.id.startsWith('guide:')), 'and not in the quest list');
-for (const name of ['Blind Ones', 'Strategic Reserve', 'Trails']) {
-  assert.ok(guides.quests.some(q => q.name.includes(name)), `${name} is found`);
+// Quests the data lacks are rows like any other, from guides; a past event's is not active; some have only a name.
+const guided = rows.filter(r => r.fromGuides);
+assert.ok(guided.length > 30 && guided.every(r => r.known && !r.oldName));
+assert.ok(guided.some(r => r.status === 'active') && guided.some(r => r.status === 'available'));
+assert.ok(rows.filter(r => r.eventOver).every(r => r.status === 'locked'), 'a past event is closed');
+const old = rows.filter(r => r.oldName);
+assert.ok(old.some(r => r.eventOver) && old.some(r => r.removed));
+for (const { id, name } of old) {
+  const { wikiUrl } = await mock.request('quests.get', { id });
+  assert.equal(decodeURIComponent(new URL(wikiUrl).pathname), `/wiki/${name.replaceAll(' ', '_')}`);
 }
-for (const { id, questId } of guides.replaced) {
-  assert.ok(rows.some(r => r.id === questId), id);
-  assert.equal((await mock.request('quests.get', { id })).id, questId, 'an old link leads to the quest');
+for (const id of [old[0].id, guided[0].id]) {
+  await assert.rejects(mock.request('quests.name', { id, name: 'Mine' }), `${id} has its name`);
 }
-for (const { id, name } of guides.quests) {
-  const detail = await mock.request('quests.get', { id });
-  shape(detail, 'QuestDetail', id);
-  assert.equal(detail.id, id);
-  assert.equal(decodeURIComponent(new URL(detail.wikiUrl).pathname), `/wiki/${name.replaceAll(' ', '_')}`);
-  detail.requirements.forEach(r => shape(r, 'Requirement', id));
-  detail.rewards.forEach(r => shape(r, 'Reward', id));
-  detail.unlocks.forEach(q => shape(q, 'QuestRef', id));
-  for (const other of [...detail.requirements.map(r => r.questId), ...detail.unlocks.map(q => q.id)]) {
-    assert.ok(rows.some(r => r.id === other) || guides.quests.some(q => q.id === other), `${id} links to ${other}`);
-  }
-}
-const unseen = 'guide:blind-ones';
-const [firstStep] = (await mock.request('guide.get', { id: unseen })).steps;
-const refused = [
-  ['objectives.set', { questId: unseen, objectiveId: firstStep.objectiveId, done: true, count: null }],
-  ['quests.override', { id: unseen, status: 'active' }],
-  ['quests.name', { id: unseen, name: 'Mine' }],
-  ['guide.setNote', { questId: unseen, objectiveId: null, text: 'a note' }],
-  ['guide.setNote', { questId: unseen, objectiveId: firstStep.objectiveId, text: 'a note' }],
-  ['guide.addPicture', { questId: unseen, objectiveId: null, screenshot: null }],
-  ['spot.save', { questId: unseen, objectiveId: firstStep.objectiveId, screenshot: 'any' }],
-];
-for (const [method, params] of refused) await assert.rejects(mock.request(method, params), `${method} is refused`);
-const none = createMockTransport({ load, params: new URLSearchParams('state=empty') });
-assert.deepEqual(await none.request('quests.notSeen'), { quests: [], replaced: [] });
 
 // The wiki screen: only wiki pages, only back, forward and reload, and no address in a refusal.
 const told = [];
@@ -229,7 +200,7 @@ shape(await offering.request('taskscreen.existing'), 'TaskScreenOffer', 'taskscr
 await offering.request('taskscreen.readExisting', { read: false });
 assert.equal(await offering.request('taskscreen.existing'), null);
 
-const unknown = rows.find(r => !r.known);
+const unknown = rows.find(r => !r.known && !r.oldName);
 const named = await mock.request('quests.name', { id: unknown.id, name: '  My quest ' });
 assert.equal(named.name, 'My quest');
 

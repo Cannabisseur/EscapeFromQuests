@@ -44,6 +44,35 @@ public sealed class QuestStateTests : IDisposable
     }
 
     [Fact]
+    public void A_repeatable_with_only_a_number_after_its_id_is_counted_and_is_no_quest()
+    {
+        var session = Start();
+        foreach (var (time, type) in new[] { ("18:01:00", 10), ("18:05:00", 12), ("18:06:00", 11) })
+        {
+            session.Push(time, "ChatMessageReceived", session.Chat(time, Ids.Daily, type, template: $"{Ids.Daily} 0"));
+        }
+
+        var log = Build();
+
+        Assert.Empty(log.Quests);
+        Assert.Single(log.Repeatables);
+    }
+
+    [Fact]
+    public void A_repeatable_kept_from_before_its_form_was_known_is_still_none_of_the_quests()
+    {
+        const string kept = "68fa00bda5ef093c440fb0ba";
+        var session = Start();
+        session.Finished("18:01:00", kept); // read then as a quest's message
+        session.Failed("18:02:00", kept);
+
+        var log = Build();
+
+        Assert.Empty(log.Quests);
+        Assert.Single(log.Repeatables);
+    }
+
+    [Fact]
     public void Everything_before_the_last_creation_of_that_mode_is_ignored()
     {
         var first = Start("2026-01-01 10:00:00");

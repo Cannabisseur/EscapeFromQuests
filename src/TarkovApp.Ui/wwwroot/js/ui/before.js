@@ -15,13 +15,26 @@ export function borrowedNote(otherMode) {
     : null;
 }
 
-/** The line that says a quest is probably gone from the game, or null. */
-export function removedNote(removed, status) {
-  return removed
-    ? h('p', { class: 'borrowed-note', role: 'note' }, icon('warning'),
-      h('span', null, status === 'active'
-        ? 'Probably no longer in the game, but it is marked as active, so it counts like any other.'
-        : 'Probably no longer in the game: a patch seems to have removed or replaced it.'))
+/** The line that says a quest's event is over or that it is probably gone from the game, or null. */
+export function removedNote(removed, status, eventOver = false, eventEndUnknown = false) {
+  if (eventEndUnknown && status !== 'complete') {
+    return h('p', { class: 'borrowed-note', role: 'note' }, icon('warning'), h('span', null, status === 'active'
+      ? 'An event quest, and the event may be over. If the game no longer shows it, set it to Failed.'
+      : 'An event quest, and the event may be over: no source says when it ends.'));
+  }
+  if (!removed && !eventOver) return null;
+  const counts = 'but it is marked as active, so it counts like any other.';
+  const text = eventOver
+    ? (status === 'active' ? `Its event is over, ${counts}` : 'An event quest whose event is over: it cannot be taken any more.')
+    : (status === 'active' ? `Probably no longer in the game, ${counts}` : 'Probably no longer in the game: a patch seems to have removed or replaced it.');
+  return h('p', { class: 'borrowed-note', role: 'note' }, icon('warning'), h('span', null, text));
+}
+
+/** The line that says a quest and its steps are from player guides, or null. */
+export function guidesNote(fromGuides) {
+  return fromGuides
+    ? h('p', { class: 'borrowed-note', role: 'note' }, icon('info'),
+      h('span', null, 'Not in tarkov.dev: its steps are in our own words, from player guides and public quest lists.'))
     : null;
 }
 

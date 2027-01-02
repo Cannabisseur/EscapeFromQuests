@@ -1,69 +1,87 @@
-// The GUIDE tab of the wiki screen: the app's own guide to one quest, its steps as numbered cards.
-// Cards are updated in place, so the scroll position, the keyboard and the small maps stay put.
+// The GUIDE tab of the wiki screen: the app's own guide to one quest. One column of numbered steps; what to
+// get together and where the quest stands among the others are beside it on a wide window, above and below
+// on a narrow one. Blocks are updated in place, so the scroll, the keyboard and the small maps stay put.
 import { fill, h } from '../dom.js';
-import { typeKey, typeName } from '../format.js';
 import { icon } from '../icons.js';
 import { go } from '../router.js';
 import { beforeStart, borrowedNote, removedNote } from '../ui/before.js';
-import { conditionList } from '../ui/conditions.js';
+import { stepBlocks } from '../ui/pairs.js';
 import { emptyState, errorState, loadingState } from '../ui/states.js';
-import { itemTile } from '../ui/items.js';
+import { blockContent, createBlock, itemLine, itemList, mapWords, questMaps, someItems, stepRow } from '../ui/steps.js';
 import { createMiniMaps } from './mini-maps.js';
 import { createStepTools } from './step-tools.js';
 
-const SHOWN_ITEMS = 6; // of an "any one of" list
-const ITEM_WORDS = {
-  findItem: 'Find', findQuestItem: 'Find', giveItem: 'Hand over', giveQuestItem: 'Hand over', sellItem: 'Sell',
-  buildWeapon: 'Build',
-};
 const NOT_STARTED = new Set(['locked', 'available']); // what opens the quest is still of use
+const NAMED_AT_ONCE = 8; // a list of things longer than this is drawn as pictures
 // Steps that happen at one place, which the data either marks or does not.
 const PLACES = new Set(['visit', 'plantItem', 'plantQuestItem', 'mark', 'findQuestItem', 'useItem']);
-// In a raid, but on whichever map. A step at one place with no map is not one: the data just names none.
-const ANYWHERE = new Set(['shoot', 'findItem', 'extract', 'experience']);
 
-const itemRow = items => h('ul', { class: 'item-row guide-items' }, items.map(item => itemTile(item)));
-
-const line = (label, content) => h('div', { class: 'guide-need' }, h('span', { class: 'guide-label' }, label), content);
-
-function some(items, any) {
-  const shown = any ? items.slice(0, SHOWN_ITEMS) : items;
-  return [itemRow(shown), items.length > shown.length ? h('p', { class: 'hint' }, `and ${items.length - shown.length} more`) : null];
-}
-
-export function tipList(tips) {
+function tipList(tips) {
   if (!tips?.length) return null;
   return h('ul', { class: 'guide-tips', 'aria-label': 'Tips' }, tips.map(tip => h('li', null,
     icon('info'),
     h('span', null, tip.text, tip.checked ? null : h('span', { class: 'guide-unchecked' }, 'not checked')))));
 }
 
+const unique = (list, keyOf) => [...new Map(list.map(entry => [keyOf(entry), entry])).values()];
+
+function keyLines(steps) {
+  const groups = steps.flatMap(step => (step.keyGroups?.length ? step.keyGroups : (step.keys ?? []).map(key => [key])));
+  return unique(groups, group => group.map(key => key.id).join(' '))
+    .map(group => itemLine(group.length > 1 ? 'One of these keys' : 'Key', itemList(group)));
+}
+
+// The words after a step's text. "Found in raid" is said once for the block, where no text says it.
+const tagsOf = (step, foundInRaid) => [
+  step.optional ? 'optional' : null,
+  foundInRaid ? 'found in raid' : null,
+  step.source === 'screenshot' ? 'read from a screenshot' : null,
+  step.source === 'guides' && !step.confirmed ? 'not confirmed' : null,
+].filter(Boolean).map(word => h('span', { class: 'optional' }, word));
+
+const mark = (name, words) => h('span', { class: 'qrow-mark', title: words }, icon(name), h('span', { class: 'visually-hidden' }, `, ${words}`));
+
+// What the player added to a step, shown on the quiet line of a finished one.
+const marksOf = step => [
+  step.note ? mark('edit', 'with your note') : null,
+  step.pictures?.length ? mark('camera', 'with your picture') : null,
+  step.spots.some(spot => spot.mine) ? mark('position', 'with your spot') : null,
+].filter(Boolean);
+
 export function createGuideView(app) {
-  const ui = { questId: null, status: null, guide: null, error: null, stale: false, busy: new Set() };
-  const cards = new Map(); // objective id -> card
-  const opened = new Set(); // long lists the player has opened
+  const ui = { questId: null, status: null, rowMaps: [], guide: null, error: null, stale: false, busy: new Set() };
+  const cards = new Map(); // block key -> card
+  const opened = new Set(); // what the player has opened: long lists and finished blocks
   const drafts = new Map(); // "quest:step" -> a note typed and not saved yet
   app.holdsUnsaved(() => drafts.size > 0);
   let order = '';
   let token = 0;
-  // a quest from the guides that is not in the logs: nothing of it can be ticked or kept
-  const readOnly = () => ui.status === 'notSeen';
 
   const el = h('div', { class: 'wiki-guide', role: 'tabpanel', 'aria-label': 'Guide', hidden: true, tabindex: '-1' });
   const borrowed = h('div', { class: 'guide-from', hidden: true });
   const before = h('section', { class: 'guide-before', 'aria-label': 'Before you start', hidden: true });
+  const kit = h('div', { class: 'guide-kit' }); // what to take into the raid
   const missing = h('p', { class: 'guide-missing', role: 'note', hidden: true });
-  const kit = h('div', { class: 'guide-kit' });
   const about = h('div', { class: 'guide-about' });
-  const list = h('ol', { class: 'guide-steps' });
+  const list = h('ol', { class: 'steps', 'aria-label': 'Steps' });
+  const handIn = h('div', { class: 'guide-kit' });
   const footer = h('div', { class: 'guide-footer' });
   const state = h('div', { class: 'guide-state' });
   const whole = createStepTools(app, { questId: () => ui.questId, drafts }); // the quest's own note and pictures
+  const bottom = h('div', { class: 'guide-bottom' }, handIn);
+  const layout = h('div', { class: 'guide-layout' },
+    borrowed,
+    h('div', { class: 'guide-top' }, before, kit),
+    h('div', { class: 'guide-main' },
+      missing, about,
+      h('div', { class: 'guide-steps-head' }, h('h3', null, 'Steps'), whole.actions),
+      whole.el, list),
+    bottom);
 
   const showSpot = (spot, objectiveId) => go('maps', spot.map, {
     quest: ui.questId, objective: objectiveId, spot: [spot.x, spot.y, spot.z, spot.mine ? 'mine' : ''].filter(v => v !== '').join(','),
   });
-  const maps = createMiniMaps(app, el, showSpot);
+  const miniMaps = createMiniMaps(app, el, showSpot);
 
   // The way to the named exit of an extract step, on each map that has it.
   function exits(step) {
@@ -101,137 +119,122 @@ export function createGuideView(app) {
     render();
   }
 
-  // Keeps the keyboard where it was while parts of the panel are made anew.
+  // Keeps the keyboard where it was while parts of the panel are made anew. A counter that has gone with its
+  // block folding hands the keyboard to the row's tick.
   function keepFocus(change) {
     const focused = el.contains(document.activeElement) ? document.activeElement : null;
     const key = focused?.dataset.focus;
     change();
-    if (key && !focused.isConnected) el.querySelector(`[data-focus="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+    if (!focused || (focused.isConnected && document.activeElement === focused)) return;
+    const find = name => (name ? el.querySelector(`[data-focus="${CSS.escape(name)}"]`) : null);
+    const target = focused.isConnected ? focused : find(key) ?? find(key?.replace(/:(minus|plus)$/, ''));
+    target?.focus({ preventScroll: true });
   }
 
-  async function tick(step, done, count) {
-    if (ui.busy.has(step.objectiveId)) return;
+  async function tick(step, done, count, blockKey) {
+    if (ui.busy.has(step.id)) return;
     const questId = ui.questId;
-    ui.busy.add(step.objectiveId);
+    ui.busy.add(step.id);
+    if (done) opened.delete(blockKey); // a finished block folds, also one opened before
     render();
     try {
-      await app.call('objectives.set', { questId, objectiveId: step.objectiveId, done, count });
+      await app.call('objectives.set', { questId, objectiveId: step.id, done, count });
     } catch (error) {
       app.toast(`Not saved: ${error.message}`, { kind: 'error' });
     }
-    ui.busy.delete(step.objectiveId);
+    ui.busy.delete(step.id);
     if (ui.questId === questId) await load();
   }
 
-  function stepBar(step, number) {
-    const task = [
-      h('span', { class: 'guide-step-type', title: typeName(step.type) }, icon(typeKey(step.type))),
-      h('span', { class: 'guide-step-text' },
-        h('span', { class: 'visually-hidden' }, `Step ${number}: `),
-        step.text,
-        step.optional ? h('span', { class: 'optional' }, 'optional') : null,
-        step.foundInRaid ? h('span', { class: 'optional' }, 'found in raid') : null,
-        step.source === 'screenshot' ? h('span', { class: 'optional' }, 'read from a screenshot') : null,
-        step.source === 'guides' ? h('span', { class: 'optional' }, step.confirmed ? 'from guides' : 'from guides, not confirmed') : null),
-    ];
-    if (readOnly()) return [h('span', { class: 'guide-number' }, number), h('div', { class: 'guide-step-main plain' }, task)];
-    const { done, count, target } = step;
-    const busy = ui.busy.has(step.objectiveId);
-    const counted = target !== null && target !== undefined;
-    return [
-      h('span', { class: 'guide-number' }, number),
-      h('button', {
-        type: 'button', class: 'guide-step-main focus-inset', 'aria-pressed': done, 'aria-disabled': busy ? 'true' : null,
-        dataset: { focus: `step:${step.objectiveId}` },
-        onclick: () => tick(step, !done, counted ? (done ? 0 : target) : null),
-        title: done ? 'Ticked. Press to undo.' : 'Press to tick as done.',
-      },
-      task,
-      h('span', { class: 'tick' }, done ? icon('check') : null, h('span', { class: 'visually-hidden' }, done ? 'done' : 'not done'))),
-      counted
-        ? h('span', { class: 'stepper', role: 'group', 'aria-label': 'How many are done' },
-          h('button', {
-            type: 'button', class: 'step', 'aria-label': 'One less', 'aria-disabled': busy || (count ?? 0) <= 0 ? 'true' : null,
-            dataset: { focus: `step:${step.objectiveId}:minus` },
-            onclick: () => { if ((count ?? 0) > 0) tick(step, false, (count ?? 0) - 1); },
-          }, icon('minus')),
-          h('span', { class: 'count', 'aria-live': 'polite' }, `${count ?? 0} / ${target}`),
-          h('button', {
-            type: 'button', class: 'step', 'aria-label': 'One more', 'aria-disabled': busy || (count ?? 0) >= target ? 'true' : null,
-            dataset: { focus: `step:${step.objectiveId}:plus` },
-            onclick: () => { if ((count ?? 0) < target) tick(step, (count ?? 0) + 1 >= target, (count ?? 0) + 1); },
-          }, icon('plus')))
-        : null,
-    ];
+  function fold(key) {
+    if (!opened.delete(key)) opened.add(key);
+    render();
   }
 
-  // Where the step is: its maps, then what the data does not know about it.
-  function where(step) {
-    const names = step.maps.map(map => map.name).join(' or ');
-    const text = names || (ANYWHERE.has(step.type) && step.source === 'data' ? 'Any map' : '');
-    return [
-      text ? h('p', { class: 'guide-where' }, icon('maps'), h('span', null, text)) : null,
-      !step.spots.length && PLACES.has(step.type) && step.source === 'data'
-        ? h('p', { class: 'hint' }, 'The data does not mark this place.')
-        : null,
-    ];
-  }
+  function createCard(block) {
+    const view = createBlock();
+    const mapBox = h('div', { class: 'qblock-maps' });
+    const info = h('div', { class: 'qblock-info' });
+    const tools = block.steps.map(() => createStepTools(app, { questId: () => ui.questId, drafts }));
+    // in a block of two, what was added says which of the two it belongs to
+    const parts = block.steps.map((step, i) => h('div', { class: 'qpart' },
+      block.steps.length > 1 ? h('span', { class: 'qneed-label' }, i ? 'Hand over' : 'Find') : null,
+      tools[i].el));
+    view.body.append(mapBox, h('div', { class: 'qblock-detail' }, info, parts));
+    const minis = block.steps.map(() => ({ spots: '', mini: null }));
 
-  function needs(step) {
-    const out = [];
-    if (step.bring.length) out.push(line(step.anyItem && step.bring.length > 1 ? 'Bring any of' : 'Bring', some(step.bring, step.anyItem)));
-    // a weapon build says its weapon and parts among the conditions
-    if (step.items?.length && !step.build) {
-      const word = ITEM_WORDS[step.type] ?? 'Item';
-      out.push(line(step.anyItem && step.items.length > 1 ? `${word} any of` : word, some(step.items, step.anyItem)));
-    }
-    const groups = step.keyGroups?.length ? step.keyGroups : step.keys.map(key => [key]);
-    for (const group of groups) out.push(line(group.length > 1 ? 'One of these keys' : 'Key', itemRow(group)));
-    return out;
-  }
-
-  function createCard(step) {
-    const bar = h('div', { class: 'guide-step-bar' });
-    const info = h('div', { class: 'guide-step-info' });
-    const own = readOnly() ? null : createStepTools(app, { questId: () => ui.questId, drafts });
-    const body = h('div', { class: 'guide-step-body' }, h('div', { class: 'guide-step-side' }, info, own?.el));
-    const item = h('li', { class: 'guide-step' }, bar, body);
-    let mini = null;
-    let spots = '';
     return {
-      el: item,
-      update(next, number) {
-        item.classList.toggle('done', next.done);
-        fill(bar, stepBar(next, number));
-        const key = JSON.stringify(next.spots);
-        if (key !== spots) {
-          spots = key;
-          mini?.destroy();
-          mini?.el.remove();
-          mini = next.spots.length ? maps.create(next) : null;
-          if (mini) body.prepend(mini.el);
-          body.classList.toggle('with-map', Boolean(mini));
-        }
-        fill(info, where(next), conditionList(next, next.objectiveId, { opened, exits: exits(next) }), needs(next), tipList(next.tips));
-        own?.update(next);
-        body.hidden = !own && !mini && !info.childElementCount;
+      el: view.el,
+      update(next, number, maps) {
+        const steps = next.steps;
+        const key = `block:${ui.questId}:${next.key}`;
+        const done = steps.every(step => step.done);
+        const closed = done && !opened.has(key) && !tools.some((tool, i) => tool.busy(steps[i].id));
+        const content = blockContent(steps, { opened, exits: steps.flatMap(exits) });
+        view.update({
+          number,
+          done,
+          closed,
+          key,
+          onFold: () => fold(key),
+          made: steps.map((step, i) => stepRow(step, {
+            number,
+            focus: `step:${step.id}`,
+            tick: (nextDone, count) => tick(step, nextDone, count, key),
+            busy: ui.busy.has(step.id),
+            closed,
+            chip: mapWords(step, maps),
+            tags: tagsOf(step, i === 0 && content.fir),
+            marks: closed ? marksOf(step) : [],
+            actions: tools[i].actions,
+            picture: closed ? null : content.pictures.get(step.id),
+            slot: !closed && content.pictures.size > 0,
+          })),
+        });
+
+        let redrawn = false;
+        minis.forEach((entry, i) => {
+          const spots = closed || !steps[i].spots.length ? '' : JSON.stringify([maps.size > 1, steps[i].spots]);
+          if (spots === entry.spots) return;
+          entry.spots = spots;
+          entry.mini?.destroy();
+          entry.mini = spots ? miniMaps.create(steps[i], { named: maps.size > 1 }) : null;
+          redrawn = true;
+        });
+        if (redrawn) fill(mapBox, minis.map(entry => entry.mini?.el));
+
+        const unmarked = steps.some(step => PLACES.has(step.type) && step.source === 'data' && !step.spots.length);
+        fill(info,
+          unmarked ? h('p', { class: 'hint' }, 'The data does not mark this place.') : null,
+          content.lines,
+          keyLines(steps),
+          content.conditions,
+          tipList(unique(steps.flatMap(step => step.tips), tip => tip.text)));
+        tools.forEach((tool, i) => tool?.update(steps[i]));
       },
-      destroy() { mini?.destroy(); },
+      destroy() {
+        for (const entry of minis) entry.mini?.destroy();
+      },
     };
   }
 
   function renderKit(guide) {
     const choices = name => (guide.choices ?? []).filter(choice => choice.list === name);
-    const block = (title, items, list) => (items.length || choices(list).length
-      ? h('section', { class: 'guide-kit-block' }, h('h3', null, title),
-        items.length ? itemRow(items) : null,
-        choices(list).map(choice => line('Any one of', some(choice.items, true))))
-      : null);
+    // a long list is the pictures alone, each with its name on hover: the steps name every one of them
+    const group = (title, items, name) => {
+      const long = items.length > NAMED_AT_ONCE && items.every(item => !(item.count > 1));
+      return items.length || choices(name).length
+        ? h('section', { class: `guide-kit-block${long ? ' pictures' : ''}` },
+          h('h3', null, long ? `${title} (${items.length})` : title),
+          items.length ? itemList(items) : null,
+          choices(name).map(choice => itemLine('Any one of', someItems(choice.items, true))))
+        : null;
+    };
     fill(kit,
-      block('Bring into raid', guide.bring, 'bring'),
-      block('Keys', guide.keys, ''),
-      block('Hand in', guide.handIn, 'handIn'),
-      block('The trader gives you', guide.given ?? [], ''));
+      group('Bring into raid', guide.bring, 'bring'),
+      group('Keys', guide.keys, ''),
+      group('The trader gives you', guide.given ?? [], ''));
+    fill(handIn, group('Hand in', guide.handIn, 'handIn'));
   }
 
   function render() {
@@ -242,7 +245,8 @@ export function createGuideView(app) {
         fill(el, state, footer);
         return;
       }
-      if (list.parentNode !== el) fill(el, borrowed, before, missing, kit, about, whole.el, list, footer);
+      if (footer.parentNode !== bottom) bottom.append(footer);
+      if (layout.parentNode !== el) fill(el, layout);
       const notes = [removedNote(guide.removed, ui.status), borrowedNote(guide.otherMode)].filter(Boolean);
       borrowed.hidden = !notes.length;
       fill(borrowed, notes);
@@ -255,23 +259,23 @@ export function createGuideView(app) {
       fill(missing, guide.missing ? [icon('question'), h('span', null, guide.missing)] : null);
       renderKit(guide);
       fill(about, tipList(guide.tips));
-      whole.el.hidden = readOnly();
-      if (!readOnly()) {
-        whole.update({ objectiveId: null, type: null, done: false, source: 'data', spots: [], note: guide.note, pictures: guide.pictures });
-      }
+      whole.update({ objectiveId: null, type: null, done: false, source: 'data', spots: [], note: guide.note, pictures: guide.pictures });
 
-      const ids = JSON.stringify(guide.steps.map(step => step.objectiveId));
-      if (ids !== order) {
+      const steps = guide.steps.map(step => ({ ...step, id: step.objectiveId }));
+      const blocks = stepBlocks(steps);
+      const maps = questMaps(steps, ui.rowMaps);
+      const signature = JSON.stringify(blocks.map(block => block.key));
+      if (signature !== order) {
         dropCards();
-        order = ids;
-        for (const step of guide.steps) {
-          const card = createCard(step);
-          cards.set(step.objectiveId, card);
+        order = signature;
+        for (const block of blocks) {
+          const card = createCard(block);
+          cards.set(block.key, card);
           list.append(card.el);
         }
       }
-      guide.steps.forEach((step, index) => cards.get(step.objectiveId)?.update(step, index + 1));
-      if (!guide.steps.length) {
+      blocks.forEach((block, index) => cards.get(block.key)?.update(block, index + 1, maps));
+      if (!blocks.length) {
         fill(list, h('li', null, emptyState({ iconName: 'quests', title: 'No steps', text: guide.missing ?? 'Nothing is known about what this quest asks for.' })));
         order = '';
       }
@@ -287,10 +291,11 @@ export function createGuideView(app) {
   return {
     el,
     /** Shows the guide of a quest, loading it when it is another one or no longer current. */
-    show(questId, status = null) {
+    show(questId, status = null, rowMaps = []) {
       el.hidden = false;
-      const changed = status !== ui.status;
+      const changed = status !== ui.status || JSON.stringify(rowMaps) !== JSON.stringify(ui.rowMaps);
       ui.status = status;
+      ui.rowMaps = rowMaps;
       if (questId !== ui.questId) {
         ui.questId = questId;
         ui.guide = null;
@@ -308,6 +313,13 @@ export function createGuideView(app) {
       }
     },
     hide() { el.hidden = true; },
+    /** What the player has opened and folded, to come back to. */
+    opened: () => [...opened],
+    reopen(keys) {
+      opened.clear();
+      for (const key of keys) opened.add(key);
+      if (ui.guide) render();
+    },
     /** The data or the progress has changed. */
     refresh() {
       if (!ui.questId) return;

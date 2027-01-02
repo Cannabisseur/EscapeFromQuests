@@ -24,7 +24,7 @@ const FILTERS = [
 ];
 
 const STATUS_ORDER = { active: 0, available: 1, locked: 2, complete: 3, failed: 4 };
-const ROW_FIELDS = ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'objectivesDone', 'objectivesTotal', 'pinCount', 'removed', 'gameProgress', 'fromGuides', 'likelyNames'];
+const ROW_FIELDS = ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'objectivesDone', 'objectivesTotal', 'pinCount', 'removed', 'eventOver', 'eventEndUnknown', 'oldName', 'gameProgress', 'fromGuides'];
 
 const compareText = (a, b) => String(a).localeCompare(String(b), 'en', { sensitivity: 'base', numeric: true });
 const locationText = row => {
@@ -65,7 +65,7 @@ export function createQuestsScreen(app) {
     details: new Map(), // id -> { data } | { error }
     drafts: new Map(), // id -> name being typed
     busy: new Map(), // id -> Set of controls waiting for the app
-    opened: new Set(), // long lists opened in the quest details
+    opened: new Set(), // long lists and finished blocks opened in the quest details
     asideOpen: false, // the group of quests probably gone from the game
   };
   app.holdsUnsaved(() => [...ui.drafts].some(([id, name]) => {
@@ -234,7 +234,12 @@ export function createQuestsScreen(app) {
 
   const handlersFor = row => ({
     busy: busyFor(row.id),
-    opened: ui.opened,
+    opened: ui.opened, // long lists and finished blocks
+    fold: key => {
+      if (!ui.opened.delete(key)) ui.opened.add(key);
+      renderList();
+    },
+    mapName: map => app.state.mapNames.get(map) ?? map,
     taskScreens: app.state.appState?.readTaskScreens !== false,
     tick: (objective, done, count) => mutate(row.id, objective.id, 'objectives.set', { questId: row.id, objectiveId: objective.id, done, count }),
     setStatus: status => mutate(row.id, 'status', 'quests.override', { id: row.id, status }),
@@ -334,8 +339,10 @@ export function createQuestsScreen(app) {
     const name = questName(row);
     const tags = [
       row.source === 'manual' ? h('span', { class: 'tag' }, icon('edit'), 'set by you') : null,
-      !row.known ? h('span', { class: 'tag' }, icon('question'), row.fromGuides ? 'from guides' : isNamed(row) ? 'named by you' : 'not in tarkov.dev') : null,
-      row.removed && !isSetAside(row) && row.status !== 'complete' ? h('span', { class: 'tag' }, icon('warning'), 'probably removed') : null,
+      !row.known ? h('span', { class: 'tag' }, icon('question'), !row.oldName && isNamed(row) ? 'named by you' : 'not in tarkov.dev') : null,
+      row.fromGuides ? h('span', { class: 'tag' }, icon('list'), 'from guides') : null,
+      (row.removed || row.eventOver || row.eventEndUnknown) && !isSetAside(row) && row.status !== 'complete'
+        ? h('span', { class: 'tag' }, icon('warning'), row.eventOver ? 'event over' : row.eventEndUnknown ? 'event may be over' : 'probably removed') : null,
     ].filter(Boolean);
 
     const tr = h('tr', {
@@ -354,7 +361,7 @@ export function createQuestsScreen(app) {
         type: 'button', class: 'quest-name focus-inset', 'aria-expanded': selected, dataset: { focus: `row:${row.id}` },
       }, name),
       tags.length || !row.known ? h('span', { class: 'tags' }, tags,
-        !row.known && !selected ? h('button', { type: 'button', class: 'btn small name-it', dataset: { focus: `nameit:${row.id}` } }, isNamed(row) ? 'Rename' : 'Name it') : null) : null)),
+        !row.known && !row.oldName && !selected ? h('button', { type: 'button', class: 'btn small name-it', dataset: { focus: `nameit:${row.id}` } }, isNamed(row) ? 'Rename' : 'Name it') : null) : null)),
     h('td', { class: 'c-location', title: row.maps.map(m => m.name).join(', ') || null }, locationText(row)),
     h('td', { class: 'c-status' }, h('span', { class: `status ${row.status}` }, icon(STATUS_ICON[row.status] ?? 'info'), STATUS_WORD[row.status] ?? row.status)),
     h('td', { class: 'c-progress' }, progressCell(row)));
@@ -413,7 +420,9 @@ export function createQuestsScreen(app) {
     change();
     scroller.scrollTop = top;
     if (!key) return;
-    const target = el.querySelector(`[data-focus="${CSS.escape(key)}"]`);
+    const find = name => el.querySelector(`[data-focus="${CSS.escape(name)}"]`);
+    // a counter gone with its block folding hands the keyboard to the row's tick
+    const target = find(key) ?? find(key.replace(/:(minus|plus)$/, ''));
     if (target && target !== document.activeElement) {
       target.focus({ preventScroll: true });
       if (selection) target.setSelectionRange(selection[0], selection[1]);
@@ -456,7 +465,7 @@ export function createQuestsScreen(app) {
       // A quest that is open stays listed even when a change moves it out of the filters.
       const matching = listed.filter(r => r.id === ui.expanded || (inFilter(r) && inSearch(r)));
       const hiddenMatches = ui.search.trim() ? listed.filter(r => inSearch(r) && !inFilter(r) && r.id !== ui.expanded).length : 0;
-      // those probably gone stand apart at the end, whatever the ticked states
+      // past events and removed quests stand apart at the end, whatever the ticked states
       const aside = rows.filter(r => isSetAside(r) && (r.id === ui.expanded || inSearch(r)));
       fill(hiddenNote, hiddenMatches
         ? [`${plural(hiddenMatches, 'more match', 'more matches')} hidden by the filters.`, h('button', { type: 'button', class: 'link', dataset: { focus: 'show-hidden' }, onclick: showAll }, 'Show all')]
@@ -571,6 +580,42 @@ export function createQuestsScreen(app) {
     });
   }
 
+  /* ---- back and forward --------------------------------------------------------------------- */
+
+  const place = () => {
+    if (ui.tab !== 'side') return `Quests: ${TABS.find(t => t.id === ui.tab).label}`;
+    const row = ui.expanded && ui.rows?.find(r => r.id === ui.expanded);
+    return row ? `Quests: ${questName(row)}` : 'Quests';
+  };
+
+  // Whether the route asks for nothing but what is on show: then going there is no step.
+  function isAt(route) {
+    const quest = route.params.get('quest');
+    const tab = route.params.get('tab');
+    if (route.params.get('start')) return false;
+    if (quest) return ui.tab === 'side' && ui.expanded === quest;
+    return !tab || tab === ui.tab;
+  }
+
+  const snapshot = () => ({
+    tab: ui.tab, search: ui.search, filters: { ...ui.filters }, sort: { ...ui.sort }, expanded: ui.expanded,
+    opened: [...ui.opened], asideOpen: ui.asideOpen, story: tabScreens.story.snapshot(),
+  });
+
+  function restore(state) {
+    Object.assign(ui, {
+      tab: state.tab, search: state.search, filters: { ...state.filters }, sort: { ...state.sort },
+      expanded: state.expanded, opened: new Set(state.opened), asideOpen: state.asideOpen, reveal: null, settle: null,
+    });
+    search.value = ui.search;
+    fill(laterPanel, tabScreens[ui.tab]?.el);
+    if (ui.tab === 'story') tabScreens.story.restore(state.story);
+    else tabScreens[ui.tab]?.show();
+    renderList();
+    if (!ui.loaded) load();
+    else if (ui.expanded) loadDetail(ui.expanded);
+  }
+
   app.on('quests', () => { if (ui.loaded) load({ quiet: true }); });
   app.on('suggestions', () => { if (ui.loaded) renderList(); });
   app.on('state', ({ state, previous }) => {
@@ -584,6 +629,11 @@ export function createQuestsScreen(app) {
 
   return {
     el,
+    place,
+    isAt,
+    snapshot,
+    restore,
+    scrollers: () => ({ list: scroller, later: laterPanel, ...tabScreens.story.scrollers() }),
     show(route) {
       const tab = route.params.get('tab');
       if (TABS.some(t => t.id === tab)) selectTab(tab, route);

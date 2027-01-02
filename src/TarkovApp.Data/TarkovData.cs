@@ -16,7 +16,11 @@ public sealed record PayloadFiles(
     string? Traders = null,
     string? TradersEn = null,
     string? Hideout = null,
-    string? HideoutEn = null);
+    string? HideoutEn = null)
+{
+    /// <summary>Whether the quests of added-quests.json that the files lack are added, as the app does.</summary>
+    public bool AddedQuests { get; init; }
+}
 
 /// <summary>One game mode's data, ready to query.</summary>
 public sealed class TarkovData
@@ -52,9 +56,14 @@ public sealed class TarkovData
     /// <summary>A trader by id, or null. Also for traders that are not the giver of any quest.</summary>
     public Trader? FindTrader(string? id) => id is null ? null : _traders.GetValueOrDefault(id);
 
-    internal static TarkovData Build(GameMode mode, DateTimeOffset? updated, RawData raw)
+    internal static TarkovData Build(GameMode mode, DateTimeOffset? updated, RawData raw, bool addedQuests)
     {
         Corrections.Apply(Corrections.Known, mode, raw); // mistakes of the data checked by hand
+        if (addedQuests)
+        {
+            raw = AddedQuests.Apply(raw); // in the game, not yet in the data
+        }
+
         var items = ItemCatalog.Build(raw);
         var maps = MapCatalog.Build(raw, items);
         var traders = QuestBuilder.Traders(raw);
@@ -94,6 +103,6 @@ public sealed class TarkovData
             await Optional(files.TradersEn, PayloadParsers.Translations).ConfigureAwait(false),
             await Optional(files.Hideout, PayloadParsers.Envelope<Dictionary<string, HideoutDto>>).ConfigureAwait(false),
             await Optional(files.HideoutEn, PayloadParsers.Translations).ConfigureAwait(false));
-        return Build(mode, File.GetLastWriteTimeUtc(files.Tasks), raw);
+        return Build(mode, File.GetLastWriteTimeUtc(files.Tasks), raw, files.AddedQuests);
     }
 }

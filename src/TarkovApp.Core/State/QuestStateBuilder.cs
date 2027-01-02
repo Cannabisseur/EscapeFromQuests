@@ -20,10 +20,6 @@ public enum QuestStatus
 
     [JsonStringEnumMemberName("locked")]
     Locked,
-
-    /// <summary>A quest from player guides that is not in the logs yet; no quest of the logs ever has it.</summary>
-    [JsonStringEnumMemberName("notSeen")]
-    NotSeen,
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<QuestSource>))]
@@ -76,6 +72,9 @@ public sealed record QuestLog(
 
 public static class QuestStateBuilder
 {
+    // Repeatable tasks whose messages were read before their form was known, and so are kept as a quest's.
+    private static readonly HashSet<string> ReadAsQuests = new(StringComparer.Ordinal) { "68fa00bda5ef093c440fb0ba" };
+
     /// <summary>
     /// Rules: the latest message of a quest wins. A character creation hides everything before it,
     /// manual changes included. A manual status holds until a log message newer than the change
@@ -108,7 +107,7 @@ public static class QuestStateBuilder
             .ThenBy(q => q.Time);
         foreach (var message in messages)
         {
-            if (message.Repeatable)
+            if (message.Repeatable || ReadAsQuests.Contains(message.QuestId))
             {
                 if (message.Kind == QuestMessageKind.Finished)
                 {

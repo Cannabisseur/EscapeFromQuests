@@ -47,20 +47,9 @@ public sealed partial class CompanionApp
             return [];
         }
 
-        var found = data.Quests.All
+        return data.Quests.All
             .Where(q => string.Equals(WikiPolicy.PageTitle(q.WikiUrl), title, StringComparison.OrdinalIgnoreCase))
             .Select(q => q.Id)
             .ToList();
-
-        // a quest from the guides has a page of its name or of one of its other names
-        if (found.Count == 0 && ExtraQuests.Book.Quests.FirstOrDefault(q => q.IsCalled(title)) is { } extra)
-        {
-            lock (_state)
-            {
-                found.Add(View(data).ShownAs(extra));
-            }
-        }
-
-        return found;
     }
 }

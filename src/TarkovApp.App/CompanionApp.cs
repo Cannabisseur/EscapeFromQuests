@@ -113,7 +113,6 @@ public sealed partial class CompanionApp : IAsyncDisposable
                 "settings.pickFolder" => await PickFolderAsync(request, token).ConfigureAwait(false),
                 "quests.list" => (await ViewAsync(token).ConfigureAwait(false)).Rows(),
                 "quests.get" => await DetailAsync(request.Text("id"), token).ConfigureAwait(false),
-                "quests.notSeen" => (await ViewAsync(token).ConfigureAwait(false)).NotSeen(),
                 "quests.override" => await OverrideAsync(request, token).ConfigureAwait(false),
                 "objectives.set" => await TickAsync(request, token).ConfigureAwait(false),
                 "quests.name" => await NameAsync(request, token).ConfigureAwait(false),
@@ -299,7 +298,7 @@ public sealed partial class CompanionApp : IAsyncDisposable
     }
 
     private async Task<QuestDetail> DetailAsync(string id, CancellationToken cancellationToken) =>
-        (await ViewAsync(cancellationToken).ConfigureAwait(false)).DetailToRead(id)
+        (await ViewAsync(cancellationToken).ConfigureAwait(false)).Detail(id)
         ?? throw new ContractException("There is no such quest.");
 
     private async Task<MapDetail> MapAsync(string map, CancellationToken cancellationToken) =>
@@ -351,9 +350,11 @@ public sealed partial class CompanionApp : IAsyncDisposable
         var count = request.NumberOrNull("count");
 
         var data = await DataAsync(cancellationToken).ConfigureAwait(false);
-        if (data.Quests.Find(questId) is not { } quest)
+        // a step read from a screenshot, of a quest without steps of the data's own
+        if (data.Quests.Find(questId) is not { } quest
+            || (quest.FromGuides && quest.Objectives.All(o => o.Id != objectiveId)))
         {
-            return TickRead(data, questId, objectiveId, done); // a step read from a screenshot
+            return TickRead(data, questId, objectiveId, done);
         }
 
         var objective = quest.Objectives.FirstOrDefault(o => o.Id == objectiveId)
@@ -394,9 +395,14 @@ public sealed partial class CompanionApp : IAsyncDisposable
         QuestRow row;
         lock (_state)
         {
-            if (data.Quests.Find(id) is not null)
+            if (data.Quests.Find(id) is { FromGuides: false })
             {
                 throw new ContractException("tarkov.dev names this quest.");
+            }
+
+            if (data.Quests.Find(id) is not null || OldQuests.Known.ContainsKey(id))
+            {
+                throw new ContractException("The app already has this quest's name.");
             }
 
             if (View(data).Find(id) is null)
@@ -445,22 +451,57 @@ public sealed partial class CompanionApp : IAsyncDisposable
     }
 
     /// <summary>
-    /// The quests as the logs and the player's own changes have them, and those probably gone from the game
-    /// that a screenshot shows as open.
+    /// The quests as the logs and the player's own changes have them: those probably gone from the game that a
+    /// screenshot shows as open, and no past event's quest active by an old message.
     /// </summary>
-    private QuestLog LogFor(TarkovData data) => ScreenProgress.Revive(
-        QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual),
-        _screenReads,
-        id => data.Quests.Find(id) is { Removed: true });
+    private QuestLog LogFor(TarkovData data)
+    {
+        var log = ScreenProgress.Revive(
+            QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual),
+            _screenReads,
+            (id, at) => data.Quests.Find(id) is { Removed: true } || at >= OverAsOf(data, id));
+        return ScreenProgress.Close(log, _screenReads, id => OverAsOf(data, id), Names(data, log));
+    }
+
+    // Since when the app takes a quest's event to be over: by the quest, or else by the list of old names.
+    private static DateTimeOffset? OverAsOf(TarkovData data, string id) =>
+        data.Quests.Find(id) is { } quest ? quest.EventOverAsOf
+        : OldQuests.Known.GetValueOrDefault(id) is { Event: true } ? OldQuests.Checked
+        : null;
+
+    // probably gone from the game or of a past event, by the data or by the list of old names
+    private static bool SetAside(TarkovData data, string id) =>
+        data.Quests.Find(id) is { } quest ? quest.SetAside : OldQuests.Known.ContainsKey(id);
+
+    // The names the player gave, the old quests' names for those of the log that the data does not know, and the
+    // added quests' own: a screenshot read before the app knew them has the name alone.
+    private IReadOnlyDictionary<string, string> Names(TarkovData data, QuestLog log)
+    {
+        var names = new Dictionary<string, string>(_names, StringComparer.Ordinal);
+        foreach (var id in log.Quests.Keys)
+        {
+            if (data.Quests.Find(id) is { } quest)
+            {
+                if (quest.FromGuides)
+                {
+                    names[id] = quest.Name;
+                }
+            }
+            else if (OldQuests.Known.TryGetValue(id, out var old))
+            {
+                names[id] = old.Name;
+            }
+        }
+
+        return names;
+    }
 
     private QuestView View(TarkovData data)
     {
         var log = LogFor(data);
-        var extras = ExtraJoin.From(data, log, _names);
-        return new QuestView(
-            data, log, extras.Names, ScreenProgress.From(_screenReads, log, extras.Names), DismissedIn(log, data.Mode.ApiName()))
+        var names = Names(data, log);
+        return new QuestView(data, log, names, ScreenProgress.From(_screenReads, log, names), DismissedIn(log, data.Mode.ApiName()))
         {
-            Extras = extras,
             Saved = Spots,
             Notes = Notes,
             Pictures = Pictures,
@@ -684,7 +725,9 @@ public sealed partial class CompanionApp : IAsyncDisposable
             {
                 // quests of the logs that the mode's own list does not have, also those borrowed for it already
                 _data.Borrow(
-                    data.Mode, [.. log.Quests.Keys.Where(id => data.Quests.Find(id) is not { OtherMode: null })], Now);
+                    data.Mode,
+                    [.. log.Quests.Keys.Where(id => data.Quests.Find(id) is not { OtherMode: null, FromGuides: false })],
+                    Now);
             }
 
             if (state.Raid != _sentRaid)

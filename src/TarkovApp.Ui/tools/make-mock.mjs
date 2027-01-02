@@ -178,6 +178,54 @@ for (const id of removedIds) {
   state.set(id, { status, source, since: status === 'locked' ? null : daysAgo(20, 40) });
 }
 
+// Quests the data lacks, as the app adds them (added-quests.json). Their states are set here and not drawn at
+// random, so the invented ones above stay as they are; those of a past event stay closed.
+const addedBook = JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.Data', 'added-quests.json'), 'utf8'));
+const wikiPage = name => `https://escapefromtarkov.fandom.com/wiki/${encodeURIComponent(name.replaceAll(' ', '_'))}`;
+const fromGuides = new Set();
+const eventOver = new Set();
+const eventEndUnknown = new Set();
+for (const [key, text] of Object.entries(addedBook.words)) tasksEn[key] ??= text;
+for (const [id, name] of Object.entries(addedBook.questItems)) {
+  tasksFile.questItems[id] ??= { id, name: `${id} Name`, shortName: `${id} ShortName`, iconLink: null };
+  tasksEn[`${id} Name`] ??= name;
+  tasksEn[`${id} ShortName`] ??= name;
+}
+for (const quest of addedBook.quests.filter(q => !tasksFile.tasks[q.id])) {
+  tasksEn[`${quest.id} name`] = quest.name;
+  const task = {
+    ...quest,
+    name: `${quest.id} name`,
+    factionName: 'Any',
+    map: quest.map ?? null,
+    wikiLink: wikiPage(quest.name),
+    minPlayerLevel: quest.minPlayerLevel ?? 0,
+    taskRequirements: quest.taskRequirements ?? [],
+    traderRequirements: quest.traderRequirements ?? [],
+    otherRequirements: quest.otherRequirements ?? [],
+    failConditions: quest.failConditions ?? [],
+    startRewards: { items: [], ...quest.startRewards },
+    finishRewards: { items: [], traderStanding: [], skillLevelReward: [], offerUnlock: [], ...quest.finishRewards },
+    objectives: quest.objectives.map(objective => {
+      tasksEn[objective.id] = objective.description;
+      return { ...objective, description: objective.id };
+    }),
+  };
+  tasks.push(task);
+  taskById.set(task.id, task);
+  fromGuides.add(task.id);
+  if (quest.event) (quest.event.endUnknown ? eventEndUnknown : eventOver).add(task.id);
+}
+const SHOWN_ADDED = { '6afff81825e7cd0e1237ebb5': 'complete', '6afff81825e7cd0e1237ebbb': 'active', '6a764077161e4b45b101566e': 'active', '6a763c7bd31fb1191903fc15': 'active' };
+for (const id of fromGuides) {
+  const { taskRequirements } = taskById.get(id);
+  for (const requirement of taskRequirements) followers.set(requirement.task, [...(followers.get(requirement.task) ?? []), id]);
+  const met = taskRequirements.every(r => satisfies(state.get(r.task)?.status ?? 'locked', r.status));
+  const status = SHOWN_ADDED[id] ?? (met && !eventOver.has(id) && !eventEndUnknown.has(id) ? 'available' : 'locked');
+  const open = status === 'locked' || status === 'available';
+  state.set(id, { status, source: open ? 'none' : 'log', since: open ? null : iso(NOW - 3 * 86400_000) });
+}
+
 // ---- objectives -------------------------------------------------------------------------------
 const bossNames = new Set(Object.keys(mapsData.mobs ?? {}).filter(k => /^boss/i.test(k)));
 // The app's own rule (QuestBuilder.TypeOf), so that the mock shows the icons the app will.
@@ -661,10 +709,12 @@ for (const task of tasks) {
     source: current.source,
     since: current.since,
     removed: removedIds.has(task.id),
+    eventOver: eventOver.has(task.id),
+    eventEndUnknown: eventEndUnknown.has(task.id),
+    oldName: false,
     gameProgress: current.status === 'active' ? gameProgress.get(task.id) ?? null : null,
-    fromGuides: false,
-    likelyNames: [],
-  }, ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'removed', 'gameProgress', 'fromGuides', 'likelyNames'], 'QuestRow'));
+    fromGuides: fromGuides.has(task.id),
+  }, ['id', 'name', 'known', 'group', 'trader', 'type', 'loyaltyLevel', 'minLevel', 'maps', 'status', 'source', 'since', 'removed', 'eventOver', 'eventEndUnknown', 'oldName', 'gameProgress', 'fromGuides'], 'QuestRow'));
 
   const requirements = [];
   for (const requirement of task.taskRequirements) {
@@ -736,14 +786,11 @@ if (borrowed) details[borrowed.id].otherMode = 'pvp-season';
 
 // Quests tarkov.dev does not know: only the trader and the date are in the logs.
 const unknownTraders = ['54cb50c76803fa8b248b4571', '54cb57776803fa99248b456e', '58330581ace78e27b8b10cee', '5c0647fdd443bc2504c2d371', '5a7c2eca46aef81a7ca2145d'];
-// the app's own list of quests the data lacks: one of them is shown by its id, one waits for its name
-const extraQuests = JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.App', 'Guides', 'extra-quests.json'), 'utf8')).quests;
-const jaeger = '5c0647fdd443bc2504c2d371';
 const unknownRow = (id, traderId, more = {}) => {
   rows.push({
     id, name: '', known: false, group: 'side', trader: trader(traderId), type: 'other',
     loyaltyLevel: null, minLevel: null, maps: [], status: 'active', source: 'log', since: daysAgo(0, 25), removed: false,
-    gameProgress: null, fromGuides: false, likelyNames: [], ...more,
+    eventOver: false, eventEndUnknown: false, oldName: false, gameProgress: null, fromGuides: false, ...more,
   });
   details[id] = { description: null, imageUrl: null, wikiUrl: null, objectives: [], requirements: [], requiredKeys: [], startItems: [], rewards: [], unlocks: [], fails: [], closes: [], unlock: [], restartable: false, otherMode: null };
 };
@@ -751,18 +798,15 @@ for (let i = 0; i < 8; i += 1) {
   unknownRow(`6b00000000000000000000${String(i + 1).padStart(2, '0')}`, pick(unknownTraders),
     i === 0 ? { gameProgress: { percent: 50, seenAt: iso(NOW - 3_600_000) } } : {});
 }
-const mapRef = map => ({ map, name: displayName.get(map) ?? map });
-const byId = extraQuests.find(q => q.id === '6afff81825e7cd0e1237ebb5');
-unknownRow(byId.id, jaeger, {
-  name: byId.name, fromGuides: true, maps: [...new Set(byId.steps.flatMap(s => s.maps ?? []))].map(mapRef),
-});
-unknownRow('6b0000000000000000000099', jaeger, {
-  likelyNames: extraQuests.filter(q => q.after.includes('trails')).map(q => q.name),
-});
+// names only (old-quests.json): a past event's quest the logs started, and one gone from the game and still open
+const oldBook = JSON.parse(readFileSync(path.join(here, '..', '..', 'TarkovApp.Data', 'old-quests.json'), 'utf8')).quests;
+const oldRow = (id, more) => unknownRow(id, oldBook[id].trader, { name: oldBook[id].name, oldName: true, ...more });
+oldRow('6aba40a15ef26da1360746b8', { status: 'locked', eventOver: true });
+oldRow('5dc53acb86f77469c740c893', { removed: true });
 
 write('quests.json', { rows });
 write('story.json', storyMock());
-const wanted = tasks.filter(t => !removedIds.has(t.id) || state.get(t.id).status === 'active');
+const wanted = tasks.filter(t => (!removedIds.has(t.id) && !eventOver.has(t.id) && !eventEndUnknown.has(t.id)) || state.get(t.id).status === 'active');
 write('items.json', buildItemsMock({ dataDir, tasks: wanted, state, item, tr, faction: FACTION }));
 write('quest-details.json', details);
 // the app's own tips, from every file of the folder, so the browser shows what the app shows;
@@ -772,12 +816,6 @@ write('tips.json', {
   tips: readdirSync(tipFolder).filter(name => name.endsWith('.json')).sort()
     .flatMap(name => JSON.parse(readFileSync(path.join(tipFolder, name), 'utf8')).tips ?? [])
     .filter(tip => details[tip.quest]),
-});
-write('extra.json', {
-  quests: extraQuests.map(q => ({
-    key: q.key, name: q.name, aliases: q.aliases ?? [], trader: q.trader, id: q.id ?? null, note: q.note ?? null,
-    after: q.after, rewards: q.rewards ?? null, confirmed: q.confirmed, steps: q.steps.map(s => ({ id: s.id, text: s.text, confirmed: s.confirmed, maps: (s.maps ?? []).map(mapRef) })),
-  })),
 });
 write('app.json', {
   appState: exactKeys({

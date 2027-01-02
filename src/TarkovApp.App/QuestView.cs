@@ -115,8 +115,8 @@ internal sealed partial class QuestView
         if (_data.Quests.Find(id) is not { } quest)
         {
             return Find(id) is { } unknown
-                // the data gives no address; a quest the guides name has a page of that name
-                ? new QuestDetail(unknown) { WikiUrl = Extras.For(id) is { } named ? WikiPolicy.PageOf(named.Name) : null }
+                // the data gives no address; an old quest had a page of its name
+                ? new QuestDetail(unknown) { WikiUrl = unknown.OldName ? WikiPolicy.PageOf(unknown.Name) : null }
                 : null;
         }
 
@@ -129,7 +129,8 @@ internal sealed partial class QuestView
             Description = quest.Description,
             ImageUrl = quest.ImageUrl,
             WikiUrl = quest.WikiUrl,
-            Objectives = [.. quest.Objectives.Select(o => State(quest, row.Status, o, pins.GetValueOrDefault(o.Id)))],
+            // in the order of the guide's steps, so that both number them alike
+            Objectives = [.. GuideBuilder.Ordered(quest, _data.Maps).Select(o => State(quest, row.Status, o, pins.GetValueOrDefault(o.Id)))],
             Requirements = Requirements(quest),
             RequiredKeys = quest.RequiredKeys,
             StartItems = quest.StartItems,
@@ -173,7 +174,7 @@ internal sealed partial class QuestView
 
                 queue.Enqueue((earlier, next.Proof, next.ProofQuest, false));
                 var known = _log.Quests.GetValueOrDefault(earlier.Id);
-                if (earlier.Removed
+                if (earlier.SetAside
                     || known is { Source: QuestSource.Manual } or { Status: QuestStatus.Complete or QuestStatus.Failed })
                 {
                     continue;
@@ -211,7 +212,7 @@ internal sealed partial class QuestView
                 ? QuestStatus.Available
                 : QuestStatus.Locked);
         // a quest that is probably gone from the game is never offered, not even when set by hand
-        if (quest.Removed && status == QuestStatus.Available)
+        if (quest.SetAside && status == QuestStatus.Available)
         {
             status = QuestStatus.Locked;
         }
@@ -235,23 +236,26 @@ internal sealed partial class QuestView
             ObjectivesTotal = main.Count,
             PinCount = status == QuestStatus.Active ? _data.Pins.PinCount(quest.Id, _done) + OnMap(quest: quest.Id).Count() : 0,
             Removed = quest.Removed,
+            EventOver = quest.EventOver && !Running(state),
+            EventEndUnknown = quest.EventEndUnknown,
+            FromGuides = quest.FromGuides,
             GameProgress = Seen(quest.Id, status),
         };
     }
 
     private QuestRow Unknown(QuestState state)
     {
-        var name = _names.GetValueOrDefault(state.QuestId);
-        var extra = Extras.For(state.QuestId);
+        var old = OldQuests.Known.GetValueOrDefault(state.QuestId);
+        var trader = state.TraderId ?? old?.Trader;
         return new QuestRow
         {
             Id = state.QuestId,
-            Name = name ?? UnknownName,
+            Name = _names.GetValueOrDefault(state.QuestId) ?? old?.Name ?? UnknownName,
             Known = false,
-            FromGuides = extra is not null,
-            LikelyNames = Extras.Likely(state.QuestId),
-            Maps = extra is null ? [] : MapsOf(extra),
-            Trader = _data.FindTrader(state.TraderId) ?? new Trader(state.TraderId ?? "", "Unknown trader", null),
+            OldName = old is not null,
+            Removed = old is { Event: false },
+            EventOver = old is { Event: true } && !Running(state),
+            Trader = _data.FindTrader(trader) ?? new Trader(trader ?? "", "Unknown trader", null),
             Status = state.Status,
             Source = state.Source,
             Since = state.Since,
@@ -259,11 +263,10 @@ internal sealed partial class QuestView
         };
     }
 
-    private IReadOnlyList<MapRef> MapsOf(ExtraQuests.Quest extra) =>
-        [.. extra.Steps.SelectMany(step => step.Maps).Distinct().Select(MapOf)];
-
-    // a map of an extra quest, by the name the data gives it
-    private MapRef MapOf(string map) => new(map, _data.Maps.Find(map)?.Name ?? map);
+    // A quest of a past event the game still runs for this player: ScreenProgress.Close leaves only those active
+    // that no message or screenshot older than the event's end speaks of.
+    private static bool Running(QuestState? state) =>
+        state is { Status: QuestStatus.Active, Source: not QuestSource.Manual };
 
     private bool IsDone(string questId, QuestStatus status, Objective objective) =>
         _ticks.TryGetValue((questId, objective.Id), out var tick)

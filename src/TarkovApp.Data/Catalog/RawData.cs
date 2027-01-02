@@ -18,4 +18,7 @@ internal sealed record RawData(
 {
     /// <summary>The quests taken from another mode's list, and which, by quest id.</summary>
     public IReadOnlyDictionary<string, string> Borrowed { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>The quests of added-quests.json put into the tasks, by quest id.</summary>
+    public IReadOnlyDictionary<string, AddedQuest> Added { get; init; } = new Dictionary<string, AddedQuest>();
 }

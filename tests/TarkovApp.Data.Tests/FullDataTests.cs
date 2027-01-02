@@ -305,7 +305,7 @@ public sealed partial class FullDataTests
         server.Serve(
             "https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json",
             File.ReadAllText(Full("mapcfg.json")), "W/\"mapcfg\"");
-        var client = server.Client(folder.Path, new TarkovDataOptions());
+        var client = server.Client(folder.Path, new TarkovDataOptions { AddedQuests = false });
 
         var report = await client.RefreshAsync(GameMode.Pve);
 

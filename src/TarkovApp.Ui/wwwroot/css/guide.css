@@ -1,5 +1,5 @@
-/* The app's own quest guide, the GUIDE tab of the wiki screen: what to get together, then the steps
-   as numbered cards, each with a small map of its spot. */
+/* The app's own quest guide, the GUIDE tab of the wiki screen: the steps (steps.css), and what to get
+   together and what follows beside them on a wide window, above and below them on a narrow one. */
 
 .wiki-tabs {
   padding: 0 0.7rem;
@@ -13,6 +13,7 @@
 }
 
 .wiki-guide {
+  container-type: inline-size;
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -20,8 +21,95 @@
   background: #0b0b0b;
 }
 
-.wiki-guide > * + * {
-  margin-top: 0.7rem;
+.guide-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 56rem;
+}
+
+.guide-from {
+  grid-area: note;
+}
+
+.guide-top,
+.guide-main,
+.guide-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* nothing to say before the steps: they start at the top */
+.guide-top:not(:has(> :not([hidden], :empty))) {
+  display: none;
+}
+
+.guide-top {
+  grid-area: top;
+}
+
+.guide-top:not(:has(> :not([hidden]):not(:empty))) {
+  display: none;
+}
+
+.guide-main {
+  grid-area: main;
+}
+
+.guide-bottom {
+  grid-area: bottom;
+}
+
+.guide-steps-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.guide-steps-head h3 {
+  color: var(--gold);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* the quest's own note and picture, above those of the steps */
+.guide-steps-head {
+  padding-right: 0.3rem;
+}
+
+.guide-main > .guide-tools:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+@container (min-width: 68rem) {
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 56rem) minmax(18rem, 28rem);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'note note' 'main top' 'main bottom';
+    column-gap: 1.2rem;
+    row-gap: 0;
+    max-width: none;
+  }
+
+  .guide-from,
+  .guide-top {
+    margin-bottom: 0.7rem;
+  }
+
+  .guide-bottom .guide-footer .wiki-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  /* one block under another, all as wide as the panel */
+  .guide-top .guide-kit,
+  .guide-bottom .guide-kit {
+    flex-direction: column;
+  }
 }
 
 .guide-missing {
@@ -94,137 +182,7 @@
   max-height: calc(2.6rem - 4px);
 }
 
-/* ---- the steps ----------------------------------------------------------------------------- */
-
-.guide-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(38rem, 100%), 1fr));
-  align-items: start;
-  gap: 0.6rem;
-}
-
-.guide-step {
-  min-width: 0;
-  background: #121211;
-  border: 1px solid var(--line);
-}
-
-.guide-step-bar {
-  display: flex;
-  align-items: stretch;
-  min-height: 3rem;
-  background: var(--objective);
-}
-
-.guide-step.done .guide-step-bar {
-  background: var(--objective-done);
-}
-
-.guide-number {
-  display: grid;
-  flex: none;
-  place-content: center;
-  min-width: 2.6rem;
-  padding: 0 0.4rem;
-  background: linear-gradient(180deg, #d3d5d6, var(--tab-active) 55%, #8f9495);
-  color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.guide-step.done .guide-number {
-  background: #2d3b43;
-  color: var(--text-body);
-}
-
-.guide-step-main {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-  padding: 0.4rem 0.7rem;
-  color: #d2d9dc;
-  font-size: 1.1rem;
-  font-weight: 500;
-  text-align: left;
-}
-
-.guide-step-main:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-/* a step that cannot be ticked, which is not a button */
-.guide-step-main.plain:hover {
-  background: none;
-}
-
-.guide-step-type .icon {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-
-.guide-step-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.guide-step.done .tick::before {
-  content: none;
-}
-
-.guide-step:not(.done) .tick::before {
-  content: '';
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 2px solid #7a7d76;
-}
-
-.guide-step-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.7rem;
-  padding: 0.55rem 0.6rem;
-}
-
-.guide-step-body.with-map {
-  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr);
-}
-
-.guide-step-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  min-width: 0;
-}
-
-.guide-step-info:empty {
-  display: none;
-}
-
-.guide-where {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--text-body);
-}
-
-.guide-step-info .hint {
-  color: var(--text-dim);
-}
-
-.guide-need {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.55rem;
-}
-
-.guide-label {
-  color: var(--text-dim);
-}
+/* ---- what is said about a step -------------------------------------------------------------- */
 
 .guide-tips {
   display: flex;
@@ -236,6 +194,10 @@
   display: flex;
   gap: 0.45rem;
   color: #e9dfb0;
+}
+
+.guide-about:empty + .guide-steps-head {
+  margin-top: 0;
 }
 
 .guide-tips .icon {
@@ -261,7 +223,7 @@
 .guide-map-frame {
   position: relative;
   isolation: isolate;
-  height: 11.5rem;
+  height: 10rem;
   overflow: hidden;
   background: #050505;
   border: 1px solid #45463e;
@@ -342,14 +304,7 @@
   --pin: #54c1ff;
 }
 
-/* ---- a step's own spots --------------------------------------------------------------------- */
-
-.guide-step-side {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  min-width: 0;
-}
+/* ---- what the player keeps on a step -------------------------------------------------------- */
 
 .guide-tools,
 .guide-panel {
@@ -368,6 +323,27 @@
 
 .guide-panel {
   width: 100%;
+}
+
+.guide-tools {
+  align-self: stretch;
+}
+
+/* removing what was added stays out of the way */
+.guide-saved .btn.small,
+.guide-pictures .btn.small {
+  min-height: 1.7rem;
+  padding: 0.05em 0.4em;
+  background: none;
+  border-color: transparent;
+  color: var(--text-dim);
+}
+
+.guide-saved .btn.small:hover:not(:disabled),
+.guide-pictures .btn.small:hover:not(:disabled) {
+  background: #22231f;
+  border-color: #54534b;
+  color: var(--text);
 }
 
 .guide-tool-row {
@@ -505,19 +481,22 @@
 
 /* ---- what follows the steps ---------------------------------------------------------------- */
 
-.guide-footer {
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--line-soft);
-}
-
 .guide-footer .wiki-columns {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0.6rem;
 }
 
-@media (max-width: 1500px) {
-  .guide-step-body.with-map {
-    grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
-  }
+.guide-footer .wiki-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.guide-footer .wiki-block {
+  margin: 0;
+  padding: 0.35rem 0.6rem 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
 }
 
 /* ---- what makes a step count (the guide, and the objectives of the quest details) ------------ */
@@ -597,14 +576,6 @@
 
 .condition-specs dt {
   color: var(--text-dim);
-}
-
-/* in the quest details the objective's parts are a centred column */
-.objective > .conditions {
-  margin: 0;
-  padding-block: 0.35rem;
-  padding-right: 0.6rem;
-  background: #0d0e0e;
 }
 
 /* ---- before you start (the guide, and the quest details) ------------------------------------ */

@@ -75,9 +75,10 @@ internal sealed class FakeServer : HttpMessageHandler
     public TarkovDataClient Client(string folder, TarkovDataOptions? options = null) =>
         new(folder, new HttpClient(this), options ?? Options);
 
-    /// <summary>The fixtures are far smaller than real payloads.</summary>
+    /// <summary>The fixtures are far smaller than real payloads, and hold none of the added quests.</summary>
     public static TarkovDataOptions Options => new()
     {
+        AddedQuests = false,
         MinimumCounts = new[] { "tasks", "tasks_en", "maps", "maps_en", "items", "items_en", "traders", "traders_en", "hideout", "hideout_en", "mapcfg" }
             .ToDictionary(name => name, _ => 1),
     };

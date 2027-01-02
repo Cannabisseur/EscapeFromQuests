@@ -1,0 +1,812 @@
+{
+  "gameVersion": "1.4.0.1",
+  "checked": "2027-01-02",
+  "note": "Quests the game has and json.tarkov.dev does not list: the line of End of the Line (patch 1.4), the Lighthouse line of patch 1.1.5 and what came with it, and the quests of the events in The Lab. A quest is added only while the downloaded data lacks its id, so it gives way by itself.",
+  "rules": "Every text is our own. Ids, counts, items, rewards and order of the End of the Line and Lab quests are those of the game's quest list as fan-run server projects hold it (github.com/SP-Tushonka/SeasonBackport and server-csharp, github.com/danauraborealis/Scourge); only such facts were taken, no texts or files. The Lighthouse line is from the guides listed. A step id starting with efq- is ours, where no source gives the game's. confirmed is false where the text rests on one source for a place. Places with a radius are approximate: each is the nearest fitting quest spot, exit or place name in tarkov.dev's own map data. event: an event quest whose event is over.",
+  "sources": {
+    "eftarkov": { "group": "eftarkov", "url": "https://www.eftarkov.com/task" },
+    "th-jaeger": { "group": "tarkov-help", "url": "https://tarkov.help/en/trader/jaeger/quests" },
+    "th-price": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/the-guiding-hand-price-of-scientific-discovery" },
+    "th-trump": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/the-guiding-hand-last-trump-card" },
+    "th-leash": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/break-the-leash" },
+    "th-knocking": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/enter-without-knocking" },
+    "th-string": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/invisible-string" },
+    "th-dead": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/the-guiding-hand-dead-land" },
+    "th-recon": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/strategic-reserve-reconnaissance" },
+    "th-bunker": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/strategic-reserve-bunker" },
+    "th-perimeter": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/strategic-reserve-securing-the-perimeter" },
+    "th-comms": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/strategic-reserve-comms-check" },
+    "th-expedition": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/strategic-reserve-expedition" },
+    "th-clear": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/clear-your-head" },
+    "th-junction": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/junction-station" },
+    "th-nextgen": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/next-gen-gear" },
+    "th-risk": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/risk-management" },
+    "th-history": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/suspicious-med-history" },
+    "th-prototype": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/dangerous-prototype" },
+    "th-stirred": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/stirred-not-shaken" },
+    "th-sunset1": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/sunset-of-the-old-world-part-1" },
+    "th-sunset2": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/sunset-of-the-old-world-part-2" },
+    "th-fog": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/fog-of-war" },
+    "th-honest": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/honest-review" },
+    "th-btr": { "group": "tarkov-help", "url": "https://tarkov.help/en/trader/btr_driver/quests" },
+    "th-tail": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/lose-the-tail" },
+    "th-fare": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/pay-the-fare" },
+    "th-prelim": { "group": "tarkov-help", "url": "https://tarkov.help/en/quest/preliminary-survey" },
+    "tf-trails": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/the-guiding-hand-trails" },
+    "tf-invitation": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/the-guiding-hand-invitation" },
+    "tf-fog": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/fog-of-war" },
+    "tf-number": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/number-temporarily-unavailable" },
+    "tf-support": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/all-inclusive-support" },
+    "tf-tail": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/lose-the-tail" },
+    "tf-honest": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/honest-review" },
+    "tf-btr": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/im-something-of-a-btr-myself" },
+    "tf-fare": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/pay-the-fare" },
+    "tf-prelim": { "group": "tarkovforge", "url": "https://tarkovforge.com/task-guide/preliminary-survey" },
+    "rs-fog": { "group": "raidsignal", "url": "https://raidsignal.com/tasks/fog-of-war" },
+    "rs-prelim": { "group": "raidsignal", "url": "https://raidsignal.com/tasks/preliminary-survey" },
+    "cpg-honest": { "group": "consolepcgaming", "url": "https://consolepcgaming.com/escape-from-tarkov-honest-review-quest-guide/" },
+    "ov-scourge": { "group": "tarkovhead", "url": "https://www.tarkovhead.com/en/event/scourge-incursion-5" },
+    "keen-line": { "group": "keengamer", "url": "https://www.keengamer.com/articles/guides/escape-from-tarkov-the-guiding-hand-questline-walkthrough/" },
+    "keen-map": { "group": "keengamer", "url": "https://www.keengamer.com/articles/guides/eft-end-of-the-line-map-guide-best-loot-and-extracts/", "date": "2026-12-28" },
+    "showgamer": { "group": "showgamer", "url": "https://showgamer.com/en/guides/10273-prohozhdenie-na-povodu-v-escape-from-tarkov-vse-zadaniya" },
+    "miraheze": { "group": "wiki", "url": "https://escapefromtarkov.miraheze.org/wiki/End_of_the_Line_Access_Guide" },
+    "cix": { "group": "cixgaming", "url": "https://cixgaming.com/articles/tarkov-end-of-the-line-unlock/" },
+    "outputlag": { "group": "outputlag", "url": "https://outputlag.com/guides/tarkov-end-of-the-line/" },
+    "gamesgg-retreat": { "group": "games-gg", "url": "https://games.gg/escape-from-tarkov/guides/how-to-complete-the-guiding-hand-failed-retreat-escape-from-tarkov/" },
+    "gamesgg-junction": { "group": "games-gg", "url": "https://games.gg/escape-from-tarkov/guides/escape-from-tarkov-junction-station-guide/" },
+    "norvinsk": { "group": "norvinsk", "url": "https://norvinsk.net/quest/junction-station/" }
+  },
+  "questItems": {
+    "6b1034229f76a381cf0c9670": "Rostekhnadzor report",
+    "6a55f339fe4be93a04090acc": "A.P.'s order",
+    "6b1033fb898e494eb505351a": "Note to Pyotr",
+    "6afed72b4601112ca30c930e": "Case with NODE-3 research reports",
+    "6b1465b1b88f0211d906858d": "Injector pouch",
+    "6afee7e64dfc8a77d309b83e": "Flash drive with meeting room data",
+    "6b1033978c74d72161075212": "NODE-3 logistics hub invoices",
+    "6b0a9402de295a8a6d0729ef": "RSC-1 garrison report",
+    "6a919148d1f99fb50b0f3113": "Testing area blueprint flash drive",
+    "6ac64a82d614fb7b2f0516a1": "SSD with delivery routes"
+  },
+  "words": {
+    "followerPovadyr": "Povodyr's Followers",
+    "bossPovadyr": "Povodyr",
+    "followerGluhar": "Glukhar's guards",
+    "followerScourgeEventLab": "Scourge's fighters",
+    "bossScourgeEventLab": "Scourge"
+  },
+  "quests": [
+    {
+      "id": "6afff81825e7cd0e1237ebb5",
+      "name": "The Guiding Hand - Failed Retreat",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "5704e5fad2720bc05b8b4567",
+      "traderRequirements": [{"trader":"5c0647fdd443bc2504c2d371","requirementType":"level","compareMethod":">=","value":2}],
+      "alsoNeeds": ["Finish the story chapter Tour"],
+      "experience": 28000,
+      "sources": ["gamesgg-retreat", "keen-line", "showgamer", "th-jaeger"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ebc4", "type": "visit", "description": "Find the way through to the Woods on Reserve: by the perimeter fence with the red sniper sign, past the armoured train station.", "maps": ["5704e5fad2720bc05b8b4567"], "exitName": "REZ_TRANSIT_19", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ebc7", "type": "visit", "description": "Search the first guard barracks, the long brick building by the fence with a large white B: the ground-floor room with the beds.", "maps": ["5704e5fad2720bc05b8b4567"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ebca", "type": "visit", "description": "Search the second guard barracks, next to the first one and near the depot.", "maps": ["5704e5fad2720bc05b8b4567"], "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5d02778e86f774203e7dedbe","count":2}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ebbb",
+      "name": "The Guiding Hand - Trails",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ebb5","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["gamesgg-retreat", "keen-line", "showgamer", "tf-trails", "th-jaeger"],
+      "objectives": [
+        { "id": "6b15dd90810fa920354254ad", "type": "visit", "description": "Between Lighthouse and Shoreline: on Lighthouse, read the note on the body near the transit to Shoreline.", "maps": ["5704e4dad2720bb55b8b4567"], "confirmed": true },
+        { "id": "6b15dda042e9ff9561210ba3", "type": "visit", "description": "Between Lighthouse and Woods: in the Woods, read the note on the body near the transit to Lighthouse.", "maps": ["5704e3c2d2720bac5b8b4567"], "confirmed": true },
+        { "id": "6b15ddaa68041eabcb483c52", "type": "visit", "description": "Between Customs and Reserve: on Customs, read the note on the body near the transit to Reserve.", "maps": ["56f40101d2720b2a4d8b45d6"], "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5c0fa877d174af02a012e1cf","count":3},{"item":"5d1b385e86f774252167b98a","count":2}] }
+    },
+    {
+      "id": "6b15df609298d1d930024d69",
+      "name": "The Guiding Hand - In Beast's Skin",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ebbb","status":["complete"]}],
+      "note": "Finishing it opens the way from the Woods to End of the Line.",
+      "sources": ["keen-line", "showgamer", "miraheze", "th-jaeger"],
+      "objectives": [{"id":"6b15e09d9d2eb28ea82e8fb4","type":"globalVariable","description":"Finish The Mark, Blind Ones and Master of The Dark.","count":3,"confirmed":true}]
+    },
+    {
+      "id": "6afff81825e7cd0e1237ebd3",
+      "name": "The Guiding Hand - The Mark",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ebbb","status":["complete"]}],
+      "experience": 28000,
+      "note": "Once it starts, Jaeger sells the Killer's knife: each costs a 6Kh5 bayonet and two PMC dog tags of level 15 or higher.",
+      "sources": ["keen-line", "showgamer", "cix", "th-jaeger"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ebf0", "type": "plantItem", "description": "Hide a Killer's knife at Mountain Pass on Lighthouse: the sandbags behind the lower blue chalet.", "count": 1, "items": ["6afee583485e0a6ca804e6bc"], "maps": ["5704e4dad2720bb55b8b4567"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ebf1", "type": "plantItem", "description": "Hide a Killer's knife at Cliff Descent on Reserve: the red sand box behind the radar dome.", "count": 1, "items": ["6afee583485e0a6ca804e6bc"], "maps": ["5704e5fad2720bc05b8b4567"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ebf2", "type": "plantItem", "description": "Hide a Killer's knife at Climber's Trail on Shoreline: the spruce by the river behind the resort.", "count": 1, "items": ["6afee583485e0a6ca804e6bc"], "maps": ["5704e554d2720bac5b8b456e"], "confirmed": true }
+      ],
+      "startRewards": { "offerUnlock": [{"item":"6afee583485e0a6ca804e6bc","trader":"5c0647fdd443bc2504c2d371","level":1}] },
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 },
+          { "item": "643ea5b23db6f9f57107d9fd", "count": 2 },
+          { "item": "6422e1ea3c0f06190302161a", "count": 4 },
+          { "item": "65702577cfc010a0f5006a2c", "count": 4 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ebe3",
+      "name": "The Guiding Hand - Blind Ones",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ebbb","status":["complete"]}],
+      "failConditions": [{"type":"extract","exitStatus":["ExpBonusKilled","ExpBonusMissingInAction","ExpBonusLeft"]}],
+      "restartable": true,
+      "experience": 28000,
+      "sources": ["keen-line", "showgamer", "cix", "th-jaeger"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec01", "type": "shoot", "description": "Kill 2 PMCs on the Woods, Lighthouse or Reserve without failing in between. The two may be in separate raids, and on PvE the computer's PMCs count.", "count": 2, "targetNames": ["AnyPmc"], "maps": ["5704e3c2d2720bac5b8b4567","5704e4dad2720bb55b8b4567","5704e5fad2720bc05b8b4567"], "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5910968f86f77425cf569c32","count":1},{"item":"591094e086f7747caa7bb2ef","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ebe4",
+      "name": "The Guiding Hand - Master of The Dark",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ebbb","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["keen-line", "showgamer", "cix", "th-jaeger"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec12", "type": "shoot", "description": "Get 3 kills on the Woods at night, between 22:00 and 06:00.", "count": 3, "targetNames": ["Any"], "timeFromHour": 22, "timeUntilHour": 6, "maps": ["5704e3c2d2720bac5b8b4567"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec16", "type": "shoot", "description": "Get 3 kills on Interchange at night, between 22:00 and 06:00.", "count": 3, "targetNames": ["Any"], "timeFromHour": 22, "timeUntilHour": 6, "maps": ["5714dbc024597771384a510d"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec1a", "type": "shoot", "description": "Get 3 kills on Lighthouse at night, between 22:00 and 06:00.", "count": 3, "targetNames": ["Any"], "timeFromHour": 22, "timeUntilHour": 6, "maps": ["5704e4dad2720bb55b8b4567"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec1e", "type": "shoot", "description": "Get 3 kills on Customs at night, between 22:00 and 06:00.", "count": 3, "targetNames": ["Any"], "timeFromHour": 22, "timeUntilHour": 6, "maps": ["56f40101d2720b2a4d8b45d6"], "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 },
+          { "item": "55801eed4bdc2d89578b4588", "count": 2 },
+          { "item": "559ba5b34bdc2d1f1a8b4582", "count": 4 },
+          { "item": "65702577cfc010a0f5006a2c", "count": 4 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ec0b",
+      "name": "The Guiding Hand - Invitation",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6b15df609298d1d930024d69","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["keen-line", "showgamer", "miraheze", "outputlag", "tf-invitation", "th-jaeger"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec2b", "type": "visit", "description": "Take the way from the Woods to End of the Line.", "maps": ["5704e3c2d2720bac5b8b4567","6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec2e", "type": "visit", "description": "Follow the signs and find Boris's body.", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec2f", "type": "visit", "description": "Find Boris's last message, a cassette in the small room under the railway control room.", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec31", "type": "findQuestItem", "description": "Find the Rostekhnadzor report in the control room.", "count": 1, "questItem": "6b1034229f76a381cf0c9670", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec32", "type": "giveQuestItem", "description": "Hand the Rostekhnadzor report to Jaeger.", "count": 1, "questItem": "6b1034229f76a381cf0c9670", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec33", "type": "findQuestItem", "description": "Find A.P.'s order in the drawers and cabinets of the control room.", "count": 1, "questItem": "6a55f339fe4be93a04090acc", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec34", "type": "giveQuestItem", "description": "Hand A.P.'s order to Jaeger.", "count": 1, "questItem": "6a55f339fe4be93a04090acc", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec37", "type": "visit", "description": "Look into the room where Povodyr held his prisoners.", "optional": true, "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec3a", "type": "visit", "description": "Look into the place where Povodyr initiates his followers.", "optional": true, "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec3b", "type": "findItem", "description": "Find a tunnel map in raid: it shows a way into the bunker.", "count": 1, "items": ["6b0845d2e75ad38c4d093c41"], "foundInRaid": true, "optional": true, "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":400000},{"item":"590c657e86f77412b013051d","count":2},{"item":"5d02797c86f774203f38e30a","count":2}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ec23",
+      "name": "The Guiding Hand - Price of Scientific Discovery",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec0b","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["th-price", "keen-line", "keen-map", "miraheze"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec4c", "type": "shoot", "description": "Kill 5 of Povodyr's Followers.", "count": 5, "targetNames": ["followerPovadyr"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec4f", "type": "visit", "description": "Search the lobby of the laboratory block (G1).", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec52", "type": "visit", "description": "Search the laboratory's checkpoint (T1).", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec55", "type": "visit", "description": "Search the operating room (R8).", "confirmed": true },
+        { "id": "6b1f2dc1ff9259e3be70a5fc", "type": "findQuestItem", "description": "Find the note to Pyotr, beside a scientist's body in the observation room over the experiment.", "count": 1, "questItem": "6b1033fb898e494eb505351a", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec57", "type": "giveQuestItem", "description": "Hand the note to Pyotr to Jaeger.", "count": 1, "questItem": "6b1033fb898e494eb505351a", "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":400000},{"item":"5d235bb686f77443f4331278","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ec46",
+      "name": "The Guiding Hand - Last Trump Card",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec23","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["th-trump", "keen-line"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec63", "type": "visit", "description": "Find the hall that leads to the reactor, by checkpoint T1.", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec64", "type": "visit", "description": "Read the engineers' note at the checkpoint before the reactor rooms.", "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 400000 },
+          { "item": "6176aca650224f204c1da3fb", "count": 1 },
+          { "item": "617131a4568c120fdd29482d", "count": 2 },
+          { "item": "65702558cfc010a0f5006a25", "count": 4 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ebb0",
+      "name": "The Guiding Hand - Dead Land",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec46","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["th-dead", "keen-line"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec70", "type": "visit", "description": "Check the lift shaft.", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec74", "type": "visit", "description": "Check the ventilation shaft.", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec75", "type": "findQuestItem", "description": "Find the case with NODE-3's research reports.", "count": 1, "questItem": "6afed72b4601112ca30c930e", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ec76", "type": "giveQuestItem", "description": "Hand the case with the research reports to Jaeger.", "count": 1, "questItem": "6afed72b4601112ca30c930e", "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":400000},{"item":"59fb023c86f7746d0d4b423c","count":1},{"item":"6b103443898e494eb5053523","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ec7d",
+      "name": "Suspicious Med History",
+      "trader": "54cb57776803fa99248b456e",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec0b","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-history", "miraheze", "outputlag", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec8b", "type": "giveItem", "description": "Hand over 6 NODE-3 patient records found in raid. They lie on the top floor of the clinic.", "count": 6, "items": ["6b107659bb418733390b35a5"], "foundInRaid": true, "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5e4abc6786f77406812bd572","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ec7f",
+      "name": "Dangerous Prototype",
+      "trader": "54cb57776803fa99248b456e",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec7d","status":["complete"]}, {"task":"6afff81825e7cd0e1237ec23","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-prototype"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ec9d", "type": "findQuestItem", "description": "Find the injector pouch in the Followers' living block; a guide puts it in the intensive care of the medical bay.", "count": 1, "questItem": "6b1465b1b88f0211d906858d", "confirmed": false },
+        { "id": "6afff81825e7cd0e1237ec9e", "type": "giveQuestItem", "description": "Hand the injector pouch to Therapist.", "count": 1, "questItem": "6b1465b1b88f0211d906858d", "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5c0e533786f7747fa23f4d47","count":4}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ec92",
+      "name": "Sunset of the Old World - Part 1",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ebb0","status":["complete"]}],
+      "experience": 56000,
+      "sources": ["th-sunset1"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ecb0", "type": "plantItem", "description": "Plant the secure flash drive in a server in one of the meeting rooms.", "count": 1, "items": ["590c621186f774138d11ea29"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ecb6", "type": "visit", "description": "Check the meeting room at the dead end.", "optional": true, "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ecba", "type": "visit", "description": "Check TerraGroup's open-plan office.", "optional": true, "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ecbe", "type": "visit", "description": "Check the meeting room with the observation window.", "optional": true, "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6b03f0923f1411a3780e07dc", "type": "extract", "description": "Get out of End of the Line alive.", "count": 1, "exitStatus": ["ExpBonusSurvived","ExpBonusRunner","marathon Name"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "startRewards": { "items": [{"item":"590c621186f774138d11ea29","count":1}] }
+    },
+    {
+      "id": "6b03f0923f1411a3780e07dd",
+      "name": "Sunset of the Old World - Part 2",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec92","status":["complete"]}],
+      "sources": ["th-sunset2"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ecb1", "type": "findQuestItem", "description": "Take the flash drive with the meeting room data.", "count": 1, "questItem": "6afee7e64dfc8a77d309b83e", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ecb2", "type": "giveQuestItem", "description": "Hand the flash drive to Mechanic.", "count": 1, "questItem": "6afee7e64dfc8a77d309b83e", "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 },
+          { "item": "62e7c4fba689e8c9c50dfc38", "count": 1 },
+          { "item": "62e7c98b550c8218d602cbb4", "count": 3 },
+          { "item": "5447ac644bdc2d6c208b4567", "count": 3 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237eca6",
+      "name": "Risk Management",
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec0b","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-risk", "miraheze", "outputlag", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ecd1", "type": "findItem", "description": "Find 2 NODE-3 servers in raid: in the server room, the security area, the workshop or the meeting rooms.", "count": 2, "items": ["6b0cdc0f5d133494da009eac"], "foundInRaid": true, "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ecd2", "type": "giveItem", "description": "Hand the 2 servers to Peacekeeper.", "count": 2, "items": ["6b0cdc0f5d133494da009eac"], "foundInRaid": true, "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "569668774bdc2da2298b4568", "count": 1650 },
+          { "item": "623063e994fc3f7b302a9696", "count": 1 },
+          { "item": "62307b7b10d2321fa8741921", "count": 3 },
+          { "item": "54527ac44bdc2d36668b4567", "count": 60 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ecc8",
+      "name": "Junction Station",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec0b","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-junction", "norvinsk", "miraheze", "outputlag", "gamesgg-junction", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ece3", "type": "findQuestItem", "description": "Find the invoices of NODE-3's logistics hub, on a locomotive by the stairs to the research area.", "count": 1, "questItem": "6b1033978c74d72161075212", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ece4", "type": "giveQuestItem", "description": "Hand the invoices to Ragman.", "count": 1, "questItem": "6b1033978c74d72161075212", "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"628e1ffc83ec92260c0f437f","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ecdb",
+      "name": "Next-Gen Gear",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ecc8","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-nextgen", "gamesgg-junction", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ecf1", "type": "findItem", "description": "Find 4 HM-v2 suit kits in raid: on a truck bed in the railway hall (blue crates by a yellow forklift), in a side room by the operating room, and in the laboratory and security blocks.", "count": 4, "items": ["6b1079cff4aa126ae405f8f4"], "foundInRaid": true, "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ecf2", "type": "giveItem", "description": "Hand the 4 suit kits to Ragman.", "count": 4, "items": ["6b1079cff4aa126ae405f8f4"], "foundInRaid": true, "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"591094e086f7747caa7bb2ef","count":2}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237eceb",
+      "name": "Break the Leash",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec23","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["th-leash", "keen-line", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed01", "type": "shoot", "description": "Kill Povodyr, in the residential block.", "count": 1, "targetNames": ["bossPovadyr"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":400000},{"item":"62850c28da09541f43158cca","count":1},{"item":"617151c1d92c473c770214ab","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ecf9",
+      "name": "No Knock Entry",
+      "note": "Some guides call it \"Enter Without Knocking\".",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237eceb","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-knocking", "keen-line"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed11", "type": "extract", "description": "Leave by Povodyr's secret exit, following the route drawing he drops. It comes out on the top floor, by the way to the Woods.", "count": 1, "exitStatus": ["ExpBonusSurvived","ExpBonusRunner"], "exitName": "secret_note_povod", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 },
+          { "item": "55801eed4bdc2d89578b4588", "count": 1 },
+          { "item": "559ba5b34bdc2d1f1a8b4582", "count": 3 },
+          { "item": "65702577cfc010a0f5006a2c", "count": 2 },
+          { "item": "67b49e7335dec48e3e05e057", "count": 4 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed67",
+      "name": "Invisible Thread",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ecf9","status":["complete"]}],
+      "experience": 65000,
+      "note": "Some guides call it \"Invisible String\". Guides put two motion sensors at each of seven places: the unloading area of the laboratory, the warehouse door there, the way into the reactor hall, the service stairs to the recreation area, both ways into the residential block, and near the mess hall. Which step is which place is not known.",
+      "sources": ["th-string", "keen-line"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed76", "type": "visit", "description": "Destroy the first pair of motion sensors.", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ed77", "type": "visit", "description": "Destroy the second pair of motion sensors.", "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ed78", "type": "visit", "description": "Destroy the third pair of motion sensors.", "confirmed": true },
+        { "id": "6b16a0546ce95f44c7321a8e", "type": "visit", "description": "Destroy the fourth pair of motion sensors.", "confirmed": true },
+        { "id": "6b16a1d90a113d68f29841f3", "type": "visit", "description": "Destroy the fifth pair of motion sensors.", "confirmed": true },
+        { "id": "6b16bb87738525528524310f", "type": "visit", "description": "Destroy the sixth pair of motion sensors.", "confirmed": true },
+        { "id": "6b16be46d5b8e6f4d71c09c5", "type": "visit", "description": "Destroy the seventh pair of motion sensors.", "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":400000},{"item":"66a9f98f3bd5a41b162030f4","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed4f",
+      "name": "Stirred, Not Shaken",
+      "trader": "54cb57776803fa99248b456e",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec7f","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-stirred"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed60", "type": "shoot", "description": "Kill 15 in the administrative block (the laboratory, living and medical floors).", "count": 15, "targetNames": ["Any"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5c94bbff86f7747ee735c08f","count":2}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed5b",
+      "name": "Clear Your Head",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec23","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-clear", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed6b", "type": "shoot", "description": "Kill 10 of Povodyr's Followers with a machine gun.", "count": 10, "targetNames": ["followerPovadyr"], "usingWeapon": ["65fb023261d5829b2d090755","661ceb1b9311543c7104149b","661cec09b2c6356b4d0c7a36","64637076203536ad5600c990","64ca3d3954fc657e230529cc","6513ef33e06849f06c0957ca","65268d8ecb944ff1e90ea385","5beed0f50db834001c062b12"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 },
+          { "item": "6513ef33e06849f06c0957ca", "count": 1 },
+          { "item": "6513f0a194c72326990a3868", "count": 2 },
+          { "item": "5649ed104bdc2d3d1c8b458b", "count": 5 },
+          { "item": "5d40407c86f774318526545a", "count": 2 },
+          { "item": "5bc9c29cd4351e003562b8a3", "count": 2 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed09",
+      "name": "Strategic Reserve - Reconnaissance",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ec0b","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-recon", "miraheze", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed1f", "type": "findItem", "description": "Find 3 tunnel maps in raid, in the control room and the train hangar.", "count": 3, "items": ["6b0845d2e75ad38c4d093c41"], "foundInRaid": true, "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ed20", "type": "giveItem", "description": "Hand the 3 tunnel maps to Prapor.", "count": 3, "items": ["6b0845d2e75ad38c4d093c41"], "foundInRaid": true, "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 },
+          { "item": "645e0c6b3b381ede770e1cc9", "count": 1 },
+          { "item": "6450ec2e7da7133e5a09ca96", "count": 3 },
+          { "item": "57a0dfb82459774d3078b56c", "count": 60 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed1b",
+      "name": "Strategic Reserve - Bunker",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ed09","status":["complete"]}],
+      "experience": 28000,
+      "sources": ["th-bunker", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed2e", "type": "visit", "description": "Visit the army checkpoint RSC-1.", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ed2f", "type": "findQuestItem", "description": "Find the RSC-1 garrison report. Guides differ: up the tower in the lower hangar, or in the army's container room of the truck hall.", "count": 1, "questItem": "6b0a9402de295a8a6d0729ef", "confirmed": false },
+        { "id": "6afff81825e7cd0e1237ed30", "type": "giveQuestItem", "description": "Hand the garrison report to Prapor.", "count": 1, "questItem": "6b0a9402de295a8a6d0729ef", "confirmed": true }
+      ],
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5ab8ebf186f7742d8b372e80","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed29",
+      "name": "Strategic Reserve - Securing The Perimeter",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ed1b","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["th-perimeter", "keen-map"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed3b", "type": "shoot", "description": "Kill 10 PMCs on End of the Line.", "count": 10, "targetNames": ["AnyPmc"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 400000 },
+          { "item": "5beed0f50db834001c062b12", "count": 1 },
+          { "item": "5bed625c0db834001c062946", "count": 2 },
+          { "item": "57372e73245977685d4159b4", "count": 2 }
+        ]
+      }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed37",
+      "name": "Strategic Reserve - Comms Check",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ed29","status":["complete"]}],
+      "experience": 28000,
+      "note": "Three radio repeaters are handed over when it starts, and the workbench can craft them from then on.",
+      "sources": ["th-comms"],
+      "objectives": [
+        { "id": "6afff81825e7cd0e1237ed45", "type": "mark", "description": "Set up a radio repeater in the control room.", "markerItem": "63a0b2eabea67a6d93009e52", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ed46", "type": "mark", "description": "Set up a radio repeater in the storage room at the laboratory checkpoint.", "markerItem": "63a0b2eabea67a6d93009e52", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true },
+        { "id": "6afff81825e7cd0e1237ed47", "type": "mark", "description": "Set up a radio repeater in the duty room of the medical floor.", "markerItem": "63a0b2eabea67a6d93009e52", "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": true }
+      ],
+      "startRewards": {
+        "craftUnlock": [{"item":"63a0b2eabea67a6d93009e52","station":"5d484fda654e7600681d9315","level":1}],
+        "items": [{"item":"63a0b2eabea67a6d93009e52","count":3}]
+      },
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":275000},{"item":"5c0e51be86f774598e797894","count":1}] }
+    },
+    {
+      "id": "6afff81825e7cd0e1237ed44",
+      "name": "Strategic Reserve - Expedition",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "6abfb97d7cf98258c40ebf11",
+      "taskRequirements": [{"task":"6afff81825e7cd0e1237ed37","status":["complete"]}],
+      "experience": 65000,
+      "sources": ["th-expedition"],
+      "objectives": [
+        { "id": "6b19180c84990480c3cb657b", "type": "plantItem", "description": "Put 4 gas mask air filters into the Ural truck by the SKR-1 airlock.", "count": 4, "items": ["590c595c86f7747884343ad7"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": false },
+        { "id": "6b1919580941112a3333eebc", "type": "plantItem", "description": "Put 4 tactical flashlights into the truck.", "count": 4, "items": ["59d790f486f77403cb06aec6","57d17c5e2459775a5c57d17d","646f62fee779812413011ab7","689c887cd18a3665b8045743","5a7b483fe899ef0016170d15","5b07dd285acfc4001754240d","5b3a337e5acfc4704b4a19a0","560d657b4bdc2da74d8b4572","5a800961159bd4315e3a1657","6272379924e29f06af4d5ecb","6272370ee4013c5d7e31f418","56def37dd2720bec348b456a","626becf9582c3e319310b837","5a5f1ce64f39f90b401987bc"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": false },
+        { "id": "6b191b5d495d00fc00576cd0", "type": "plantItem", "description": "Put 2 cans of thermite into the truck.", "count": 2, "items": ["60391a8b3364dc22b04d0ce5"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": false },
+        { "id": "6b191ba26e9333ca416d7e66", "type": "plantItem", "description": "Put a brick of TP-200 TNT into the truck.", "count": 1, "items": ["60391b0fb847c71012789415"], "maps": ["6abfb97d7cf98258c40ebf11"], "confirmed": false }
+      ],
+      "finishRewards": { "achievement": ["6afff81825e7cd0e1237ed5a"], "items": [{"item":"5449016a4bdc2d6f028b456f","count":400000},{"item":"5aafbde786f774389d0cbc0f","count":1}] }
+    },
+    {
+      "id": "6a91840a740be0cff50e0310",
+      "name": "Preliminary Survey",
+      "trader": "6617beeaa9cfa777ca915b7c",
+      "map": "5b0fc42d86f7744a585f9105",
+      "minPlayerLevel": 5,
+      "experience": 14500,
+      "event": { "endUnknown": true, "sources": ["tf-prelim"] },
+      "sources": ["th-prelim", "tf-prelim", "rs-prelim"],
+      "objectives": [
+        { "id": "6a91bfe6964adc01452f2a42", "type": "findQuestItem", "description": "Find the testing area blueprint flash drive in The Lab.", "count": 1, "questItem": "6a919148d1f99fb50b0f3113", "confirmed": true },
+        { "id": "6a91c02d74fa5c3dba8025fe", "type": "giveQuestItem", "description": "Hand the blueprint flash drive to Ref.", "count": 1, "questItem": "6a919148d1f99fb50b0f3113", "confirmed": true }
+      ],
+      "startRewards": { "items": [{"item":"5c94bbff86f7747ee735c08f","count":1}] },
+      "finishRewards": { "skillLevelReward": [{"skill":"Search","level":1}], "items": [{"item":"5d235b4d86f7742e017bc88a","count":185}] }
+    },
+    {
+      "id": "6ac3bc49f3f4480654003d7a",
+      "name": "Hidden Route",
+      "trader": "54cb57776803fa99248b456e",
+      "map": "55f2d3fd4bdc2d5f408b4567",
+      "minPlayerLevel": 5,
+      "experience": 15000,
+      "event": { "name": "Scourge Incursion, 16 to 26 October 2026", "sources": ["ov-scourge"] },
+      "sources": ["ov-scourge"],
+      "objectives": [
+        { "id": "6ac3c80ec2b055f6f516042d", "type": "visit", "description": "Find the way from Factory into The Lab.", "maps": ["55f2d3fd4bdc2d5f408b4567","59fc81d786f774390775787e"], "exitName": "FAC_TRANSIT_14", "confirmed": true }
+      ],
+      "finishRewards": {
+        "skillLevelReward": [{"skill":"Surgery","level":1}],
+        "items": [
+          { "item": "5af0548586f7743a532b7e99", "count": 2 },
+          { "item": "5d02778e86f774203e7dedbe", "count": 2 },
+          { "item": "5d02797c86f774203f38e30a", "count": 1 },
+          { "item": "590c657e86f77412b013051d", "count": 2 },
+          { "item": "5449016a4bdc2d6f028b456f", "count": 250000 }
+        ]
+      }
+    },
+    {
+      "id": "6ac3ca960cee4580a601b28c",
+      "name": "A Simple Task in a Difficult Place",
+      "trader": "54cb57776803fa99248b456e",
+      "map": "5b0fc42d86f7744a585f9105",
+      "minPlayerLevel": 5,
+      "taskRequirements": [{"task":"6ac3bc49f3f4480654003d7a","status":["complete"]}],
+      "experience": 18000,
+      "event": { "name": "Scourge Incursion, 16 to 26 October 2026", "sources": ["ov-scourge"] },
+      "sources": ["ov-scourge"],
+      "objectives": [
+        { "id": "6ac3ca960cee4580a601b28e", "type": "extract", "description": "Survive a raid in The Lab.", "count": 1, "exitStatus": ["ExpBonusSurvived"], "maps": ["5b0fc42d86f7744a585f9105","6a294a5b5eb5f9a1700417b7"], "confirmed": true }
+      ],
+      "startRewards": { "items": [{"item":"5c94bbff86f7747ee735c08f","count":1}] },
+      "finishRewards": {
+        "skillLevelReward": [{"skill":"Health","level":1}],
+        "items": [
+          { "item": "5c0e533786f7747fa23f4d47", "count": 3 },
+          { "item": "5c0e530286f7747fa1419862", "count": 3 },
+          { "item": "5751a89d24597722aa0e8db0", "count": 2 },
+          { "item": "5449016a4bdc2d6f028b456f", "count": 350000 }
+        ]
+      }
+    },
+    {
+      "id": "6ac3d88d14db1a2f3e0787bd",
+      "name": "Extending the Operation",
+      "trader": "54cb57776803fa99248b456e",
+      "map": "5b0fc42d86f7744a585f9105",
+      "minPlayerLevel": 5,
+      "taskRequirements": [{"task":"6ac3ca960cee4580a601b28c","status":["complete"]}],
+      "experience": 28000,
+      "event": { "name": "Scourge Incursion, 16 to 26 October 2026", "sources": ["ov-scourge"] },
+      "sources": ["ov-scourge"],
+      "objectives": [
+        { "id": "6ac3d88d14db1a2f3e0787c0", "type": "shoot", "description": "Kill 6 of anyone in The Lab.", "count": 6, "targetNames": ["Any"], "maps": ["5b0fc42d86f7744a585f9105","6a294a5b5eb5f9a1700417b7"], "confirmed": true }
+      ],
+      "startRewards": { "items": [{"item":"5c94bbff86f7747ee735c08f","count":3}] },
+      "finishRewards": {
+        "skillLevelReward": [{"skill":"Surgery","level":1}],
+        "items": [{"item":"5c1d0d6d86f7744bb2683e1f","count":1}, {"item":"5c1e495a86f7743109743dfb","count":1}, {"item":"5c1d0c5f86f7744bb2683cf0","count":1}]
+      }
+    },
+    {
+      "id": "6ac4c1d676842fabb501d5aa",
+      "name": "Information Trail",
+      "trader": "54cb57776803fa99248b456e",
+      "minPlayerLevel": 5,
+      "taskRequirements": [{"task":"6ac3d88d14db1a2f3e0787bd","status":["complete"]}],
+      "experience": 28000,
+      "event": { "name": "Scourge Incursion, 16 to 26 October 2026", "sources": ["ov-scourge"] },
+      "sources": ["ov-scourge"],
+      "objectives": [
+        { "id": "6ac63cef1c65b334b31c4e1a", "type": "findItem", "description": "Find Scourge's smartphone.", "count": 1, "items": ["6ac4cfbc99bdd7779608792f"], "confirmed": true },
+        { "id": "6ac4c1d676842fabb501d5ad", "type": "extract", "description": "Survive a raid in The Lab.", "count": 1, "exitStatus": ["ExpBonusSurvived"], "maps": ["5b0fc42d86f7744a585f9105","6a294a5b5eb5f9a1700417b7"], "confirmed": true },
+        { "id": "6ac63c9fb9b4679451922566", "type": "giveItem", "description": "Hand Scourge's smartphone to Therapist.", "count": 1, "items": ["6ac4cfbc99bdd7779608792f"], "confirmed": true }
+      ],
+      "startRewards": { "items": [{"item":"5c94bbff86f7747ee735c08f","count":1}] },
+      "finishRewards": { "skillLevelReward": [{"skill":"Health","level":1}], "items": [{"item":"5c1d0dc586f7744baf2e7b79","count":1},{"item":"5c1d0f4986f7744bb01837fa","count":1}] }
+    },
+    {
+      "id": "6ac4c42976842fabb501d5b8",
+      "name": "Side Hustle",
+      "trader": "54cb57776803fa99248b456e",
+      "minPlayerLevel": 5,
+      "taskRequirements": [{"task":"6ac4c1d676842fabb501d5aa","status":["complete"]}],
+      "experience": 65000,
+      "event": { "name": "Scourge Incursion, 16 to 26 October 2026", "sources": ["ov-scourge"] },
+      "sources": ["ov-scourge"],
+      "objectives": [
+        { "id": "6ac4c42976842fabb501d5bb", "type": "shoot", "description": "Kill 3 of Scourge's fighters; Scourge himself counts too.", "count": 3, "targetNames": ["followerScourgeEventLab","bossScourgeEventLab"], "maps": ["5b0fc42d86f7744a585f9105"], "confirmed": true },
+        { "id": "6ac645aa6ee6bb486cbe1ff5", "type": "findItem", "description": "Find the Precursor container.", "count": 1, "items": ["6ac4d528d8aa0d51df01995c"], "confirmed": true },
+        { "id": "6ac645c31514d7bd08155f0d", "type": "giveItem", "description": "Hand the Precursor container to Therapist.", "count": 1, "items": ["6ac4d528d8aa0d51df01995c"], "confirmed": true },
+        { "id": "6ad0de8ce84534ff56242ea3", "type": "findItem", "description": "Find the TerraGroup employee's suitcase or package.", "count": 1, "items": ["6ac4e0e576842fabb501d5d0","6ac4eccad8aa0d51df019974"], "optional": true, "confirmed": true }
+      ],
+      "startRewards": { "items": [{"item":"5c94bbff86f7747ee735c08f","count":1}] },
+      "finishRewards": {
+        "skillLevelReward": [{"skill":"Health","level":1}, {"skill":"Surgery","level":1}],
+        "items": [{"item":"5aafbcd986f7745e590fff23","count":1}, {"item":"59fb042886f7746c5005a7b2","count":1}, {"item":"5449016a4bdc2d6f028b456f","count":500000}]
+      }
+    },
+    {
+      "id": "6ac4c726a3ea5ab42a074d3a",
+      "name": "Doxed",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "experience": 28000,
+      "event": { "name": "Scourge Incursion, 16 to 26 October 2026", "sources": ["ov-scourge"] },
+      "sources": ["ov-scourge"],
+      "objectives": [
+        { "id": "6ac660ff5139cd94df07174e", "type": "findQuestItem", "description": "Find the SSD with the delivery routes on Ground Zero.", "count": 1, "questItem": "6ac64a82d614fb7b2f0516a1", "maps": ["653e6760052c01c1c805532f","65b8d6f5cdde2479cb2a3125"], "confirmed": true },
+        { "id": "6ac660ee5cc636567e43916c", "type": "giveQuestItem", "description": "Hand the SSD to Mechanic.", "count": 1, "questItem": "6ac64a82d614fb7b2f0516a1", "confirmed": true }
+      ],
+      "finishRewards": {
+        "items": [
+          { "item": "5dcbd56fdbd3d91b3e5468d5", "count": 1 },
+          { "item": "6570254fcfc010a0f5006a22", "count": 4 },
+          { "item": "618ba27d9008e4636a67f61d", "count": 1 },
+          { "item": "5449016a4bdc2d6f028b456f", "count": 275000 }
+        ]
+      }
+    },
+    {
+      "id": "6a7637fed31fb1191903fc07",
+      "name": "Fog of War",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "5704e4dad2720bb55b8b4567",
+      "traderRequirements": [{"trader":"54cb50c76803fa8b248b4571","requirementType":"level","compareMethod":">=","value":2}],
+      "event": { "name": "Shifting Balance", "endUnknown": true, "sources": ["tf-fog","tf-number","tf-support","tf-tail"] },
+      "sources": ["th-fog", "tf-fog", "rs-fog", "eftarkov"],
+      "objectives": [
+        { "id": "6a763900618293cd8d4640fd", "type": "visit", "description": "Scout the Rogues by the BRDM car in the north of the water treatment plant.", "maps": ["5704e4dad2720bb55b8b4567"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":-65.1,"y":3.4,"z":-691.7},"radius":30}], "confirmed": true },
+        { "id": "6a76394de256ae3da79cbf67", "type": "visit", "description": "Scout the Rogues' checkpoint with the guard tower, southwest of the water treatment plant.", "maps": ["5704e4dad2720bb55b8b4567"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":18,"y":0,"z":-453},"radius":30}], "confirmed": true },
+        { "id": "6a763968c8b3c25644ffc634", "type": "visit", "description": "Look over the water treatment plant from the roof of one of its buildings.", "maps": ["5704e4dad2720bb55b8b4567"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":-63.6,"y":31,"z":-673.2},"radius":30}], "confirmed": true }
+      ],
+      "experience": 10000,
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 300000 },
+          { "item": "5c46fbd72e2216398b5a8c9c", "count": 1 },
+          { "item": "5c471c442e221602b542a6f8", "count": 3 },
+          { "item": "6570257cc5d7d4cb4d078579", "count": 2 }
+        ]
+      }
+    },
+    {
+      "id": "6a763a2fce9a947b4d0918a6",
+      "name": "Number Temporarily Unavailable",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "5704e4dad2720bb55b8b4567",
+      "taskRequirements": [{"task":"6a7637fed31fb1191903fc07","status":["complete"]}],
+      "event": { "name": "Shifting Balance", "endUnknown": true, "sources": ["tf-fog","tf-number","tf-support","tf-tail"] },
+      "sources": ["tf-number", "eftarkov"],
+      "note": "No source says whether the parts must be found in raid.",
+      "objectives": [
+        { "id": "6a763bae82e635e6421827da", "type": "plantItem", "description": "Stash 3 electronic components at Prapor's new camp on Lighthouse.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 3, "items": ["6389c70ca33d8c4cdf4932c6"], "confirmed": true },
+        { "id": "6a763bc4cd93afd2c7c75866", "type": "plantItem", "description": "Stash a military cable at Prapor's new camp.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 1, "items": ["5d0375ff86f774186372f685"], "confirmed": true },
+        { "id": "6a8437da027cf35c14261f21", "type": "plantItem", "description": "Stash 3 capacitors at Prapor's new camp.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 3, "items": ["5c06782b86f77426df5407d2"], "confirmed": true }
+      ],
+      "experience": 15000,
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":300000},{"item":"68948aebd8f2b85fb705e2b0","count":2}] }
+    },
+    {
+      "id": "6a763c7bd31fb1191903fc15",
+      "name": "All-Inclusive Support",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "5704e4dad2720bb55b8b4567",
+      "taskRequirements": [{"task":"6a763a2fce9a947b4d0918a6","status":["complete"]}],
+      "event": { "name": "Shifting Balance", "endUnknown": true, "sources": ["tf-fog","tf-number","tf-support","tf-tail"] },
+      "sources": ["tf-support", "eftarkov"],
+      "objectives": [
+        { "id": "efq-6a763c7bd31fb1191903fc15-1", "type": "shoot", "description": "Kill any 15 on Lighthouse.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 15, "targetNames": ["Any"], "confirmed": true },
+        { "id": "efq-6a763c7bd31fb1191903fc15-2", "type": "useItem", "description": "Fire a red signal flare at the abandoned lake house up in the mountains.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 1, "useAny": ["62178c4d4ecf221597654e3d"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":-377,"y":0,"z":-643},"radius":30}], "confirmed": true },
+        { "id": "efq-6a763c7bd31fb1191903fc15-3", "type": "extract", "description": "Take the transit from Lighthouse to Reserve.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 1, "exitName": "tr_lighthouse_reserve", "exitStatus": ["marathon Name"], "confirmed": true }
+      ],
+      "experience": 20000,
+      "finishRewards": { "items": [{"item":"5449016a4bdc2d6f028b456f","count":300000},{"item":"5e2af55f86f7746d4159f07c","count":1}] }
+    },
+    {
+      "id": "6a76422ae432ba0a190a7fe4",
+      "name": "Lose the Tail",
+      "trader": "54cb50c76803fa8b248b4571",
+      "map": "5704e4dad2720bb55b8b4567",
+      "taskRequirements": [{"task":"6a763c7bd31fb1191903fc15","status":["complete"]}],
+      "event": { "name": "Shifting Balance", "endUnknown": true, "sources": ["tf-fog","tf-number","tf-support","tf-tail"] },
+      "sources": ["th-tail", "tf-tail"],
+      "objectives": [
+        { "id": "efq-6a76422ae432ba0a190a7fe4-1", "type": "shoot", "description": "Kill 5 of Glukhar's guards on Lighthouse.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 5, "targetNames": ["followerGluhar"], "confirmed": true },
+        { "id": "efq-6a76422ae432ba0a190a7fe4-2", "type": "shoot", "description": "Find and kill Glukhar on Lighthouse.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 1, "targetNames": ["bossGluhar"], "confirmed": true }
+      ],
+      "experience": 30000,
+      "finishRewards": {
+        "items": [
+          { "item": "5449016a4bdc2d6f028b456f", "count": 450000 },
+          { "item": "57c44b372459772d2b39b8ce", "count": 1 },
+          { "item": "57838f9f2459774a150289a0", "count": 3 },
+          { "item": "657025cfbfc87b3a34093253", "count": 4 }
+        ]
+      }
+    },
+    {
+      "id": "6a764077161e4b45b101566e",
+      "name": "Honest Review",
+      "trader": "656f0f98d80a697f855d34b1",
+      "map": "5704e4dad2720bb55b8b4567",
+      "sources": ["th-honest", "tf-honest", "cpg-honest", "eftarkov"],
+      "objectives": [
+        { "id": "6a7641077b32fd31752287f5", "type": "visit", "description": "Scout the crossroads at the village on Lighthouse.", "maps": ["5704e4dad2720bb55b8b4567"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":-162,"y":0,"z":-225},"radius":60}], "confirmed": true },
+        { "id": "6a76411af339a82504914c0f", "type": "visit", "description": "Scout the UN checkpoint on the main road.", "maps": ["5704e4dad2720bb55b8b4567"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":8.4,"y":7.4,"z":173.8},"radius":30}], "confirmed": true },
+        { "id": "6a764126fbd5d2f9dfdd29bc", "type": "visit", "description": "Scout the car park between the two main buildings of the water treatment plant.", "maps": ["5704e4dad2720bb55b8b4567"], "zones": [{"map":"5704e4dad2720bb55b8b4567","position":{"x":-153,"y":0,"z":-794},"radius":40}], "confirmed": true },
+        { "id": "efq-6a764077161e4b45b101566e-4", "type": "globalVariable", "description": "Go back to the Hideout.", "confirmed": true },
+        { "id": "efq-6a764077161e4b45b101566e-5", "type": "dialogue", "description": "Tell the BTR Driver what you saw.", "traders": ["656f0f98d80a697f855d34b1"], "confirmed": true }
+      ],
+      "experience": 15000
+    },
+    {
+      "id": "6a76457a80a94c0cbf0b07ae",
+      "name": "I'm Something of a BTR Myself",
+      "trader": "656f0f98d80a697f855d34b1",
+      "map": "5704e4dad2720bb55b8b4567",
+      "taskRequirements": [{"task":"6a764077161e4b45b101566e","status":["complete"]}],
+      "sources": ["th-btr", "tf-btr"],
+      "objectives": [
+        { "id": "efq-6a76457a80a94c0cbf0b07ae-1", "type": "shoot", "description": "Kill 15 Scavs on Lighthouse with a weapon chambered in 7.62x54R.", "maps": ["5704e4dad2720bb55b8b4567"], "count": 15, "targetNames": ["Savage"], "confirmed": true },
+        { "id": "efq-6a76457a80a94c0cbf0b07ae-2", "type": "dialogue", "description": "Report back to the BTR Driver.", "traders": ["656f0f98d80a697f855d34b1"], "confirmed": true }
+      ],
+      "experience": 30000,
+      "finishRewards": { "items": [{"item":"5c05300686f7746dce784e5d","count":2},{"item":"5c05308086f7746b2101e90b","count":2},{"item":"62a0a16d0b9d3c46de5b6e97","count":2}] }
+    },
+    {
+      "id": "6a8b8266f47489e5720a63b7",
+      "name": "Pay the Fare!",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "alsoNeeds": ["In the story chapter Boreas, tell Mechanic you have found transport to the Icebreaker"],
+      "sources": ["th-fare", "tf-fare", "eftarkov"],
+      "note": "Some sources give 10 repair kits on PvE instead of 5, and operational tasks that reward more of them afterwards.",
+      "objectives": [
+        { "id": "efq-6a8b8266f47489e5720a63b7-1", "type": "giveItem", "description": "Hand over a pipe grip wrench found in raid.", "count": 1, "items": ["619cbfccbedcde2f5b3f7bdd"], "foundInRaid": true, "confirmed": true },
+        { "id": "efq-6a8b8266f47489e5720a63b7-2", "type": "giveItem", "description": "Hand over a ratchet wrench found in raid.", "count": 1, "items": ["60391afc25aff57af81f7085"], "foundInRaid": true, "confirmed": true },
+        { "id": "efq-6a8b8266f47489e5720a63b7-3", "type": "giveItem", "description": "Hand over an electric drill found in raid.", "count": 1, "items": ["59e35de086f7741778269d84"], "foundInRaid": true, "confirmed": true }
+      ],
+      "experience": 30000,
+      "finishRewards": { "items": [{"item":"6a8c4c7999baf8bd5802f7fe","count":5}] }
+    }
+  ]
+}

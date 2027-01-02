@@ -64,6 +64,28 @@ public sealed record Quest
     /// <summary>Probably no longer in the game (removed-quests.json), unless something says it is active.</summary>
     public bool Removed { get; init; }
 
+    /// <summary>The data does not have it: its name and steps are from added-quests.json.</summary>
+    public bool FromGuides { get; init; }
+
+    /// <summary>
+    /// For an event quest of added-quests.json: its event is over, as far as that list knew on this date.
+    /// </summary>
+    public DateTimeOffset? EventOverAsOf { get; init; }
+
+    public bool EventOver => EventOverAsOf is not null;
+
+    /// <summary>An event quest whose event may be over: no source gives its end. One that is active stays so.</summary>
+    public bool EventEndUnknown { get; init; }
+
+    /// <summary>Not one to work on any more: probably gone from the game, or its event is over.</summary>
+    public bool SetAside => Removed || EventOver || EventEndUnknown;
+
+    /// <summary>A few words of the guides on an added quest as a whole.</summary>
+    public string? Note { get; init; }
+
+    /// <summary>The note rests on more than one group of sources.</summary>
+    public bool NoteChecked { get; init; }
+
     /// <summary>Quests whose completion fails this one: the two sides of a branch.</summary>
     public IReadOnlyList<string> FailsWhenComplete { get; init; } = [];
 
@@ -88,6 +110,9 @@ public sealed record Objective
     public int? Target { get; init; }
 
     public bool FoundInRaid { get; init; }
+
+    /// <summary>For a step of added-quests.json: false where a place rests on one source. Null for a step of the data.</summary>
+    public bool? Confirmed { get; init; }
 
     /// <summary>
     /// Base maps the objective is tied to. When the data names none, the quest's own map is used for in-raid

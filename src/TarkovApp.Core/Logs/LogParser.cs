@@ -332,8 +332,9 @@ internal sealed partial class LogParser(
             kindOfMessage,
             sentAt,
             IsId(trader) ? trader : null,
-            // a normal message is "<questId> <text key>"; a daily or weekly one has a trader id and a number too
-            tokens.Length >= 3));
+            // a normal message is "<questId> <text key>"; a daily or weekly one has a trader id and a number too,
+            // or, as one of them does, nothing but a number
+            tokens.Length >= 3 || (tokens.Length == 2 && tokens[1].All(char.IsAsciiDigit))));
     }
 
     private void ServerNotice(DateTimeOffset time, JsonElement notification, RaidSignalKind signal)

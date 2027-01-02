@@ -34,11 +34,11 @@ public record QuestRow
     public string Name { get; init; } = "";
     public bool Known { get; init; }
 
-    /// <summary>The data does not have it yet; its name and steps may come from player guides.</summary>
+    /// <summary>The data does not have it; its steps are the app's own, written from player guides.</summary>
     public bool FromGuides { get; init; }
 
-    /// <summary>For a quest without a name: what it may be. The player says which.</summary>
-    public IReadOnlyList<string> LikelyNames { get; init; } = [];
+    /// <summary>The data does not have it; its name is from the app's list of old and event quests.</summary>
+    public bool OldName { get; init; }
     public string Group { get; init; } = "side";
     public Trader Trader { get; init; } = new("", "Unknown trader", null);
     public string Type { get; init; } = "other";
@@ -54,6 +54,12 @@ public record QuestRow
 
     /// <summary>Probably no longer in the game. It is then never available; active, it counts like any other.</summary>
     public bool Removed { get; init; }
+
+    /// <summary>An event quest whose event is over: never available, and not active by an old message.</summary>
+    public bool EventOver { get; init; }
+
+    /// <summary>An event quest whose event may be over: no source gives its end.</summary>
+    public bool EventEndUnknown { get; init; }
 
     /// <summary>From a Tasks screenshot, for an open quest.</summary>
     public GameProgress? GameProgress { get; init; }

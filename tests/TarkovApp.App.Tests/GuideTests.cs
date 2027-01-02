@@ -96,6 +96,31 @@ public sealed class GuideTests
     }
 
     [Fact]
+    public async Task The_quest_details_list_the_objectives_in_the_order_of_the_guide()
+    {
+        const string Tasks = "https://json.tarkov.dev/pve/tasks";
+        await using var app = new TestApp();
+        using (var http = new HttpClient(app.Server, disposeHandler: false))
+        {
+            // the data lists handing the case over before finding it
+            var tasks = JsonNode.Parse(await http.GetStringAsync(Tasks))!;
+            var objectives = tasks["data"]!["tasks"]![Q.Delivery]!["objectives"]!.AsArray();
+            var find = objectives[0]!.DeepClone();
+            objectives.RemoveAt(0);
+            objectives.Insert(1, find);
+            app.Server.Serve(Tasks, tasks.ToJsonString(), "W/\"hand-first\"");
+        }
+
+        await app.RestartAsync();
+
+        var guide = await GuideAsync(app, Q.Delivery);
+        var detail = await app.CallAsync("quests.get", new { id = Q.Delivery });
+
+        Assert.Equal([Q.FindCase, Q.HandCase, Q.Scout], guide.List("steps").Select(step => step.Text("objectiveId")));
+        Assert.Equal([Q.FindCase, Q.HandCase, Q.Scout], detail.List("objectives").Select(objective => objective.Text("id")));
+    }
+
+    [Fact]
     public async Task A_guide_gives_each_step_its_places_and_what_has_been_ticked()
     {
         await using var app = await StartAsync();

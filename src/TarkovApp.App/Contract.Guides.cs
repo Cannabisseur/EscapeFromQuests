@@ -83,7 +83,7 @@ public sealed record GuideStep
     /// </summary>
     public string Source { get; init; } = GuideSource.Data;
 
-    /// <summary>For a step from guides: two that do not copy each other say so. Otherwise null.</summary>
+    /// <summary>For a step from guides: false where it rests on one source. Otherwise null.</summary>
     public bool? Confirmed { get; init; }
 }
 

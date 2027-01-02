@@ -738,6 +738,9 @@ export function createStatsScreen(app) {
 
   return {
     el,
+    place: () => 'Stats',
+    restore() { this.show(); },
+    scrollers: () => ({ page: el }),
     show() {
       if (!ui.visible) listen(true);
       ui.visible = true;

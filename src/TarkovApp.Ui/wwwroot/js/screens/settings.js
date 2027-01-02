@@ -207,6 +207,9 @@ export function createSettingsScreen(app) {
   app.on('state', () => { if (!el.hidden) render(); });
   return {
     el,
+    place: () => 'Settings',
+    restore: render, // back where it was: no jump to the updates part
+    scrollers: () => ({ page: el }),
     show(route) {
       render();
       if (route?.arg === 'updates') updates.el.scrollIntoView();

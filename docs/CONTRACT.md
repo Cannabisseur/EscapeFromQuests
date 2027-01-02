@@ -27,7 +27,7 @@ Request `{ "id": 1, "method": "quests.list", "params": {} }`, answer `{ "id": 1,
 | `quests.get` | `{ id }` | `QuestDetail` |
 | `quests.override` | `{ id, status }`, `status` null removes the manual change | `QuestRow` |
 | `objectives.set` | `{ questId, objectiveId, done, count }` | `QuestDetail` |
-| `quests.name` | `{ id, name }`, for quests unknown to tarkov.dev | `QuestRow` |
+| `quests.name` | `{ id, name }`, for quests no list has a name for | `QuestRow` |
 | `quests.suggestions` | none | `[{ id, name, reason }]`: probably finished, not confirmed |
 | `maps.list` | none | `MapRow[]` |
 | `maps.get` | `{ map }` normalized name | `MapDetail` |
@@ -164,6 +164,8 @@ GuideStep { objectiveId, type, text, optional, done, count|null, target|null, fo
 Picture   { id, url, takenAt|null }                                 // kept in the app's data folder, never uploaded
 ```
 
+`quests.get` lists its objectives in the order of the guide's steps, so both screens number them alike.
+
 As built: `guide.screenshots` lists the raid screenshots that fit a step; the guide also has `items`, `anyItem`, `keyGroups`, `source`, `given`, `choices` and `tips`; `objectives.set` takes `screen:` ids for steps read from a Tasks screenshot; pictures come from their own host, `pictures.tarkov-companion.example`.
 
 Saved spots are objective pins on the map too; Pin gets `mine: bool`. The WIKI screen gets two tabs per quest, GUIDE (ours, opens first) and WIKI PAGE (the live page).
@@ -243,16 +245,21 @@ Data (no log knowledge):
 - Dot-source `env.ps1` first. App data goes in `local\appdata` during development.
 - Our own code only: no code from TarkovMonitor, TarkovTracker, TarkovPilot or TarkovQuestie. tarkov-dev code is MIT and may be ported with its notice.
 
-Quests the data has too many of, or too few (branch `extra`)
+Quests the data has too many of, or too few (branches `extra`, `names`)
 
 ```
-Quest row and Guide + { removed: bool }   // probably no longer in the game (src/TarkovApp.Data/removed-quests.json)
-Quest row + { fromGuides: bool, likelyNames: string[] }   // steps from extra-quests.json; names to offer for a nameless quest
+Quest row and Guide + { removed: bool }   // probably no longer in the game
+Quest row + { eventOver: bool,     // an event quest whose event is over
+              eventEndUnknown: bool, // an event quest whose event may be over: no source gives its end
+              oldName: bool,       // the data lacks it; the name is from old-quests.json
+              fromGuides: bool }   // the data lacks it; the quest is from added-quests.json
 GuideStep + { confirmed }, source "guides"; a requirement added by hand has kind "other"
 ```
 
-A removed quest is never available, suggested, pinned or counted in needed items, and stands in a group of its own at the end of the lists. When the logs, a screenshot or the player say it is active, it behaves like any other, with a note. `corrections.json` may add a requirement to a quest as a whole (`field: "unlock"`). Quests the data lacks come from `src/TarkovApp.App/Guides/extra-quests.json`: name, trader, order, steps in our own words, sources, and the game's id only where it is known; they join an unknown quest of the logs by id or by the name the player or a screenshot gives it.
+A quest that is removed or of a past event is never available, suggested, pinned or counted in needed items, and stands in a closed group at the end of the lists. When the logs, a screenshot or the player say it is active, it behaves like any other, with a note. For an event that is over, the logs say so only by a start after the list was checked, and a screenshot only when taken after it: an old start message alone leaves the quest `locked` (source `log`). Where no source gives the end (`endUnknown` in added-quests.json), a quest the logs started stays active and says that the event may be over. `corrections.json` may add a requirement to a quest as a whole (`field: "unlock"`).
 
-Quests from guides are found before they are started (branch `findable`): those of `extra-quests.json` that no quest of the logs has joined and the data does not have stand in the wiki with id `guide:<key>` and status `notSeen` ("not in your logs"). They are not in the quest lists, counts, needed items or pins, and give way as soon as a quest joins them or the data has one of that name.
+Quests the data lacks and a player can still have come from `src/TarkovApp.Data/added-quests.json`, in tarkov.dev's own task shape: the game's ids (`efq-...` for a step no source gives one for), our own words, sources, and `confirmed` per step. One is added to the downloaded data while its id is not in it, so it gives way by itself, and it is a quest like any other: steps with counts, pins where a place is about known (the pin says so), needed items, rewards and requirements.
+
+Names of old, removed and event quests come from `src/TarkovApp.Data/old-quests.json`, used only for an id that neither the data nor added-quests.json has: name, trader, and whether it was of an event. Such a quest has no steps but those read from a screenshot, and is not renamed.
 
 "Finish N quests" conditions name their loyalty level (branch `levels`) from `src/TarkovApp.Data/quest-counters.json`: the game's counter id, trader, level, confirmed, sources.

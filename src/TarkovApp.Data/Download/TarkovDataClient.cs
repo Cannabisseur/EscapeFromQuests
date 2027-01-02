@@ -134,7 +134,8 @@ public sealed partial class TarkovDataClient
                 items?.Data, itemsEn?.Data, traders?.Data, tradersEn?.Data, hideout?.Data, hideoutEn?.Data)
             {
                 Borrowed = quests.From,
-            });
+            },
+            _options.AddedQuests);
     }
 
     private static DateTimeOffset? ParseHttpDate(string? value) =>

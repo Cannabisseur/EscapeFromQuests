@@ -35,6 +35,83 @@
   top: 0.5rem;
 }
 
+/* Back and Forward, always in the same place */
+
+.history-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid #2c2c29;
+}
+
+.history-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2rem;
+  max-width: 24rem;
+  height: 1.9rem;
+  padding: 0 0.55rem 0 0.35rem;
+  background: var(--panel);
+  border: 1px solid #3a3b35;
+  color: var(--text);
+}
+
+.history-forward {
+  padding: 0;
+}
+
+.history-button:hover {
+  border-color: var(--gold);
+}
+
+.history-button[aria-disabled="true"] {
+  background: none;
+  border-color: #252523;
+  color: #5d5f5a;
+  cursor: default;
+}
+
+.history-to,
+.history-crumb {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the places before the one Back leads to: there for those who look for them */
+.history-trail {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  margin-left: 0.9rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.history-earlier {
+  flex: none;
+}
+
+.history-crumb {
+  min-width: 0;
+  max-width: 18rem;
+  height: 1.7rem;
+  padding: 0 0.15rem;
+  color: var(--text-dim);
+}
+
+.history-crumb:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 /* Banners */
 
 .banner {

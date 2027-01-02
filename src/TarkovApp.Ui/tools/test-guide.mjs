@@ -86,26 +86,18 @@ for (const row of rows) {
   spots += guide.steps.reduce((n, step) => n + step.spots.length, 0);
   floors += guide.steps.reduce((n, step) => n + step.spots.filter(spot => spot.floor).length, 0);
   keyed += guide.steps.filter(step => step.keys.length).length;
-  if (!row.known) assert.ok(guide.steps.every(step => step.source === (row.fromGuides ? 'guides' : 'screenshot')), row.id);
+  if (!row.known) assert.ok(guide.steps.every(step => step.source === 'screenshot'), row.id);
+  if (row.fromGuides) {
+    assert.ok(guide.steps.length && guide.steps.every(step => step.source === 'guides'), row.id);
+    assert.match(guide.missing, /tarkov\.dev does not list this quest/, row.id);
+  }
 }
 assert.ok(spots > 500 && floors > 100, `places and floors: ${spots}, ${floors}`);
 assert.ok(keyed > 10, 'some steps need keys');
-// those from player guides that are not in the logs: their steps, none done, nothing kept
-for (const row of (await mock.request('quests.notSeen')).quests) {
-  const guide = await mock.request('guide.get', { id: row.id });
-  assert.equal(guide.questId, row.id);
-  checkGuide(guide, row.id);
-  assert.ok(guide.steps.length && guide.steps.every(step => step.source === 'guides' && !step.done), row.id);
-  assert.match(guide.missing, /From player guides.*(by itself|"Name it")/, row.id);
-}
-const waiting = rows.find(row => row.likelyNames.length);
-assert.equal(waiting.name, '');
-const named = await mock.request('quests.name', { id: waiting.id, name: waiting.likelyNames[0] });
-assert.deepEqual([named.fromGuides, named.likelyNames], [true, []]);
-const guided = await mock.request('guide.get', { id: waiting.id });
-checkGuide(guided, waiting.id);
-assert.equal(guided.steps[0].source, 'guides');
-await mock.request('objectives.set', { questId: waiting.id, objectiveId: guided.steps[0].objectiveId, done: true });
+// a line read from a screenshot is ticked like any step
+const waiting = rows.find(row => !row.known && !row.oldName && row.status === 'active');
+const read = await mock.request('guide.get', { id: waiting.id });
+await mock.request('objectives.set', { questId: waiting.id, objectiveId: read.steps[0].objectiveId, done: true });
 assert.equal((await mock.request('guide.get', { id: waiting.id })).steps[0].done, true);
 await assert.rejects(mock.request('guide.get', { id: 'nothing' }));
 

@@ -22,7 +22,7 @@ public sealed class ContractTests
             """{"map":"Woods","x":1.5,"y":2,"z":-3,"yaw":90,"takenAt":"2026-03-01T18:03:00+02:00"}""",
             Json(new PlayerPosition("Woods", 1.5, 2, -3, 90, time)));
         Assert.Equal("""["pmc","scav"]""", Json(Enum.GetValues<RaidSide>()));
-        Assert.Equal("""["active","complete","failed","available","locked","notSeen"]""", Json(Enum.GetValues<QuestStatus>()));
+        Assert.Equal("""["active","complete","failed","available","locked"]""", Json(Enum.GetValues<QuestStatus>()));
         Assert.Equal("""["none","log","manual"]""", Json(Enum.GetValues<QuestSource>()));
     }
 }

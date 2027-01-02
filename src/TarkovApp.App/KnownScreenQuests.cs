@@ -6,13 +6,13 @@ namespace TarkovApp.App;
 
 /// <summary>
 /// What a screenshot's names are matched against: every quest of the mode, so that one that is merely
-/// not open is not taken for an unknown one, and the quests the player has named. A quest that is not
-/// open and shares its name with an open one is left out, or neither could be told.
+/// not open is not taken for an unknown one, and the quests the player or the list of old names has named.
+/// A quest that is not open and shares its name with an open one is left out, or neither could be told.
 /// </summary>
 internal sealed class KnownScreenQuests
 {
     private readonly HashSet<string> _open;
-    private readonly HashSet<string> _gone; // taken to be gone from the game, and nothing speaks of them
+    private readonly HashSet<string> _gone; // taken to be gone from the game or over, and nothing says they are open
 
     private KnownScreenQuests(HashSet<string> open, HashSet<string> gone, IReadOnlyList<KnownQuest> quests)
     {
@@ -29,14 +29,24 @@ internal sealed class KnownScreenQuests
             .Where(s => s.Status == QuestStatus.Active)
             .Select(s => s.QuestId)
             .ToHashSet(StringComparer.Ordinal);
+        // an old quest whose name the data gives to another one is listed only while it is open: a new event's
+        // quests take the names of the last year's
+        var taken = data.Quests.All.Select(q => Plain(q.Name)).ToHashSet(StringComparer.Ordinal);
+        var named = names.Where(n => data.Quests.Find(n.Key) is null
+            && (open.Contains(n.Key) || !OldQuests.Known.ContainsKey(n.Key) || !taken.Contains(Plain(n.Value))));
+
+        // our own words for the steps are not the game's: the lines read are kept as they are
         var all = data.Quests.All
-            .Select(q => new KnownQuest(q.Id, q.Name, [.. q.Objectives.Select(o => new KnownObjective(o.Id, o.Text))]))
-            .Concat(names.Where(n => data.Quests.Find(n.Key) is null).Select(n => new KnownQuest(n.Key, n.Value, [])))
+            .Select(q => new KnownQuest(
+                q.Id, q.Name, q.FromGuides ? [] : [.. q.Objectives.Select(o => new KnownObjective(o.Id, o.Text))]))
+            .Concat(named.Select(n => new KnownQuest(n.Key, n.Value, [])))
             .ToList();
         var openNames = all.Where(q => open.Contains(q.Id)).Select(q => Plain(q.Name)).ToHashSet(StringComparer.Ordinal);
         var gone = data.Quests.All
-            .Where(q => q.Removed && !log.Quests.ContainsKey(q.Id))
+            .Where(q => q.SetAside)
             .Select(q => q.Id)
+            .Concat(names.Keys.Where(id => data.Quests.Find(id) is null && OldQuests.Known.ContainsKey(id)))
+            .Where(id => log.Quests.GetValueOrDefault(id)?.Status is null or QuestStatus.Locked)
             .ToHashSet(StringComparer.Ordinal);
         return new KnownScreenQuests(
             open, gone, [.. all.Where(q => open.Contains(q.Id) || !openNames.Contains(Plain(q.Name)))]);
@@ -56,7 +66,7 @@ internal sealed class KnownScreenQuests
                 continue;
             }
 
-            // the game showing a removed quest as open is taken at its word
+            // the game showing a removed or past quest as open is taken at its word
             if (row.QuestId is { } id && !_open.Contains(id) && !(row.Status == ScreenRow.Open && _gone.Contains(id)))
             {
                 skipped.Add(new TaskScreenSkipped(

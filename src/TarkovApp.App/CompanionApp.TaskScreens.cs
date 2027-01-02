@@ -366,8 +366,8 @@ public sealed partial class CompanionApp
         KnownScreenQuests known;
         lock (_state)
         {
-            var log = QuestStateBuilder.Build(_events, data.Mode.ApiName(), manual: _manual);
-            known = KnownScreenQuests.From(data, log, ExtraJoin.From(data, log, _names).Names);
+            var log = LogFor(data);
+            known = KnownScreenQuests.From(data, log, Names(data, log));
         }
 
         TaskScreenResult result;
@@ -420,7 +420,7 @@ public sealed partial class CompanionApp
     private void TakeIn(StoredScreenFile file, TarkovData data, KnownScreenQuests known, TaskScreenResult result)
     {
         var mode = data.Mode.ApiName();
-        var log = QuestStateBuilder.Build(_events, mode, manual: _manual);
+        var log = LogFor(data);
         var read = known.Convert(result);
 
         // Quest ids are the same in both modes: the other mode's screen must not tick this one's quests.
@@ -437,12 +437,12 @@ public sealed partial class CompanionApp
 
         LearnTraderPictures(result.Rows, data);
 
-        // Something to take, now or once a name is given to a quest. The objectives of a quest the data
-        // does not know are its guide's steps; a row of a quest taken to be gone says that it is not.
+        // Something to take, now or once a name is given to a quest. A quest the data does not know shows the
+        // lines read here as its steps; a row of a quest taken to be gone or over says that it is not.
         var useful = read.Rows.Any(r => r.Percent is not null || r.Objectives.Any(o => o.ObjectiveId is not null)
-            || (r.Objectives.Count > 0 && (r.QuestId is null || data.Quests.Find(r.QuestId) is null))
-            || (r.Status == ScreenRow.Open && r.QuestId is { } gone && data.Quests.Find(gone) is { Removed: true }
-                && !log.Quests.ContainsKey(gone)));
+            || (r.Objectives.Count > 0 && (r.QuestId is null || data.Quests.Find(r.QuestId) is null or { FromGuides: true }))
+            || (r.Status == ScreenRow.Open && r.QuestId is { } gone && SetAside(data, gone)
+                && log.Quests.GetValueOrDefault(gone)?.Status is null or QuestStatus.Locked));
         var approved = _store.GetSetting(ScreenApprovedKey) == "true";
         var state = !useful ? ScreenRead.Discarded : approved ? ScreenRead.Applied : ScreenRead.Pending;
         var stored = new StoredScreenRead(
@@ -480,7 +480,7 @@ public sealed partial class CompanionApp
         var log = QuestStateBuilder.Build(_events, read.Stored.Mode, manual: _manual);
         var data = _data.Current(read.Stored.Mode == "regular" ? GameMode.Regular : GameMode.Pve) ?? _data.Any();
         List<(NameChoice Choice, string TraderId)>? unnamed = null;
-        var names = data is null ? _names : ExtraJoin.From(data, log, _names).Names;
+        var names = data is null ? _names : Names(data, log);
         var pictures = TraderPictures();
         TaskScreenRow Row(ScreenRow row)
         {

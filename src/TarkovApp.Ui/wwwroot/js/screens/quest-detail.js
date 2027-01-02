@@ -1,18 +1,19 @@
 // The part of a quest row that opens in place: picture and facts, objectives to tick, items,
 // rewards and the manual status.
-import { h, image, safeWikiUrl } from '../dom.js';
-import { formatDate, formatDateTime, typeKey, typeName } from '../format.js';
+import { fill, h, image, safeWikiUrl } from '../dom.js';
+import { formatDate, formatDateTime, typeName } from '../format.js';
 import { icon } from '../icons.js';
 import { href } from '../router.js';
-import { beforeStart, borrowedNote, countedQuests, removedNote } from '../ui/before.js';
-import { conditionList } from '../ui/conditions.js';
-import { itemIcon, itemTile, rewardTile } from '../ui/items.js';
+import { beforeStart, borrowedNote, countedQuests, guidesNote, removedNote } from '../ui/before.js';
+import { itemTile, rewardTile } from '../ui/items.js';
+import { stepBlocks } from '../ui/pairs.js';
+import { blockContent, createBlock, mapWords, questMaps, stepRow } from '../ui/steps.js';
 
 export const isNamed = quest => quest.known || (Boolean(quest.name) && !/^unknown quest/i.test(quest.name));
 export const questName = quest => (isNamed(quest) ? quest.name : 'Unknown quest');
-/** Probably gone from the game and nothing says otherwise: listed apart, in a closed group. */
-export const isSetAside = quest => Boolean(quest.removed) && (quest.status === 'locked' || quest.status === 'available');
-export const SET_ASIDE = 'Probably no longer in the game';
+/** Gone from the game or of a past event, and nothing says otherwise: listed apart, in a closed group. */
+export const isSetAside = quest => Boolean(quest.removed || quest.eventOver || quest.eventEndUnknown) && (quest.status === 'locked' || quest.status === 'available');
+export const SET_ASIDE = 'Past events and removed quests';
 
 const STATUS_CHOICES = [
   [null, 'Automatic'],
@@ -27,12 +28,14 @@ export function statusLine(quest) {
   const since = quest.since ? formatDate(quest.since) : null;
   if (quest.source === 'manual') return `Set by you${since ? ` on ${since}` : ''}`;
   if (quest.source === 'log') {
-    const verb = { active: 'Started', complete: 'Completed', failed: 'Failed' }[quest.status] ?? 'Seen';
+    // a quest of a past event that the logs only started is not active: they still say when it was started
+    const verb = { active: 'Started', complete: 'Completed', failed: 'Failed' }[quest.status] ?? (quest.eventOver ? 'Started' : 'Seen');
     return `${verb}${since ? ` ${since}` : ''}, from your game logs`;
   }
   // active with no word from the logs or from you: a removed quest a screenshot showed
   if (quest.status === 'active') return `Seen${since ? ` ${since}` : ''} in your Tasks screenshot`;
-  if (quest.removed) return 'Not in your logs.';
+  if (quest.removed || quest.eventOver || quest.eventEndUnknown) return 'Not in your logs.';
+  if (quest.fromGuides) return 'Not in your logs. Worked out from the unlock order in player guides.';
   return 'Not in your logs. Worked out from tarkov.dev\'s unlock rules.';
 }
 
@@ -90,61 +93,63 @@ function mapButtons(row, detail, handlers) {
   }, icon('maps'), withPins.has(map.map) ? `Show pins on ${map.name}` : `Open ${map.name} map`));
 }
 
-function objective(objectiveData, row, handlers) {
-  const { done, count, target } = objectiveData;
-  const busy = handlers.busy.has(objectiveData.id);
-  const set = (nextDone, nextCount) => handlers.tick(objectiveData, nextDone, nextCount);
-  const counted = target !== null && target !== undefined;
-  const mapName = objectiveData.maps.find(m => row.maps.some(r => r.map === m)) ?? objectiveData.maps[0];
-  const items = objectiveData.items.slice(0, 6);
-  const fromScreenshot = objectiveData.doneSource === 'screenshot';
+const CARRIED = new Set(['plantItem', 'mark', 'useItem']); // what the guide calls "bring", as GuideBuilder does
 
-  return h('li', { class: `objective${done ? ' done' : ''}` },
-    h('div', { class: 'objective-bar' },
-      h('button', {
-        type: 'button', class: 'objective-main focus-inset', 'aria-pressed': done, 'aria-disabled': busy ? 'true' : null,
-        dataset: { focus: `obj:${objectiveData.id}` },
-        onclick: () => set(!done, counted ? (done ? 0 : target) : null),
-        title: `${fromScreenshot ? 'Read from your Tasks screenshot. ' : ''}${done ? 'Ticked. Press to undo.' : 'Press to tick as done.'}`,
-      },
-      h('span', { class: 'objective-type', title: typeName(objectiveData.type) }, icon(typeKey(objectiveData.type))),
-      h('span', { class: 'objective-text' },
-        objectiveData.text,
-        objectiveData.optional ? h('span', { class: 'optional' }, 'optional') : null,
-        objectiveData.foundInRaid ? h('span', { class: 'optional' }, 'found in raid') : null),
-      fromScreenshot ? h('span', { class: 'from-screenshot' }, icon('camera'), h('span', null, 'from screenshot')) : null,
-      h('span', { class: 'tick' }, done ? icon('check') : null, h('span', { class: 'visually-hidden' }, done ? 'done' : 'not done'))),
-      counted
-        ? h('span', { class: 'stepper', role: 'group', 'aria-label': 'How many are done' },
-          h('button', {
-            type: 'button', class: 'step', 'aria-label': 'One less', 'aria-disabled': busy || (count ?? 0) <= 0 ? 'true' : null,
-            dataset: { focus: `obj:${objectiveData.id}:minus` },
-            onclick: () => { if ((count ?? 0) > 0) set(false, (count ?? 0) - 1); },
-          }, icon('minus')),
-          h('span', { class: 'count', 'aria-live': 'polite' }, `${count ?? 0} / ${target}`),
-          h('button', {
-            type: 'button', class: 'step', 'aria-label': 'One more', 'aria-disabled': busy || (count ?? 0) >= target ? 'true' : null,
-            dataset: { focus: `obj:${objectiveData.id}:plus` },
-            onclick: () => { if ((count ?? 0) < target) set((count ?? 0) + 1 >= target, (count ?? 0) + 1); },
-          }, icon('plus')))
-        : null,
-      objectiveData.pinIds.length
-        ? h('button', {
-          type: 'button', class: 'pin-link', dataset: { focus: `obj:${objectiveData.id}:map` },
-          onclick: () => handlers.showOnMap(mapName, objectiveData.id),
-          title: 'Show this objective on the map',
-        }, icon('maps'), h('span', null, 'On map'))
-        : null),
-    items.length && !objectiveData.build
-      ? h('div', { class: 'objective-items' },
-        h('span', { class: 'objective-items-label' },
-          objectiveData.items.length === 1 ? 'Item:' : objectiveData.anyItem ? 'Any of:' : 'All of:'),
-        h('ul', null, items.map(item => h('li', null, itemIcon(item, 'small'), h('span', { class: 'visually-hidden' }, item.name)))),
-        objectiveData.items.length > 1
-          ? h('span', { class: 'objective-items-label' }, objectiveData.items.length > items.length ? `and ${objectiveData.items.length - items.length} more` : '')
-          : h('span', { class: 'objective-item-name' }, items[0].count > 1 ? `${items[0].name} x${items[0].count}` : items[0].name))
-      : null,
-    conditionList(objectiveData, objectiveData.id, { opened: handlers.opened }));
+// An objective of quests.get, as the list of steps takes it.
+function stepOf(objective, row, handlers) {
+  const carried = CARRIED.has(objective.type);
+  return {
+    ...objective,
+    bring: carried ? objective.items : [],
+    items: carried ? [] : objective.items,
+    maps: objective.maps.map(map => ({ map, name: row.maps.find(m => m.map === map)?.name ?? handlers.mapName(map) })),
+  };
+}
+
+// The quest's objectives, drawn as the guide draws its steps.
+function objectiveList(row, detail, handlers) {
+  const steps = detail.objectives.map(objective => stepOf(objective, row, handlers));
+  const maps = questMaps(steps, row.maps);
+  return h('ol', { class: 'steps', 'aria-label': 'Objectives' }, stepBlocks(steps).map((block, index) => {
+    const number = index + 1;
+    const key = `done:${row.id}:${block.key}`;
+    const done = block.steps.every(step => step.done);
+    const closed = done && !handlers.opened.has(key);
+    const content = blockContent(block.steps, { opened: handlers.opened });
+    const view = createBlock();
+    view.update({
+      number,
+      done,
+      closed,
+      key,
+      onFold: () => handlers.fold(key),
+      made: block.steps.map((step, i) => stepRow(step, {
+        number,
+        focus: `obj:${step.id}`,
+        tick: (nextDone, count) => {
+          if (nextDone) handlers.opened.delete(key); // a finished block folds, also one opened before
+          handlers.tick(step, nextDone, count);
+        },
+        busy: handlers.busy.has(step.id),
+        closed,
+        chip: mapWords(step, maps),
+        tags: [
+          step.optional ? h('span', { class: 'optional' }, 'optional') : null,
+          i === 0 && content.fir ? h('span', { class: 'optional' }, 'found in raid') : null,
+          step.doneSource === 'screenshot' ? h('span', { class: 'from-screenshot' }, icon('camera'), h('span', null, 'from screenshot')) : null,
+        ].filter(Boolean),
+        actions: step.pinIds.length ? h('span', { class: 'qrow-actions' }, h('button', {
+          type: 'button', class: 'qact', 'aria-label': 'Show this objective on the map', title: 'Show this objective on the map',
+          dataset: { focus: `obj:${step.id}:map` },
+          onclick: () => handlers.showOnMap(step.maps.find(m => row.maps.some(r => r.map === m.map))?.map ?? step.maps[0]?.map, step.id),
+        }, icon('maps'))) : null,
+        picture: closed ? null : content.pictures.get(step.id),
+        slot: !closed && content.pictures.size > 0,
+      })),
+    });
+    fill(view.body, h('div', { class: 'qblock-detail' }, h('div', { class: 'qblock-info' }, content.lines, content.conditions)));
+    return view.el;
+  }));
 }
 
 function section(title, content, extra) {
@@ -157,8 +162,8 @@ function statusControl(row, handlers) {
   const current = row.source === 'manual' ? row.status : null;
   return section('Status', h('div', { class: 'status-control' },
     h('div', { class: 'segmented', role: 'group', 'aria-label': 'Set the status yourself' },
-      // a quest that is probably gone is never available, so that cannot be chosen
-      STATUS_CHOICES.filter(([value]) => !(row.removed && value === 'available')).map(([value, label]) => h('button', {
+      // a quest that is gone or of a past event is never available, so that cannot be chosen
+      STATUS_CHOICES.filter(([value]) => !((row.removed || row.eventOver || row.eventEndUnknown) && value === 'available')).map(([value, label]) => h('button', {
         type: 'button',
         'aria-pressed': current === value,
         'aria-disabled': handlers.busy.has('status') ? 'true' : null,
@@ -170,28 +175,28 @@ function statusControl(row, handlers) {
 
 const guideLink = row => h('a', { class: 'btn', href: href('wiki', row.id), dataset: { focus: 'guide' } }, icon('list'), 'Guide');
 
-function unknownQuest(row, handlers) {
+// the player names a quest that no list has a name for
+function nameForm(row, handlers) {
   const draft = handlers.nameDraft.get() ?? (isNamed(row) ? row.name : '');
   const input = h('input', {
     class: 'field', type: 'text', maxlength: '80', value: draft, placeholder: 'For example: the Skier parts quest',
     'aria-label': 'Name for this quest', dataset: { focus: `name:${row.id}` }, autocomplete: 'off',
   });
   input.addEventListener('input', () => handlers.nameDraft.set(input.value));
+  return h('form', {
+    class: 'name-form',
+    // a name given by mistake is taken away with an empty one
+    onsubmit: event => { event.preventDefault(); if (input.value.trim() || isNamed(row)) handlers.saveName(input.value.trim()); },
+  }, input, h('button', { type: 'submit', class: 'btn primary', 'aria-disabled': handlers.busy.has('name') ? 'true' : null }, 'Save name'));
+}
+
+function unknownQuest(row, handlers) {
   return h('div', { class: 'detail' },
-    h('p', { class: 'unknown-text' }, row.fromGuides
-      ? 'tarkov.dev does not list this quest yet. Its guide is in our own words, from player guides, and the map has no pins for it.'
+    removedNote(row.removed, row.status, row.eventOver, row.eventEndUnknown),
+    h('p', { class: 'unknown-text' }, row.oldName
+      ? 'tarkov.dev does not list this quest, so there are no objectives, pictures or map pins. Its name is from the app\'s own list of old and event quests.'
       : 'tarkov.dev does not list this quest, so there are no objectives, pictures or map pins. The logs give only the trader and when it started. You can give it a name to tell it apart.'),
-    row.likelyNames.length ? h('div', { class: 'likely-names' },
-      h('p', { class: 'hint' }, 'Going by what you have finished, it may be one of these. Pick one if the game calls it that.'),
-      row.likelyNames.map(name => h('button', {
-        type: 'button', class: 'btn small', 'aria-disabled': handlers.busy.has('name') ? 'true' : null,
-        dataset: { focus: `likely:${row.id}:${name}` }, onclick: () => handlers.saveName(name),
-      }, name))) : null,
-    h('form', {
-      class: 'name-form',
-      // a name given by mistake is taken away with an empty one
-      onsubmit: event => { event.preventDefault(); if (input.value.trim() || isNamed(row)) handlers.saveName(input.value.trim()); },
-    }, input, h('button', { type: 'submit', class: 'btn primary', 'aria-disabled': handlers.busy.has('name') ? 'true' : null }, 'Save name')),
+    row.oldName ? null : nameForm(row, handlers),
     facts(row, handlers),
     h('div', { class: 'detail-actions' }, guideLink(row)),
     statusControl(row, handlers));
@@ -210,8 +215,9 @@ export function questDetail(row, detail, handlers) {
       h('div', { class: 'detail-picture' },
         image(detail.imageUrl, { eager: true, fallback: () => h('div', { class: 'picture-missing' }, icon('camera'), h('span', null, 'No picture')) })),
       h('div', { class: 'detail-info' },
-        removedNote(row.removed, row.status),
+        removedNote(row.removed, row.status, row.eventOver, row.eventEndUnknown),
         borrowedNote(detail.otherMode),
+        guidesNote(row.fromGuides),
         detail.description ? h('p', { class: 'description' }, detail.description) : null,
         facts(row, handlers),
         h('h3', null, 'Requirements'),
@@ -224,13 +230,16 @@ export function questDetail(row, detail, handlers) {
           wiki
             ? h('a', { class: 'btn', href: href('wiki', row.id, { tab: 'wiki' }), dataset: { focus: 'wiki' } }, icon('wiki'), 'Wiki page')
             : h('span', { class: 'no-wiki' }, icon('wiki'), 'No wiki page')))),
-    section('Objective(s)',
-      detail.objectives.length
-        ? h('ul', { class: 'objectives' }, detail.objectives.map(o => objective(o, row, handlers)))
-        : h('p', { class: 'hint' }, 'No objectives listed for this quest.'),
-      h('span', { class: 'cannot-know' }, icon('info'), 'Tick what you have done: the game does not log this.')),
-    required.length ? section('Required keys', h('ul', { class: 'item-row' }, required.map(item => itemTile(item)))) : null,
-    equipment.length ? section('Initial equipment', h('ul', { class: 'item-row' }, equipment.map(item => itemTile(item)))) : null,
-    rewards.length ? section('Rewards', h('ul', { class: 'item-row' }, rewards.map(rewardTile))) : null,
+    // as in the guide: the steps, and beside them on a wide window what the quest needs and gives
+    h('div', { class: 'detail-body' },
+      h('div', { class: 'detail-main' }, section('Objective(s)',
+        detail.objectives.length
+          ? objectiveList(row, detail, handlers)
+          : h('p', { class: 'hint' }, 'No objectives listed for this quest.'),
+        h('span', { class: 'cannot-know' }, icon('info'), 'Tick what you have done: the game does not log this.'))),
+      required.length || equipment.length || rewards.length ? h('div', { class: 'detail-side' },
+        required.length ? section('Required keys', h('ul', { class: 'item-row' }, required.map(item => itemTile(item)))) : null,
+        equipment.length ? section('Initial equipment', h('ul', { class: 'item-row' }, equipment.map(item => itemTile(item)))) : null,
+        rewards.length ? section('Rewards', h('ul', { class: 'item-row' }, rewards.map(rewardTile))) : null) : null),
     statusControl(row, handlers));
 }

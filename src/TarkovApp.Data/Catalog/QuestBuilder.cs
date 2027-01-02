@@ -59,9 +59,13 @@ internal sealed class QuestBuilder
     private Quest Build(TaskDto task)
     {
         var mainMap = _maps.BaseOf(task.Map);
+        var added = _raw.Added.GetValueOrDefault(task.Id!);
         var objectives = (task.Objectives ?? [])
             .Where(objective => objective.Id is not null && objective.Type is not null)
             .Select(objective => Build(objective, mainMap))
+            .Select(objective => added is null
+                ? objective
+                : objective with { Confirmed = added.Confirmed.GetValueOrDefault(objective.Id, true) })
             .ToList();
 
         var neededKeys = (task.NeededKeys ?? [])
@@ -93,6 +97,11 @@ internal sealed class QuestBuilder
             Name = QuestName(task),
             OtherMode = _raw.Borrowed.GetValueOrDefault(task.Id!),
             Removed = RemovedQuests.Known.ContainsKey(task.Id!),
+            FromGuides = added is not null,
+            EventOverAsOf = added?.EventOverAsOf,
+            EventEndUnknown = added is { EventEndUnknown: true },
+            Note = added?.Note,
+            NoteChecked = added?.NoteChecked == true,
             Trader = TraderOf(task.Trader),
             Type = TypeOf(objectives),
             LoyaltyLevel = (task.TraderRequirements ?? [])

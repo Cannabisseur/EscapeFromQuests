@@ -324,8 +324,61 @@ export function createMapsScreen(app) {
     const wanted = ui.pending;
     if (!wanted || !ui.detail || (!ui.view && !blank())) return;
     ui.pending = null;
-    if (wanted.pin) showPin(wanted.pin);
+    if (wanted.restore) putBack(wanted.restore);
+    else if (wanted.pin) showPin(wanted.pin);
     else showQuest(wanted.quest, wanted.objective, wanted.spot);
+  }
+
+  /* ---- back and forward --------------------------------------------------------------------- */
+
+  function snapshot() {
+    const map = ui.view?.leaflet;
+    return {
+      map: ui.map, floor: ui.floor, extra: ui.extra, anyOpen: ui.anyOpen, filters: { ...ui.filters },
+      selection: { ...ui.selection, pinIds: [...ui.selection.pinIds] },
+      view: map ? { center: map.getCenter(), zoom: map.getZoom() } : null,
+    };
+  }
+
+  // The map as it was left, once it is drawn: pins, what was pointed at, floor and view.
+  function putBack(state) {
+    Object.assign(ui, {
+      extra: state.extra, anyOpen: state.anyOpen, filters: { ...state.filters },
+      selection: { ...state.selection, pinIds: new Set(state.selection.pinIds) },
+    });
+    drawPins();
+    setFloor(state.floor);
+    if (state.view) ui.view?.leaflet.setView(state.view.center, state.view.zoom, { animate: false });
+    renderAll();
+  }
+
+  function restore(state) {
+    // as with a map picked from the tabs: looking elsewhere than the raid stops the following
+    const raid = raidNow();
+    if (raid && state.map !== raid.map) ui.follow = false;
+    ui.pending = { restore: state };
+    if (!ui.loaded) {
+      ui.loaded = true;
+      ui.map = state.map;
+      start();
+    } else if (state.map && state.map !== ui.map) {
+      open(state.map);
+    } else {
+      comeBack();
+    }
+  }
+
+  // The same map again: it may not be built yet, and the raid may have changed while away.
+  function comeBack() {
+    if (!ui.view && ui.detail && !blank()) {
+      build();
+      return;
+    }
+    ui.view?.invalidate();
+    followRaid();
+    applyPending();
+    showPosition({ pan: false });
+    renderAll();
   }
 
   function showPosition({ pan }) {
@@ -617,7 +670,7 @@ export function createMapsScreen(app) {
   app.on('raid', raid => {
     if (!ui.loaded || el.hidden) return;
     if (raid && raid.map !== ui.map && ui.follow && isMap(raid.map)) {
-      go('maps', raid.map);
+      go('maps', raid.map, undefined, { replace: true });
       return;
     }
     showPosition({ pan: false });
@@ -627,7 +680,7 @@ export function createMapsScreen(app) {
   app.on('position', position => {
     if (!ui.loaded || el.hidden) return;
     if (position.map !== ui.map && ui.follow && isMap(position.map)) {
-      go('maps', position.map);
+      go('maps', position.map, undefined, { replace: true });
       return;
     }
     showPosition({ pan: true });
@@ -637,6 +690,11 @@ export function createMapsScreen(app) {
 
   return {
     el,
+    place: () => (ui.map ? `Maps: ${app.state.mapNames.get(ui.map) ?? ui.detail?.name ?? ui.map}` : 'Maps'),
+    isAt: route => !route.params.get('quest') && !route.params.get('pin') && (!route.arg || route.arg === ui.map),
+    snapshot,
+    restore,
+    scrollers: () => ({ list: lists }),
     show(route) {
       const name = route.arg || null;
       const quest = route.params.get('quest');
@@ -649,14 +707,8 @@ export function createMapsScreen(app) {
         start();
       } else if (name && name !== ui.map) {
         open(name);
-      } else if (!ui.view && ui.detail && !blank()) {
-        build();
       } else {
-        ui.view?.invalidate();
-        followRaid();
-        applyPending();
-        showPosition({ pan: false });
-        renderAll();
+        comeBack();
       }
     },
   };

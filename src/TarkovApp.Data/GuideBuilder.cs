@@ -117,7 +117,9 @@ public static class GuideBuilder
 
     /// <summary>What is not known about the quest, in plain words; null when nothing worth saying is missing.</summary>
     /// <param name="saved">Whether the player has saved a spot for a step, which then is not unknown any more.</param>
-    public static string? Missing(IReadOnlyList<GuideStepData> steps, Func<string, bool> saved, MapCatalog maps)
+    /// <param name="guides">The steps and places are of guides, not of the downloaded data.</param>
+    public static string? Missing(
+        IReadOnlyList<GuideStepData> steps, Func<string, bool> saved, MapCatalog maps, bool guides = false)
     {
         ArgumentNullException.ThrowIfNull(steps);
         ArgumentNullException.ThrowIfNull(saved);
@@ -128,14 +130,15 @@ public static class GuideBuilder
         }
 
         var sentences = new List<string>();
+        var (who, not, mark) = guides ? ("The guides", "do not", "mark") : ("The data", "does not", "marks");
         var places = steps.Where(step => Places.Contains(step.Objective.Type)).ToList();
         var unmarked = places.Count(step => step.Places.Count == 0 && !saved(step.Objective.Id));
         if (unmarked > 0)
         {
             sentences.Add(
-                places.Count == 1 ? "The data does not mark where the place is."
-                : unmarked == places.Count ? $"The data marks none of the {places.Count} places."
-                : $"The data does not mark {unmarked} of the {places.Count} places.");
+                places.Count == 1 ? $"{who} {not} mark where the place is."
+                : unmarked == places.Count ? $"{who} {mark} none of the {places.Count} places."
+                : $"{who} {not} mark {unmarked} of the {places.Count} places.");
         }
 
         var blank = steps.SelectMany(step => step.Maps)

@@ -28,8 +28,11 @@ export function createMiniMaps(app, scroller, open) {
     return details.get(map);
   }
 
-  /** The small map of one step: `step` is the guide's GuideStep, which has at least one spot. */
-  function create(step) {
+  /**
+   * The small map of one step: `step` is the guide's GuideStep, which has at least one spot. `named` puts
+   * the map's name under it, which a quest on one map has already said.
+   */
+  function create(step, { named = true } = {}) {
     const spots = step.spots;
     let at = 0;
     let isNear = false;
@@ -109,8 +112,9 @@ export function createMiniMaps(app, scroller, open) {
       const name = app.state.mapNames.get(spot.map) ?? spot.map;
       button.setAttribute('aria-label', `Open the ${name} map at this spot`);
       button.title = `Open the ${name} map here`;
-      fill(caption, h('span', null, [name, spot.floor].filter(Boolean).join(' · ')),
-        spot.mine ? h('span', { class: 'guide-mine' }, 'your spot') : null);
+      // without the map's name the ground floor goes unsaid too
+      const where = [named ? name : null, named || spot.floor !== 'Ground' ? spot.floor : null].filter(Boolean).join(' · ');
+      fill(caption, where ? h('span', null, where) : null, spot.mine ? h('span', { class: 'guide-mine' }, 'your spot') : null);
       count.textContent = `${at + 1} of ${spots.length}`;
       if (!isNear) return;
       const mine = ++token;

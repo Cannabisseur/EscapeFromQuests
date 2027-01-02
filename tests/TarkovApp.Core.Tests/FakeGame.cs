@@ -126,7 +126,8 @@ internal sealed class FakeSession
         time,
         $"WebSocketSharp - message received: NOTIFICATION {_game.NextId()} {name} [{JsonSerializer.Serialize(body)}]");
 
-    public object Chat(string time, string questId, int type, string? id = null, bool repeatable = false)
+    public object Chat(
+        string time, string questId, int type, string? id = null, bool repeatable = false, string? template = null)
     {
         var suffix = type switch { 10 => "description", 11 => "failMessageText", _ => "successMessageText" };
         return new
@@ -141,7 +142,7 @@ internal sealed class FakeSession
                 type,
                 dt = Time(time).ToUnixTimeSeconds(),
                 text = "text with { braces } and \"quotes\" [ " + Ids.Nickname,
-                templateId = repeatable ? $"{questId} {suffix} {Ids.Trader} 0" : $"{questId} {suffix}",
+                templateId = template ?? (repeatable ? $"{questId} {suffix} {Ids.Trader} 0" : $"{questId} {suffix}"),
             },
         };
     }

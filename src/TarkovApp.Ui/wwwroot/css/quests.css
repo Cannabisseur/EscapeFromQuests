@@ -523,10 +523,40 @@ th[aria-sort='descending'] .sort {
 /* Opened quest */
 
 .detail {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 0.9rem;
+}
+
+/* as in the guide: the steps, and on a wide window what the quest needs and gives beside them */
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 56rem);
+  align-items: start;
+  gap: 1rem 1.2rem;
+}
+
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.detail-side .item-row {
+  justify-content: flex-start;
+}
+
+.detail-side .item-tile {
+  min-width: 0;
+}
+
+@container (min-width: 68rem) {
+  .detail-body {
+    grid-template-columns: minmax(0, 56rem) minmax(18rem, 28rem);
+  }
 }
 
 .detail-loading {
@@ -764,43 +794,6 @@ th[aria-sort='descending'] .sort {
   white-space: nowrap;
 }
 
-.pin-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0 1rem;
-  border-left: 3px solid #050505;
-  white-space: nowrap;
-}
-
-.pin-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.objective-items {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem 0.7rem;
-  padding: 0.35rem 0.6rem;
-  background: #0d0e0e;
-}
-
-.objective-items ul {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.objective-items-label {
-  color: var(--text-dim);
-}
-
-.objective-item-name {
-  font-size: max(17px, 1rem);
-  color: var(--text-body);
-}
-
 .item-row {
   display: flex;
   flex-wrap: wrap;
@@ -917,18 +910,6 @@ th[aria-sort='descending'] .sort {
   display: flex;
   gap: 0.5rem;
   max-width: 34rem;
-}
-
-.likely-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.5rem;
-  max-width: 52rem;
-}
-
-.likely-names .hint {
-  flex-basis: 100%;
-  color: var(--text-dim);
 }
 
 /* Probably finished */

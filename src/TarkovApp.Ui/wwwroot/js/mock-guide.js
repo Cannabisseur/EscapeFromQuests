@@ -14,7 +14,7 @@ const drawing = label => `data:image/svg+xml,${encodeURIComponent(
  * `quest(id)` is the row and `quests()` all of them, `detail(id)` what quests.get is made from, `maps` the
  * map files by name, `later(event, data)` raises an event after the answer.
  */
-export function createMockGuide({ quest, quests, detail, maps, taint, later, tips = () => [], extras = () => [], now = () => Date.now() }) {
+export function createMockGuide({ quest, quests, detail, maps, taint, later, tips = () => [], now = () => Date.now() }) {
   const saved = []; // { id, questId, objectiveId, map, x, y, z }
   let spotId = 0;
   const notes = new Map(); // "quest:step" -> text
@@ -54,25 +54,6 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
     });
   }
 
-  // The quest of the app's list of missing ones that this one is: by its id, or by its name and trader.
-  const plain = name => String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const extraOf = row => extras().find(q => q.id === row.id)
-    ?? extras().find(q => q.trader === row.trader.id && [q.name, ...q.aliases].some(name => plain(name) === plain(row.name)));
-
-  function guideSteps(row) {
-    const extra = extraOf(row);
-    return extra.steps.map(step => {
-      const objectiveId = `guide:${extra.key}:${step.id}`;
-      return {
-        objectiveId, type: 'other', text: taint(step.text), optional: false,
-        done: readDone.has(objectiveId) || row.status === 'complete', count: null, target: null, foundInRaid: false,
-        maps: step.maps, spots: savedSpots(objectiveId), bring: [], keys: [], tips: [],
-        note: noteOf(row.id, objectiveId), pictures: picturesOf(row.id, objectiveId), items: [], anyItem: false,
-        keyGroups: [], conditions: [], build: null, source: 'guides', confirmed: step.confirmed,
-      };
-    });
-  }
-
   const savedSpots = objectiveId => saved.filter(spot => spot.objectiveId === objectiveId).map(spot => ({
     id: spot.id, map: spot.map, x: spot.x, y: spot.y, z: spot.z, floor: floorName(maps.get(spot.map), spot), mine: true,
   }));
@@ -85,7 +66,7 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
     return keys.filter(key => names.has(key.name));
   };
 
-  function stepOf(questId, objective, keys) {
+  function stepOf(questId, objective, keys, fromGuides) {
     const own = keysOf(objective.id, keys);
     const carried = BROUGHT.has(objective.type);
     return {
@@ -109,8 +90,8 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
       keyGroups: own.map(key => [key]),
       conditions: objective.conditions ?? [],
       build: objective.build ?? null,
-      source: 'data',
-      confirmed: null,
+      source: fromGuides ? 'guides' : 'data',
+      confirmed: fromGuides ? true : null,
     };
   }
 
@@ -163,9 +144,15 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
     if (!row) throw new Error('There is no such quest.');
     const data = detail(id);
     const steps = row.known
-      ? ordered(data?.objectives ?? [], data?.startItems).map(objective => stepOf(id, objective, data.requiredKeys))
-      : row.fromGuides ? guideSteps(row) : screenSteps(row);
-    const extra = row.fromGuides ? extraOf(row) : null;
+      ? ordered(data?.objectives ?? [], data?.startItems).map(objective => stepOf(id, objective, data.requiredKeys, row.fromGuides))
+      : screenSteps(row);
+    const over = row.eventOver ? 'Its event is over.'
+      : row.eventEndUnknown && row.status !== 'complete' ? 'This is an event quest, and the event may be over. If the game no longer shows it, mark it as failed.' : null;
+    const said = row.known
+      ? [over, row.fromGuides ? 'tarkov.dev does not list this quest: its steps are in our own words, from player guides and public quest lists.' : null, missing(steps)]
+      : [over, steps.length ? 'tarkov.dev does not list this quest: these steps were read from your Tasks screenshot, without places or items.'
+        : row.oldName ? 'tarkov.dev does not list this quest, so there are no steps for it.'
+          : 'tarkov.dev does not list this quest. Open it on the game\'s Tasks screen and take a screenshot, and its objectives show here.'];
     const open = steps.filter(step => !step.done && !step.optional);
     const one = lists => lists.filter(items => items.length === 1).map(items => items[0]);
     const any = (lists, list) => lists.filter(items => items.length > 1).map(items => ({ list, items }));
@@ -185,86 +172,14 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
       handIn: one(handIn),
       note: noteOf(id, null),
       pictures: picturesOf(id, null),
-      missing: row.known ? missing(steps)
-        : extra ? 'tarkov.dev does not list this quest yet: these steps are in our own words, from player guides, and the map has no pins for them.'
-        : steps.length ? 'tarkov.dev does not list this quest: these steps were read from your Tasks screenshot, without places or items.'
-          : 'tarkov.dev does not list this quest. Open it on the game\'s Tasks screen and take a screenshot, and its objectives show here.',
+      missing: said.filter(Boolean).join(' ') || null,
       given: data?.startItems ?? [],
       choices: [...any(bring, 'bring'), ...any(handIn, 'handIn')],
-      tips: extra?.note ? [{ text: taint(extra.note), checked: extra.confirmed }] : tipsOf(id),
+      tips: tipsOf(id),
     };
   }
 
-  /* ---- the quests from player guides that no quest of the logs is: for the wiki only ---------------- */
-
-  const listId = extra => `guide:${extra.key}`;
   const wikiPage = name => `https://escapefromtarkov.fandom.com/wiki/${encodeURIComponent(name.replaceAll(' ', '_'))}`;
-  const entryOf = id => extras().find(extra => listId(extra) === id);
-  // the id the wiki shows an entry under: that of the quest of the logs that is it, once there is one
-  const shownAs = extra => [...quests()].find(row => row.fromGuides && extraOf(row) === extra)?.id ?? listId(extra);
-
-  function unseenRow(extra) {
-    const trader = [...quests()].find(row => row.trader.id === extra.trader)?.trader
-      ?? { id: extra.trader, name: 'Unknown trader', imageUrl: null };
-    return {
-      id: listId(extra), name: taint(extra.name), known: false, group: 'side',
-      trader: { ...trader, name: taint(trader.name) }, type: 'other', loyaltyLevel: null, minLevel: null,
-      maps: [...new Map(extra.steps.flatMap(step => step.maps).map(map => [map.map, map])).values()],
-      status: 'notSeen', source: 'none', since: null, objectivesDone: 0, objectivesTotal: 0, pinCount: 0,
-      removed: false, gameProgress: null, fromGuides: true, likelyNames: [],
-    };
-  }
-
-  const unseenDetail = extra => ({
-    ...unseenRow(extra),
-    description: null, imageUrl: null, wikiUrl: wikiPage(extra.name), objectives: [],
-    requirements: extra.after.map(key => {
-      const earlier = extras().find(other => other.key === key);
-      const id = shownAs(earlier);
-      const row = quest(id);
-      return { kind: 'quest', text: taint(`Complete ${earlier.name}`), met: row ? row.status === 'complete' : null, questId: id, counted: [] };
-    }),
-    requiredKeys: [], startItems: [],
-    rewards: extra.rewards ? [{ kind: 'other', text: taint(extra.rewards), item: null }] : [],
-    unlocks: extras().filter(other => other.after.includes(extra.key))
-      .map(other => ({ id: shownAs(other), name: taint(other.name) })),
-    fails: [], closes: [], restartable: false, otherMode: null,
-  });
-
-  const unseenGuide = extra => ({
-    questId: listId(extra),
-    steps: extra.steps.map(step => ({
-      objectiveId: `guide:${extra.key}:${step.id}`, type: 'other', text: taint(step.text), optional: false, done: false,
-      count: null, target: null, foundInRaid: false, maps: step.maps, spots: [], bring: [], keys: [], tips: [],
-      note: null, pictures: [], items: [], anyItem: false, keyGroups: [], conditions: [], build: null,
-      source: 'guides', confirmed: step.confirmed,
-    })),
-    bring: [], keys: [], handIn: [], note: null, pictures: [], given: [], choices: [],
-    fails: [], closes: [], unlock: [], restartable: false, otherMode: null, removed: false,
-    missing: 'From player guides, in our own words. It is not in your logs, so there is nothing to tick. '
-      + (extra.id ? 'It joins your quest by itself once your logs show it.'
-        : `To join it once you have it, choose "Name it" on the unknown quest from ${unseenRow(extra).trader.name} and give it this name.`),
-    tips: extra.note ? [{ text: taint(extra.note), checked: extra.confirmed }] : [],
-  });
-
-  // what a "guide:" id stands for now: the entry itself, or the quest that has taken its place
-  function resolve(id) {
-    const extra = entryOf(id);
-    if (!extra) return { id };
-    const now = shownAs(extra);
-    return now === id ? { id, extra } : { id: now };
-  }
-
-  function notSeen() {
-    const list = [];
-    const replaced = [];
-    for (const extra of extras()) {
-      const id = shownAs(extra);
-      if (id === listId(extra)) list.push(unseenRow(extra));
-      else replaced.push({ id: listId(extra), questId: id });
-    }
-    return { quests: list, replaced };
-  }
 
   // notes and pictures are kept on the player's quests alone
   const mustHave = questId => {
@@ -301,10 +216,7 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
   let offered = null; // the screenshot the last offer spoke of
 
   const methods = {
-    'guide.get': ({ id }) => {
-      const now = resolve(id);
-      return structuredClone(now.extra ? unseenGuide(now.extra) : guideOf(now.id));
-    },
+    'guide.get': ({ id }) => structuredClone(guideOf(id)),
     'guide.screenshots': args => screenshots(args),
     'spot.save': ({ questId, objectiveId, screenshot }) => {
       stepIn(questId, objectiveId);
@@ -401,7 +313,8 @@ export function createMockGuide({ quest, quests, detail, maps, taint, later, tip
     };
   }
 
-  const pageFor = row => (row.fromGuides ? wikiPage(extraOf(row).name) : null);
+  // an old quest had a page of its name, as the app takes it
+  const pageFor = row => (row?.oldName ? wikiPage(row.name) : null);
 
-  return { methods, withSpots, withSpotIds, offerFor, tickRead, extraOf, notSeen, resolve, unseenDetail, pageFor };
+  return { methods, withSpots, withSpotIds, offerFor, tickRead, pageFor, ordered };
 }

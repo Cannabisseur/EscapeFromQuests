@@ -3,7 +3,7 @@
 // progress here is ticked by hand (docs/CONTRACT.md, "Main story").
 import { fill, h } from '../dom.js';
 import { icon } from '../icons.js';
-import { go } from '../router.js';
+import { go, leaving } from '../router.js';
 import { itemTile } from '../ui/items.js';
 import { errorState, loadingState } from '../ui/states.js';
 
@@ -64,6 +64,7 @@ export function createStoryTab(app) {
   }
 
   function select(id) {
+    if (id !== ui.selected) leaving(); // another chapter is another place
     ui.selected = id;
     render();
     page.scrollTop = 0;
@@ -211,6 +212,12 @@ export function createStoryTab(app) {
 
   return {
     el,
+    snapshot: () => ({ selected: ui.selected }),
+    restore(state) {
+      ui.selected = state.selected;
+      this.show();
+    },
+    scrollers: () => ({ chapters: list, chapter: page }),
     show(route) {
       ui.asked = route?.params.get('start') ?? null;
       if (ui.loaded) {

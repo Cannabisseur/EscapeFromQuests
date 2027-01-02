@@ -40,11 +40,9 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
   let mapIndex;
   const rows = new Map();
   const originals = new Map();
-  const offered = new Map(); // the likely names of the rows that wait for one
   const maps = new Map();
   let details;
   let tips = [];
-  let extras = [];
   const pinIdsByObjective = new Map();
 
   const taint = value => (hostile ? `${value} ${HOSTILE}` : value);
@@ -55,10 +53,9 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
   });
 
   async function init() {
-    const [app, quests, allDetails, index, allTips, extraQuests] = await Promise.all(
-      ['app.json', 'quests.json', 'quest-details.json', 'maps.json', 'tips.json', 'extra.json'].map(load));
+    const [app, quests, allDetails, index, allTips] = await Promise.all(
+      ['app.json', 'quests.json', 'quest-details.json', 'maps.json', 'tips.json'].map(load));
     tips = allTips.tips;
-    extras = extraQuests.quests;
     await story.init();
     appState = app.appState;
     suggestions = app.suggestions;
@@ -67,7 +64,6 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
     for (const row of quests.rows) {
       rows.set(row.id, row);
       originals.set(row.id, { status: row.status, source: row.source, since: row.since });
-      if (row.likelyNames.length) offered.set(row.id, row.likelyNames);
     }
     for (const entry of mapIndex) {
       const file = await load(`map-${entry.map}.json`);
@@ -121,7 +117,7 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
       description: detail.description === null ? (hostile ? HOSTILE : null) : taint(detail.description),
       imageUrl: detail.imageUrl,
       wikiUrl: hostile ? 'javascript:alert(1)' : detail.wikiUrl ?? guides.pageFor(rows.get(id)),
-      objectives: detail.objectives.map(o => ({
+      objectives: guides.ordered(detail.objectives, detail.startItems).map(o => ({
         ...o,
         text: taint(o.text),
         pinIds: row.status === 'active' && !o.done ? [...(pinIdsByObjective.get(o.id) ?? [])] : [],
@@ -313,15 +309,8 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
     },
     'quests.name': ({ id, name }) => {
       const row = rows.get(id);
-      if (!row || row.known) throw new Error('Only unknown quests can be named.');
+      if (!row || row.known || row.oldName) throw new Error('Only unknown quests can be named.');
       row.name = String(name).trim();
-      // a name of the app's list of missing quests brings that quest's guide
-      const extra = guides.extraOf(row);
-      // without a name of the player's, a quest known by its id keeps the list's
-      if (!row.name && extra?.id === row.id) row.name = extra.name;
-      row.fromGuides = Boolean(extra);
-      row.maps = extra ? [...new Map(extra.steps.flatMap(step => step.maps).map(map => [map.map, map])).values()] : [];
-      row.likelyNames = row.name ? [] : offered.get(id) ?? [];
       later('quests.changed');
       return rowOf(id);
     },
@@ -364,22 +353,16 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
 
   const guides = createMockGuide({
     quest: id => rows.get(id), quests: () => rows.values(), detail: id => details[id], maps, taint, later,
-    tips: () => tips, extras: () => extras, now,
+    tips: () => tips, now,
   });
   Object.assign(methods, guides.methods);
   const mapsGet = methods['maps.get'];
   methods['maps.get'] = args => guides.withSpots(mapsGet(args));
   const questsGet = methods['quests.get'];
-  methods['quests.get'] = ({ id }) => {
-    const now = guides.resolve(id);
-    return now.extra ? guides.unseenDetail(now.extra) : guides.withSpotIds(questsGet({ id: now.id }));
-  };
-  // the quests player guides name that are not in the logs: none in the states without any quest
-  methods['quests.notSeen'] = () => (scenario === 'empty' || appState.mode === 'regular'
-    ? { quests: [], replaced: [] } : guides.notSeen());
+  methods['quests.get'] = args => guides.withSpotIds(questsGet(args));
   const objectivesSet = methods['objectives.set'];
   methods['objectives.set'] = args => {
-    if (!/^(screen|guide):/.test(String(args.objectiveId))) return objectivesSet(args);
+    if (!String(args.objectiveId).startsWith('screen:')) return objectivesSet(args);
     guides.tickRead(args);
     return questsGet({ id: args.questId });
   };

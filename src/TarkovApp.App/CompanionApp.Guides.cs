@@ -34,7 +34,7 @@ public sealed partial class CompanionApp
     private async Task<Guide> GuideAsync(string questId, CancellationToken cancellationToken)
     {
         var view = await ViewAsync(cancellationToken).ConfigureAwait(false);
-        return view.GuideToRead(questId) ?? throw new ContractException("There is no such quest.");
+        return view.Guide(questId) ?? throw new ContractException("There is no such quest.");
     }
 
     // "objectives.set" for a quest the data does not know: its steps are the ones read from screenshots.

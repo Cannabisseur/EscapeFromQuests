@@ -7,7 +7,7 @@ import { fill, h, image, safeWikiUrl } from '../dom.js';
 import { STATUS_ICON, STATUS_WORD, roman, typeKey } from '../format.js';
 import { icon } from '../icons.js';
 import { recall, remember } from '../app.js';
-import { go, href } from '../router.js';
+import { go, leaving, moved } from '../router.js';
 import { countedQuests } from '../ui/before.js';
 import { emptyState, errorState, loadingState } from '../ui/states.js';
 import { itemTile, rewardTile } from '../ui/items.js';
@@ -21,9 +21,8 @@ const STATUSES = [
   ['complete', 'Completed'],
   ['failed', 'Failed'],
 ];
-const GROUPS = [...STATUSES, ['notSeen', 'Not in your logs']];
 // shorter words for the filter, so that they fit its box in a small window
-const STATUS_FILTERS = [['', 'All statuses'], ['open', 'Active or available'], ...STATUSES, ['notSeen', 'Not in logs']];
+const STATUS_FILTERS = [['', 'All statuses'], ['open', 'Active or available'], ...STATUSES];
 const ANY_LOCATION = '*';
 const REFUSED = 'That link leaves the wiki, so it was not opened.';
 const DIALOGS = 'dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"]';
@@ -42,7 +41,7 @@ export function createWikiScreen(app) {
     filters: recall('wiki-filters', { trader: '', map: '', status: '' }),
     closed: recall('wiki-header-closed', false),
     selected: null, // quest id
-    asideOpen: false, // the group of quests probably gone from the game
+    asideOpen: false, // the group of past events and removed quests
     asked: null, // a quest asked for before the list was there
     askedTab: null, // ... and the tab it was asked for with
     tab: 'guide', // or 'wiki'
@@ -51,7 +50,6 @@ export function createWikiScreen(app) {
     view: null, // the last wiki.changed
     note: '',
     details: new Map(), // id -> { data } | { error }
-    replaced: new Map(), // "guide:" id -> the quest that has taken the place of that entry
   };
 
   /* ---- the list ---------------------------------------------------------------------------- */
@@ -97,14 +95,16 @@ export function createWikiScreen(app) {
     type: 'button', class: 'btn small wiki-tool', title: label, 'aria-label': label,
     onclick: event => { if (event.currentTarget.getAttribute('aria-disabled') !== 'true') wikiGo(action); },
   }, icon(iconName));
-  const back = tool('back', 'Back', 'back');
-  const forward = tool('forward', 'Forward', 'forward');
-  const reload = tool('refresh', 'Reload', 'reload');
+  // named for what they move through: the bar at the top has the app's own Back and Forward
+  const back = tool('back', 'Previous wiki page', 'back');
+  const forward = tool('forward', 'Next wiki page', 'forward');
+  const reload = tool('refresh', 'Reload the wiki page', 'reload');
   const pageTitle = h('span', { class: 'wiki-page-title' });
   const spinner = h('span', { class: 'loading-bar wiki-loading', role: 'status', 'aria-label': 'Loading the page', hidden: true });
   const note = h('p', { class: 'wiki-note', role: 'status' });
   const problem = h('p', { class: 'wiki-problem', role: 'alert', hidden: true });
   const toolbar = h('div', { class: 'wiki-toolbar', role: 'toolbar', 'aria-label': 'Wiki page', hidden: true },
+    h('span', { class: 'wiki-toolbar-label', 'aria-hidden': 'true' }, 'In the wiki'),
     back, forward, reload, pageTitle, spinner, note, problem);
 
   const page = h('div', { class: 'wiki-page' });
@@ -195,11 +195,9 @@ export function createWikiScreen(app) {
     const token = ++loadToken;
     if (!quiet) { ui.rows = null; ui.error = null; renderList(); }
     try {
-      // the player's quests, and those only player guides know: these are listed here and nowhere else
-      const [rows, guides] = await Promise.all([app.call('quests.list'), app.call('quests.notSeen')]);
+      const rows = await app.call('quests.list');
       if (token !== loadToken) return;
-      ui.rows = [...rows, ...guides.quests];
-      ui.replaced = new Map(guides.replaced.map(entry => [entry.id, entry.questId]));
+      ui.rows = rows;
       ui.error = null;
     } catch (error) {
       if (token !== loadToken) return;
@@ -207,15 +205,7 @@ export function createWikiScreen(app) {
       else app.toast(`Could not refresh the quests: ${error.message}`, { kind: 'error' });
     }
     ui.loaded = ui.rows !== null;
-    if (ui.selected && ui.rows && !rowById(ui.selected)) {
-      // a quest from the guides that has since turned up in the logs: on to that one
-      const next = ui.replaced.get(ui.selected);
-      if (next) {
-        ui.asked = next;
-        ui.askedTab = ui.tab;
-      }
-      clearSelection();
-    }
+    if (ui.selected && ui.rows && !rowById(ui.selected)) clearSelection();
     renderList();
     renderHead();
     renderPage();
@@ -254,16 +244,22 @@ export function createWikiScreen(app) {
   function mark(id) {
     ui.selected = id;
     // a quest can join while another screen is on show, and the address is that screen's then
-    if (ui.active) history.replaceState(null, '', href('wiki', id));
+    if (ui.active) moved('wiki', id);
     renderList();
     list.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
   }
 
-  // A quest picked by the player: its guide, unless the wiki page was asked for.
-  async function choose(id, tab) {
+  // Picked on this screen: where you were is one step back.
+  function pick(id) {
+    if (id !== ui.selected) leaving();
+    choose(id);
+  }
+
+  // A quest picked by the player: its guide, unless the wiki page was asked for. `at` is a page of the wiki
+  // to come back to.
+  async function choose(id, tab, at) {
     ui.asked = null;
     ui.askedTab = null;
-    id = ui.replaced.get(id) ?? id; // an old link to a quest from the guides
     if (!rowById(id)) {
       app.toast('That quest is not in the list for this mode.', { kind: 'error' });
       return;
@@ -277,7 +273,7 @@ export function createWikiScreen(app) {
     await detailFor(id);
     if (ui.selected !== id) return;
     ui.choosing = false;
-    ui.pageUrl = safeWikiUrl(ui.details.get(id)?.data?.wikiUrl);
+    ui.pageUrl = safeWikiUrl(at) ?? safeWikiUrl(ui.details.get(id)?.data?.wikiUrl);
     if (ui.view && ui.view.url !== ui.pageUrl) ui.view = null; // the last page's title and error
     shownUrl = null; // ask for the page even if the view was last sent there
     renderHead();
@@ -304,7 +300,7 @@ export function createWikiScreen(app) {
     const row = ui.selected ? rowById(ui.selected) : null;
     const onGuide = Boolean(row) && ui.tab === 'guide';
     page.hidden = onGuide;
-    if (onGuide) guide.show(row.id, row.status);
+    if (onGuide) guide.show(row.id, row.status, row.maps);
     else if (row) guide.hide();
     else guide.clear();
   }
@@ -362,7 +358,7 @@ export function createWikiScreen(app) {
     return h('li', null, h('button', {
       type: 'button', class: `wiki-quest focus-inset status-${row.status}`, dataset: { id: row.id },
       'aria-current': row.id === ui.selected ? 'true' : 'false',
-      onclick: () => choose(row.id),
+      onclick: () => pick(row.id),
     },
     image(row.trader.imageUrl, { fallback: () => h('span', { class: 'initials' }, String(row.trader.name).slice(0, 2)), className: 'portrait' }),
     h('span', { class: 'wiki-quest-text' },
@@ -401,7 +397,7 @@ export function createWikiScreen(app) {
         : { iconName: 'quests', title: 'No quests yet', text: 'No quests are known for this mode.' }));
       return;
     }
-    fill(list, GROUPS.map(([status, label]) => {
+    fill(list, STATUSES.map(([status, label]) => {
       const group = found.filter(row => row.status === status).sort(byName);
       return group.length
         ? h('section', { class: 'wiki-group' }, h('h2', null, `${label} (${group.length})`), h('ul', null, group.map(entry)))
@@ -442,7 +438,7 @@ export function createWikiScreen(app) {
   /* ---- drawing the quest -------------------------------------------------------------------- */
 
   const questLink = (id, label) => (rowById(id)
-    ? h('button', { type: 'button', class: 'link', dataset: { focus: `quest:${id}` }, onclick: () => choose(id) }, label)
+    ? h('button', { type: 'button', class: 'link', dataset: { focus: `quest:${id}` }, onclick: () => pick(id) }, label)
     : h('span', null, label));
 
   const block = (title, content) => h('div', { class: 'wiki-block' }, h('h3', null, title), content);
@@ -452,7 +448,7 @@ export function createWikiScreen(app) {
   function facts(row, detail, { forGuide = false } = {}) {
     // the guide of a quest not started says at its top what it takes to get it
     const atTop = forGuide && (row.status === 'locked' || row.status === 'available');
-    const fromGuides = row.status === 'notSeen'; // its line is what the guides say, not all there may be
+    const { fromGuides } = row; // its line is what the guides say, not all there may be
     const needs = detail.requirements.filter(r => r.kind !== 'level' && r.kind !== 'loyalty'
       && !(atTop && !r.counted?.length && ['standing', 'questCount', 'dialogue', 'delay', 'other'].includes(r.kind)));
     const keys = detail.requiredKeys ?? [];
@@ -485,11 +481,18 @@ export function createWikiScreen(app) {
     return h('div', { class: 'wiki-columns' }, h('div', null, links), forGuide ? null : h('div', null, tasks), h('div', null, goods));
   }
 
+  // Said here once, so that the steps need not repeat it.
+  function mapLine(row) {
+    const names = row.maps.filter(m => m.map !== 'ground-zero-tutorial').map(m => m.name);
+    if (!names.length) return null;
+    // beyond a few, the buttons beside this line name them
+    return h('span', { class: 'wiki-maps' }, icon('maps'), names.length > 3 ? `${names.length} maps` : names.join(', '));
+  }
+
   function renderHead() {
     const row = ui.selected ? rowById(ui.selected) : null;
     head.hidden = !row;
     if (!row) return;
-    const unseen = row.status === 'notSeen'; // no pins of it on any map, and nothing kept of it
     const entryFor = ui.details.get(row.id);
     const detail = entryFor?.data;
     const pins = new Set(detail?.objectives.filter(o => o.pinIds.length).flatMap(o => o.maps) ?? []);
@@ -515,13 +518,14 @@ export function createWikiScreen(app) {
             h('span', null, `From ${row.trader.name}`),
             row.loyaltyLevel ? h('span', null, `Loyalty level ${roman(row.loyaltyLevel)}`) : null,
             row.minLevel ? h('span', null, `Player level ${row.minLevel}`) : null,
+            mapLine(row),
             statusChip(row.status))),
         h('div', { class: 'wiki-actions' },
           row.maps.map(map => h('button', {
             type: 'button', class: `btn small${pins.has(map.map) ? ' primary' : ''}`, dataset: { focus: `map:${map.map}` },
-            title: unseen ? `Open the ${map.name} map` : `Show this quest on the ${map.name} map`,
-            onclick: () => go('maps', map.map, unseen ? undefined : { quest: row.id }),
-          }, icon('maps'), unseen ? `Open ${map.name} map` : `Show on ${map.name}`)),
+            title: `Show this quest on the ${map.name} map`,
+            onclick: () => go('maps', map.map, { quest: row.id }),
+          }, icon('maps'), `Show on ${map.name}`)),
           row.known && ui.tab === 'wiki' ? toggle : null)),
       tabs(),
       row.known && !ui.closed && ui.tab === 'wiki'
@@ -529,7 +533,7 @@ export function createWikiScreen(app) {
           : entryFor?.error ? errorState('Could not load this quest', entryFor.error, async () => { await loadDetail(row.id); choose(row.id); })
             : h('p', { class: 'hint', role: 'status' }, 'Loading…'))
         : null);
-    guide.setFooter(detail && (row.known || unseen) ? facts(row, detail, { forGuide: true }) : null);
+    guide.setFooter(detail && row.known ? facts(row, detail, { forGuide: true }) : null);
     if (scrolled) head.querySelector('.wiki-facts')?.scrollTo(0, scrolled);
     if (focused) head.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }
@@ -601,11 +605,60 @@ export function createWikiScreen(app) {
     }
   });
 
+  /* ---- back and forward --------------------------------------------------------------------- */
+
+  function restore(state) {
+    ui.active = true;
+    Object.assign(ui, { search: state.search, filters: { ...state.filters }, closed: state.closed, asideOpen: state.asideOpen });
+    search.value = ui.search;
+    guide.reopen(state.guide);
+    if (!ui.loaded) {
+      ui.asked = state.selected;
+      ui.askedTab = state.tab;
+      load();
+    } else if (!state.selected) {
+      clearSelection();
+      renderList();
+    } else if (state.selected !== ui.selected) {
+      renderList();
+      choose(state.selected, state.tab, state.pageUrl);
+    } else {
+      ui.tab = state.tab;
+      if (state.pageUrl && state.pageUrl !== ui.pageUrl) {
+        ui.pageUrl = safeWikiUrl(state.pageUrl);
+        shownUrl = null;
+      }
+      renderList();
+      renderHead();
+      renderToolbar();
+      renderPage();
+      renderPanels();
+    }
+    schedule();
+  }
+
+  function isAt(route) {
+    const quest = route.arg || null;
+    const tab = route.params.get('tab');
+    return (!quest || quest === ui.selected) && (!tab || tab === ui.tab);
+  }
+
   renderList();
   renderPage();
 
   return {
     el,
+    place() {
+      const row = ui.selected ? rowById(ui.selected) : null;
+      return row ? `Wiki: ${questName(row)}` : 'Wiki';
+    },
+    isAt,
+    snapshot: () => ({
+      selected: ui.selected, tab: ui.tab, search: ui.search, filters: { ...ui.filters }, closed: ui.closed,
+      asideOpen: ui.asideOpen, pageUrl: ui.tab === 'wiki' ? ui.pageUrl : null, guide: guide.opened(),
+    }),
+    restore,
+    scrollers: () => ({ quests: list, guide: guide.el, facts: head.querySelector('.wiki-facts') }),
     show(route) {
       ui.active = true;
       if (route.arg) {

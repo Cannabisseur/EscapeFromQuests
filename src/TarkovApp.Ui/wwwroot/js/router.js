@@ -17,9 +17,23 @@ export function href(screen, arg, params) {
   return `#/${screen}${arg ? `/${encodeURIComponent(arg)}` : ''}${query ? `?${query}` : ''}`;
 }
 
-export function go(screen, arg, params) {
+let keeper = null; // keeps where you have been (history.js), once the app is up
+
+export const setKeeper = next => { keeper = next; };
+
+/** Goes to a screen. `replace` is for a move the player did not ask for, which Back need not undo. */
+export function go(screen, arg, params, options) {
   const target = href(screen, arg, params);
-  // The same address again (same link pressed twice) still has to act.
-  if (window.location.hash === target) window.dispatchEvent(new HashChangeEvent('hashchange'));
+  if (keeper) keeper.go(parseHash(target), options);
   else window.location.hash = target;
+}
+
+/** A screen calls this before it moves by itself to another thing, so that Back returns here. */
+export const leaving = () => keeper?.leaving();
+
+/** A screen says which thing it shows now, for the page's address. */
+export function moved(screen, arg) {
+  const target = href(screen, arg);
+  if (keeper) keeper.moved(parseHash(target));
+  else window.history.replaceState(null, '', target);
 }

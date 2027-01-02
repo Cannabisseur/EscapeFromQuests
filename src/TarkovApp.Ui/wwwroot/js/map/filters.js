@@ -25,6 +25,16 @@ export const FILTERS = KINDS.flatMap(({ id, label }) => (id === 'extract'
 /** Whether a pin shows with these filters on. */
 export const shownBy = on => pin => FILTERS.some(f => on[f.id] && f.has(pin));
 
+// Places you need whatever your quests are: hiding a quest leaves them on the map.
+const ALWAYS = new Set(['extract', 'transit']);
+
+/**
+ * Whether a pin shows with these quests hidden. A place several quests need has a pin for each of them, so
+ * it stays while one of them shows; what is pointed at now (`asked`, pin ids) shows all the same.
+ */
+export const questShown = (hidden, asked) => pin => !pin.questId || !hidden.has(pin.questId)
+  || ALWAYS.has(pin.kind) || asked.has(pin.id);
+
 // During a raid the extracts follow your side. The choice made outside a raid is kept apart, so it is
 // back when the raid ends; a change by hand during a raid holds for that raid.
 const OTHER = { pmc: 'scav', scav: 'pmc' };

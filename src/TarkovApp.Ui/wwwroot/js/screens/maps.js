@@ -9,7 +9,7 @@ import { floorsOf } from '../projection.js';
 import { createMapView, pinFace } from '../map/view.js';
 import { createHoverCard } from '../map/hover.js';
 import { renderLists, upperFloors } from '../map/lists.js';
-import { FILTERS, SIDE_WORDS, filtersNow, raidChanged, shownBy, switched } from '../map/filters.js';
+import { FILTERS, SIDE_WORDS, filtersNow, questShown, raidChanged, shownBy, switched } from '../map/filters.js';
 import { pinCard, pinPopup } from '../map/popups.js';
 import { spotPins, wantedSpot } from '../guide/map-spot.js';
 import { WORK_WORDS, workOf } from '../map/work.js';
@@ -48,6 +48,7 @@ export function createMapsScreen(app) {
     filters: { ...Object.fromEntries(FILTERS.map(f => [f.id, true])), ...recall('map-filters', {}) }, // your own choice
     raidFilters: recall('map-filters-raid', null), // extracts switched by hand during a raid
     drawnFilters: '', // what the pins were last drawn with
+    hiddenQuests: new Set(recall('map-hidden-quests', [])), // on every map, until you show them again
     noteClosed: null, // the raid whose extracts note was closed
     extractNames: recall('map-extract-names', true),
     placeNames: recall('map-place-names', true),
@@ -213,9 +214,27 @@ export function createMapsScreen(app) {
   function drawPins() {
     const on = filtersInForce();
     ui.drawnFilters = JSON.stringify(on);
-    ui.view?.setPins(ui.extra ? [...ui.detail.pins, ui.extra] : ui.detail.pins, { shown: shownBy(on), names: ui.extractNames });
+    const byKind = shownBy(on);
+    const byQuest = questShown(ui.hiddenQuests, ui.selection.pinIds);
+    ui.view?.setPins(ui.extra ? [...ui.detail.pins, ui.extra] : ui.detail.pins, { shown: pin => byKind(pin) && byQuest(pin), names: ui.extractNames });
     ui.view?.setLabels(ui.placeNames ? ui.detail.labels ?? [] : []);
     ui.view?.select(ui.selection);
+  }
+
+  // Your choice of the quests to see here. What was pointed at is let go, or it would stay in sight.
+  function hideQuests(ids, hide) {
+    for (const id of ids) {
+      if (hide) ui.hiddenQuests.add(id);
+      else ui.hiddenQuests.delete(id);
+    }
+    remember('map-hidden-quests', [...ui.hiddenQuests]);
+    if (hide && ids.includes(ui.selection.focus)) {
+      ui.selection = noSelection();
+      ui.extra = null;
+    }
+    drawPins();
+    renderSide();
+    renderNotes();
   }
 
   function setFloor(id) {
@@ -265,11 +284,8 @@ export function createMapsScreen(app) {
 
   function clearSelection() {
     ui.selection = noSelection();
-    if (ui.extra) {
-      ui.extra = null;
-      drawPins();
-    }
-    ui.view?.select(ui.selection);
+    ui.extra = null;
+    drawPins(); // a hidden quest that was pointed at goes again
     ui.view?.fit();
     setFloor('all');
     renderSide();
@@ -471,7 +487,9 @@ export function createMapsScreen(app) {
         questName,
         selection: ui.selection,
         anyOpen: ui.anyOpen,
+        hidden: ui.hiddenQuests,
         actions: {
+          hide: hideQuests,
           focus: focusPins,
           showObjective: showQuest,
           open: id => go('quests', '', { quest: id }),

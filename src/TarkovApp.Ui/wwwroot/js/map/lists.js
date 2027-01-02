@@ -30,17 +30,29 @@ export function upperFloors(pin, floors) {
   return floorsOf(pin, floors).filter(id => id !== floors[0].id).map(id => floors.find(f => f.id === id).name);
 }
 
-export function renderLists(container, { detail, questName, selection, anyOpen, actions }) {
+export function renderLists(container, { detail, questName, selection, anyOpen, hidden, actions }) {
   // Exits an objective names are quest places too; keys and boss areas are help, listed elsewhere.
   const pinned = detail.pins.filter(p => p.questId && !['key', 'boss'].includes(p.kind));
-  const keys = detail.pins.filter(p => p.kind === 'key');
+  const keys = detail.pins.filter(p => p.kind === 'key' && !hidden.has(p.questId));
   const here = detail.unplaced.filter(u => !u.anyMap);
   const anywhere = detail.unplaced.filter(u => u.anyMap);
   // A shared door or boss area names only one quest, so who it belongs to is asked when clicked.
   const hasHelp = entry => HELP.some(([kind, says]) => says.test(entry.hint ?? '') && detail.pins.some(p => p.kind === kind));
   const name = (questId, fallback) => questName(questId) ?? fallback ?? 'Quest';
 
+  // The eye shows or hides one quest: its pins on the map, and its objectives here.
+  const eye = (questId, label, place) => {
+    const off = hidden.has(questId);
+    return h('button', {
+      type: 'button', class: 'group-eye focus-inset', 'aria-pressed': !off, dataset: { focus: `eye:${questId}:${place}` },
+      'aria-label': `Show the objectives of ${label}`, title: off ? 'Hidden. Show this quest' : 'Hide this quest',
+      onclick: () => actions.hide([questId], !off),
+    }, icon(off ? 'eye-off' : 'eye'));
+  };
+  const groupClass = (questId, current) => `quest-group${current ? ' current' : ''}${hidden.has(questId) ? ' off' : ''}`;
+
   const heading = (questId, label, pins) => h('div', { class: 'group-head' },
+    eye(questId, label, pins ? 'pin' : 'list'),
     pins
       ? h('button', { type: 'button', class: 'group-name focus-inset', dataset: { focus: `quest:${questId}` }, title: 'Show these pins', onclick: () => actions.focus(pins, questId) }, label)
       : h('span', { class: 'group-name' }, label),
@@ -49,9 +61,9 @@ export function renderLists(container, { detail, questName, selection, anyOpen, 
   const pinnedGroups = [...groupBy(pinned, p => p.questId)].map(([questId, pins]) => {
     const label = name(questId, pins.find(p => p.kind === 'objective')?.title);
     const objectives = [...groupBy(pins, p => p.objectiveId ?? p.id)];
-    return h('li', { class: `quest-group${selection.quest === questId ? ' current' : ''}` },
+    return h('li', { class: groupClass(questId, selection.quest === questId) },
       heading(questId, label, pins),
-      h('ul', null, objectives.map(([objectiveId, places]) => {
+      hidden.has(questId) ? null : h('ul', null, objectives.map(([objectiveId, places]) => {
         const floors = [...new Set(places.flatMap(p => upperFloors(p, detail.floors)))];
         const current = places.some(p => selection.pinIds.has(p.id));
         const side = places[0].kind === 'extract' ? SIDES[places[0].faction] ?? 'Extract, side not known' : null;
@@ -78,10 +90,10 @@ export function renderLists(container, { detail, questName, selection, anyOpen, 
     h('span', { class: 'entry-note' }, [pin.subtitle, ...upperFloors(pin, detail.floors)].filter(Boolean).join(' · '))))));
 
   const unplacedGroups = items => [...groupBy(items, u => u.questId)].map(([questId, entries]) => h('li', {
-    class: `quest-group${selection.focus === questId ? ' current' : ''}`,
+    class: groupClass(questId, selection.focus === questId),
   },
   heading(questId, name(questId, entries[0].questName), null),
-  h('ul', null, entries.map(entry => {
+  hidden.has(questId) ? null : h('ul', null, entries.map(entry => {
     const content = [
       icon(entry.type ? actions.typeIcon(entry.type) : 'other'),
       h('span', { class: 'entry-text' }, entry.text,
@@ -103,7 +115,19 @@ export function renderLists(container, { detail, questName, selection, anyOpen, 
     actions.anyToggled(any.open);
   });
 
+  // All of them at once: hide all, then show the few you are here for.
+  const listed = [...new Set([...pinned, ...here, ...anywhere].map(entry => entry.questId))];
+  const off = listed.filter(id => hidden.has(id));
+  const allButton = (key, label, ids, hide) => h('button', {
+    type: 'button', class: 'link', dataset: { focus: key }, onclick: () => actions.hide(ids, hide),
+  }, label);
+  const all = listed.length ? h('div', { class: 'eye-all' },
+    h('span', { role: 'status' }, off.length ? `${plural(off.length, 'quest')} hidden` : 'The eye hides a quest'),
+    off.length ? allButton('eyes-show', 'Show all', off, false) : null,
+    off.length < listed.length ? allButton('eyes-hide', 'Hide all', listed, true) : null) : null;
+
   fill(container,
+    all,
     h('h2', null, 'Pinned here'),
     pinnedGroups.length ? h('ul', { class: 'groups' }, pinnedGroups) : h('p', { class: 'hint' }, 'No objective of an active quest has a position on this map.'),
     keys.length ? [h('h2', null, 'Keys your quests need'), h('ul', { class: 'groups keys' }, keyList)] : null,

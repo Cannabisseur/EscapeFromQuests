@@ -45,6 +45,7 @@ The app follows the look of the game's own menus, above all the character's Task
 - Wiki: read inside the app, never in the normal browser. No "open in browser" button and no external-link icon for wiki pages.
 - Map names: extracts and places are named on the map. Two toggle buttons, "Extract names" and "Place names", both on at first and remembered.
 - Extracts: separate toggles for PMC and Scav extracts, both on at first and remembered. Shared extracts show while either is on. The three kinds look different.
+- The list beside the map has an eye for each quest: off hides its pins and folds its objectives away, on every map, until it is on again (remembered). Exits and transits stay. "Show on the map" for a hidden quest shows it until "Show all" in the note. "Hide all" and "Show all" act on the quests of the open map.
 - Map pins: each kind of objective has its own pin (go to, pick up, plant, mark, kill, use, other), told apart by icon and shape or colour. Resting the pointer on a pin for half a second, or focusing it, opens a popup that says what it is.
 
 - Name shown to players: "Escape From Quests", short "EFQ".

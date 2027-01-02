@@ -289,6 +289,19 @@ public sealed partial class FullDataTests
     }
 
     [FullDataFact]
+    public void The_BTR_has_named_stops_on_three_maps()
+    {
+        var stops = Data.Maps.All.Where(map => map.BtrStops.Count > 0).ToDictionary(map => map.Map, map => map.BtrStops);
+
+        Assert.Equal(["lighthouse", "streets-of-tarkov", "woods"], stops.Keys.Order());
+        Assert.Equal((8, 6, 5), (stops["lighthouse"].Count, stops["streets-of-tarkov"].Count, stops["woods"].Count));
+        Assert.Contains("Scav Bunker", stops["woods"].Select(stop => stop.Name));
+        Assert.DoesNotContain("BTR stop", stops.Values.SelectMany(list => list).Select(stop => stop.Name));
+        Assert.All(stops, map => Assert.Equal(
+            map.Value.Count, Data.Pins.Detail(map.Key, [])!.Pins.Count(pin => pin is { Kind: "btr", QuestId: null })));
+    }
+
+    [FullDataFact]
     public async Task The_real_payloads_pass_the_built_in_checks_and_are_stored_trimmed()
     {
         using var folder = new TestFolder();

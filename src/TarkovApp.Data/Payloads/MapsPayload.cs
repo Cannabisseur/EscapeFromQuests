@@ -18,6 +18,16 @@ internal sealed class MapDto
     public List<TransitDto>? Transits { get; set; }
     public List<LockDto>? Locks { get; set; }
     public List<BossDto>? Bosses { get; set; }
+    public List<BtrStopDto>? BtrStops { get; set; }
+}
+
+/// <summary>A place where the BTR stops; x, y and z stand beside its name.</summary>
+internal sealed class BtrStopDto
+{
+    public string? Name { get; set; }
+    public double? X { get; set; }
+    public double? Y { get; set; }
+    public double? Z { get; set; }
 }
 
 // "switch" is left out on purpose: it is either false or a string.

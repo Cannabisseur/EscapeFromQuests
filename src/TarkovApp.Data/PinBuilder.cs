@@ -3,7 +3,7 @@ namespace TarkovApp.Data;
 /// <summary>
 /// Pins and unplaced objectives for a set of quests, leaving out finished objectives.
 /// <para>
-/// A pin of kind "objective" is an exact position from the data. Extracts and transits are always drawn; an extract
+/// A pin of kind "objective" is an exact position from the data. Extracts, transits and the BTR's stops are always drawn; an extract
 /// that an objective names is linked to it. Boss spawn areas and key doors are added as help for objectives that
 /// have no exact position, and those objectives stay in the unplaced list. An exit, door or boss area that several
 /// quests need has a pin for each of them.
@@ -131,6 +131,14 @@ public sealed class PinBuilder
             foreach (var transit in map.Transits.Where(t => Visible(map, t.Position.X, t.Position.Z)))
             {
                 pins.Add(TransitPin(map, transit));
+            }
+
+            foreach (var (stop, index) in map.BtrStops.Select((stop, index) => (stop, index)))
+            {
+                if (Visible(map, stop.Position.X, stop.Position.Z))
+                {
+                    pins.Add(StopPin(map, stop, index));
+                }
             }
         }
 
@@ -386,6 +394,17 @@ public sealed class PinBuilder
         Outline = transit.Outline,
         Title = transit.Name,
         Subtitle = "Transit",
+    };
+
+    private static Pin StopPin(MapInfo map, MapStop stop, int index) => new()
+    {
+        Id = $"btr:{map.Map}:{index}",
+        Kind = "btr",
+        X = stop.Position.X,
+        Y = stop.Position.Y,
+        Z = stop.Position.Z,
+        Title = stop.Name,
+        Subtitle = "BTR stop",
     };
 
     private static Pin BossPin(string id, MapBossArea area)

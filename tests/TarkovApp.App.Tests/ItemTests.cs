@@ -139,6 +139,26 @@ public sealed class ItemTests
     }
 
     [Fact]
+    public async Task What_to_bring_follows_the_open_steps_of_a_map_and_what_is_owned()
+    {
+        await using var app = await StartAsync();
+        Task<JsonElement> BringAsync() => app.CallAsync("maps.bring", new { map = "customs" });
+
+        var bring = await BringAsync();
+        var line = Assert.Single(bring.List("lines"));
+        Assert.Equal((Gather, "Gather", "mark", 2), (line.Text("questId"), line.Text("questName"), line.Text("type"), line.Number("count")));
+        Assert.Equal(Q.Marker, Assert.Single(line.List("items")).Text("id"));
+        Assert.False(bring.GetProperty("owned").TryGetProperty(Q.Marker, out _));
+
+        await app.CallAsync("items.setHave", new { id = Q.Marker, have = 1, haveFir = 0 });
+        Assert.Equal(1, (await BringAsync()).GetProperty("owned").GetProperty(Q.Marker).Number("have"));
+
+        await app.CallAsync("objectives.set", new { questId = Gather, objectiveId = "ee0000000000000000000a04", done = true });
+        Assert.Empty((await BringAsync()).List("lines"));
+        Assert.Equal("There is no such map.", await app.ErrorAsync("maps.bring", new { map = "nowhere" }));
+    }
+
+    [Fact]
     public async Task Open_quests_and_next_levels_or_everything_that_is_left()
     {
         await using var app = await StartAsync();

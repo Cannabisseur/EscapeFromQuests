@@ -120,6 +120,9 @@ public sealed record MapTransit(
     double? Bottom,
     IReadOnlyList<PinPoint>? Outline);
 
+/// <summary>A place where the BTR stops on its round, such as "Scav Bunker".</summary>
+public sealed record MapStop(string Name, MapPoint Position);
+
 /// <summary>A locked door or trunk and the key that opens it.</summary>
 public sealed record MapLock(string Id, string LockType, string KeyId, bool NeedsPower, MapPoint Position);
 
@@ -157,6 +160,7 @@ public sealed record MapInfo
     public IReadOnlyList<MapTransit> Transits { get; init; } = [];
     public IReadOnlyList<MapLock> Locks { get; init; } = [];
     public IReadOnlyList<MapBossArea> Bosses { get; init; } = [];
+    public IReadOnlyList<MapStop> BtrStops { get; init; } = [];
 
     public bool Drawable => Projection.Kind != "none";
 }

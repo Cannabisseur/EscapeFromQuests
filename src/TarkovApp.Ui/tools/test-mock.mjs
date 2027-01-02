@@ -29,6 +29,9 @@ const SHAPES = {
   Suggestion: 'id name reason',
   MapRow: 'map name drawable activeObjectives pinCount',
   MapDetail: 'map name projection floors labels pins unplaced',
+  MapBring: 'lines owned',
+  BringLine: 'questId questName objectiveId type text count foundInRaid questItem findOn anyMap items',
+  Owned: 'have haveFir',
   Label: 'text x z rotation size top bottom',
   Projection: 'kind url rotation transform bounds svgBounds tileSize minZoom maxZoom author licence',
   Floor: 'id name svgLayer tileUrl extents',
@@ -245,6 +248,23 @@ raised.forEach(s => shape(s, 'HideoutRow', 'hideout.set'));
 assert.equal(raised.find(s => s.id === station.id).level, station.maxLevel);
 const everything = await mock.request('items.needed', { scope: 'all' });
 assert.ok(!everything.items.some(row => row.sources.some(s => s.kind === 'hideout' && s.id === station.id)), 'built levels are left out');
+
+// What to take to a map: the steps its pins and lists show, and no others.
+let carried = 0;
+for (const { map } of await mock.request('maps.list')) {
+  const bring = await mock.request('maps.bring', { map });
+  shape(bring, 'MapBring', map);
+  Object.values(bring.owned).forEach(o => shape(o, 'Owned', map));
+  const detail = await mock.request('maps.get', { map });
+  const known = new Set([...detail.pins, ...detail.unplaced].map(entry => entry.objectiveId));
+  for (const line of bring.lines) {
+    shape(line, 'BringLine', map);
+    line.items.forEach(i => shape(i, 'Item', map));
+    assert.ok(line.count > 0 && known.has(line.objectiveId), `${line.questName}: ${line.text}`);
+  }
+  carried += bring.lines.length;
+}
+assert.ok(carried > 0, 'something to bring somewhere');
 
 // The main story: ten chapters, and start pins only while a chapter is not begun.
 const chapters = await mock.request('story.list');

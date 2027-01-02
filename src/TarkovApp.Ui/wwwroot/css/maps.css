@@ -276,6 +276,47 @@ button.entry:hover {
   margin-top: 0.35rem;
 }
 
+/* What to take along: the picture of the item beside what it is for */
+
+.bring {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.bring summary {
+  padding: 0.1rem 0.2rem;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.bring summary h2 {
+  display: inline;
+}
+
+.bring summary {
+  margin-top: 0.6rem;
+}
+
+.bring .groups {
+  gap: 2px;
+  margin-top: 0.35rem;
+}
+
+.bring .entry {
+  background: var(--row);
+  border-top: 0;
+}
+
+.bring .item-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.bring .item-icon img {
+  max-width: calc(2.6rem - 4px);
+  max-height: calc(2.6rem - 4px);
+}
+
 /* The map and what floats on it */
 
 .map-area {
@@ -434,6 +475,19 @@ button.entry:hover {
   padding: 0.35rem 0.7rem;
   background: rgba(13, 13, 12, 0.93);
   border: 1px solid #45463e;
+}
+
+.map-status.two {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+.map-status .near-stops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  grid-column: 1 / -1;
 }
 
 .map-status:empty {
@@ -601,6 +655,7 @@ button.entry:hover {
 .pin-extract { --pin: #8de736; }
 .pin-transit { --pin: #54c1ff; }
 .pin-boss { --pin: #ff6f61; }
+.pin-btr { --pin: #4fe0c0; }
 .pin-extract.faction-scav { --pin: #e3d9a0; }
 .pin-extract.faction-unknown { --pin: #c9ced3; }
 
@@ -691,6 +746,12 @@ button.entry:hover {
 .pin-key::before,
 .pin-boss::before {
   border-radius: 50%;
+}
+
+/* A stop on the road: a wide plate. */
+.pin-btr::before {
+  inset: 2px -1px;
+  border-radius: 7px;
 }
 
 /* Whose exit it is shows in the shape as well as the colour: PMC a square, Scav a hexagon, shared a

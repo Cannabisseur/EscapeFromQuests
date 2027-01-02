@@ -195,7 +195,7 @@ public sealed record Pin
 {
     public required string Id { get; init; }
 
-    /// <summary>objective, extract, transit, key, boss or story.</summary>
+    /// <summary>objective, extract, transit, btr, key, boss or story.</summary>
     public required string Kind { get; init; }
 
     public double X { get; init; }

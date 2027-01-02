@@ -120,6 +120,7 @@ public sealed partial class CompanionApp : IAsyncDisposable
                 "quests.dismissSuggestion" => await DismissSuggestionAsync(request, token).ConfigureAwait(false),
                 "maps.list" => (await ViewAsync(token).ConfigureAwait(false)).Maps(),
                 "maps.get" => await MapAsync(request.Text("map"), token).ConfigureAwait(false),
+                "maps.bring" => await BringAsync(request.Text("map"), token).ConfigureAwait(false),
                 "taskscreen.pending" => PendingReads(),
                 "taskscreen.recent" => RecentReads(),
                 "taskscreen.apply" => DecideRead(request, ScreenRead.Applied),

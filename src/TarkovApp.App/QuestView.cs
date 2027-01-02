@@ -203,6 +203,16 @@ internal sealed partial class QuestView
     /// <summary>Null for a map the data does not have.</summary>
     public MapDetail? Map(string name) => WithSpots(_data.Pins.Detail(name, _active, _done));
 
+    /// <summary>What the steps open on a map need taken there; null for a map the data does not have.</summary>
+    public IReadOnlyList<BringLine>? Bring(string name) => _data.Maps.Find(name) is { } map
+        ? BringBuilder.Lines(
+            _active.Select(_data.Quests.Find).OfType<Quest>().OrderBy(quest => quest.Name, StringComparer.OrdinalIgnoreCase),
+            map.Map, Mark)
+        : null;
+
+    private ObjectiveMark? Mark(string quest, string objective) =>
+        _ticks.TryGetValue((quest, objective), out var tick) ? new ObjectiveMark(tick.Done, tick.Count) : null;
+
     private QuestRow Row(Quest quest)
     {
         var state = _log.Quests.GetValueOrDefault(quest.Id);
@@ -338,8 +348,7 @@ internal sealed partial class QuestView
     public NeededInput NeededInput(Func<string, int?> hideoutLevel) => new()
     {
         Quest = id => Progress(id) ?? QuestProgress.NotStarted,
-        Objective = (quest, objective) =>
-            _ticks.TryGetValue((quest, objective), out var tick) ? new ObjectiveMark(tick.Done, tick.Count) : null,
+        Objective = Mark,
         Faction = _facts.Faction,
         HideoutLevel = hideoutLevel,
     };

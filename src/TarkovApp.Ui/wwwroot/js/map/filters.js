@@ -6,6 +6,7 @@ export const KINDS = [
   { id: 'key', label: 'Keys', one: 'Key your quest needs' },
   { id: 'extract', label: 'Extracts', one: 'Extract' },
   { id: 'transit', label: 'Transits', one: 'Transit' },
+  { id: 'btr', label: 'BTR stops', one: 'BTR stop' },
   { id: 'boss', label: 'Bosses', one: 'Boss area' },
 ];
 

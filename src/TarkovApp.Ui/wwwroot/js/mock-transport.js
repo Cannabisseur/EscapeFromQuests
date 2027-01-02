@@ -337,6 +337,8 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
     ...createItemMethods({
       load, scenario, taint,
       statusOf: id => rows.get(id)?.status,
+      openSteps: () => [...rows.values()].filter(row => row.status === 'active' && details[row.id])
+        .map(quest => ({ quest, steps: details[quest.id].objectives })),
       objectiveOf: (questId, objectiveId) => details[questId]?.objectives.find(o => o.id === objectiveId),
       changed: () => later('items.changed'),
     }),
@@ -367,7 +369,7 @@ export function createMockTransport({ load = fetchJson, params = new URLSearchPa
     return questsGet({ id: args.questId });
   };
 
-  const HANGS = new Set(['quests.list', 'maps.get', 'items.needed', 'story.list', 'operational.get', 'guide.get', 'stats.get']);
+  const HANGS = new Set(['quests.list', 'maps.get', 'maps.bring', 'items.needed', 'story.list', 'operational.get', 'guide.get', 'stats.get']);
   const request = async (method, args = {}) => {
     await whenReady();
     if (scenario === 'loading' && HANGS.has(method)) return new Promise(() => {});

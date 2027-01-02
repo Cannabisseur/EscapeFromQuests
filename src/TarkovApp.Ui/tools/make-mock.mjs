@@ -414,6 +414,10 @@ function staticPinsFor(base) {
         faction,
       }));
     }
+    for (const stop of map.btrStops ?? []) {
+      if (!visible(base, stop)) continue;
+      pins.push(pin({ x: stop.x, y: stop.y, z: stop.z, id: `btr:${base}:${pins.length}`, kind: 'btr', title: mapsTr(stop.name), subtitle: 'BTR stop' }));
+    }
     for (const transit of map.transits ?? []) {
       if (!visible(base, transit.position) || !once(`t/${transit.description}/${Math.round(transit.position.x / 10)}`)) continue;
       const id = `transit:${base}:${transit.id}:${pins.length}`;

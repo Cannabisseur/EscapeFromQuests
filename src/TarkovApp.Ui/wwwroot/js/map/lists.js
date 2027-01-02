@@ -4,6 +4,8 @@ import { fill, h } from '../dom.js';
 import { plural } from '../format.js';
 import { icon } from '../icons.js';
 import { floorsOf } from '../projection.js';
+import { itemIcon } from '../ui/items.js';
+import { bringNotes, bringRows } from './bring.js';
 
 // The hint of an objective that counts anywhere starts with the group's own title; drop that.
 const ANY_MAP = 'Any map';
@@ -30,7 +32,37 @@ export function upperFloors(pin, floors) {
   return floorsOf(pin, floors).filter(id => id !== floors[0].id).map(id => floors.find(f => f.id === id).name);
 }
 
-export function renderLists(container, { detail, questName, selection, anyOpen, hidden, actions }) {
+// The things to take along, above the quests they are for; a line with pins shows them.
+function bringList({ detail, bring, bringOpen, questName, mapName, selection, hidden, actions }) {
+  if (bring?.error) return h('p', { class: 'hint bring-failed' }, `Could not load what to bring: ${bring.error}`);
+  // a hidden quest that is pointed at counts while it is
+  const rows = bring ? bringRows(bring, line => !hidden.has(line.questId) || selection.focus === line.questId) : [];
+  if (!rows.length) return null;
+  const list = h('details', { class: 'bring', open: bringOpen || null },
+    h('summary', { dataset: { focus: 'bring' } }, h('h2', null, `Bring to this map (${rows.length})`)),
+    h('ul', { class: 'groups' }, rows.map(row => {
+      const steps = new Set(row.uses.map(use => use.objectiveId));
+      const pins = detail.pins.filter(pin => steps.has(pin.objectiveId));
+      const quests = new Set(row.uses.map(use => use.questId));
+      const content = [
+        row.items.length ? itemIcon({ ...row.items[0], foundInRaid: row.countFir > 0 }) : icon('plant'),
+        h('span', { class: 'entry-text' }, `${row.name}${row.count > 1 ? ` x${row.count}` : ''}`,
+          bringNotes(row, { questName, mapName, map: detail.map }).map(text => h('span', { class: 'entry-note' }, text))),
+      ];
+      const all = row.items.length > 1 ? row.items.map(item => item.name).join('\n') : null;
+      return h('li', null, pins.length
+        ? h('button', {
+          type: 'button', class: 'entry focus-inset', title: all ?? 'Show where', dataset: { focus: `bring:${row.key}` },
+          'aria-current': pins.every(pin => selection.pinIds.has(pin.id)) ? 'true' : null,
+          onclick: () => actions.focus(pins, quests.size === 1 ? row.uses[0].questId : null),
+        }, content)
+        : h('div', { class: 'entry plain', title: all }, content));
+    })));
+  list.addEventListener('toggle', () => actions.bringToggled(list.open));
+  return list;
+}
+
+export function renderLists(container, { detail, bring, bringOpen, questName, mapName, selection, anyOpen, hidden, actions }) {
   // Exits an objective names are quest places too; keys and boss areas are help, listed elsewhere.
   const pinned = detail.pins.filter(p => p.questId && !['key', 'boss'].includes(p.kind));
   const keys = detail.pins.filter(p => p.kind === 'key' && !hidden.has(p.questId));
@@ -127,6 +159,7 @@ export function renderLists(container, { detail, questName, selection, anyOpen, 
     off.length < listed.length ? allButton('eyes-hide', 'Hide all', listed, true) : null) : null;
 
   fill(container,
+    bringList({ detail, bring, bringOpen, questName, mapName, selection, hidden, actions }),
     all,
     h('h2', null, 'Pinned here'),
     pinnedGroups.length ? h('ul', { class: 'groups' }, pinnedGroups) : h('p', { class: 'hint' }, 'No objective of an active quest has a position on this map.'),

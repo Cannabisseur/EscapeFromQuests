@@ -82,6 +82,7 @@ public sealed class MapCatalog
                 Transits = Transits(members, raw, data),
                 Locks = Locks(members),
                 Bosses = Bosses(members, raw),
+                BtrStops = BtrStops(members, raw),
             };
             maps.Add(info);
 
@@ -252,6 +253,26 @@ public sealed class MapCatalog
         }
 
         return transits;
+    }
+
+    private static List<MapStop> BtrStops(List<MapDto> members, RawData raw)
+    {
+        var stops = new List<MapStop>();
+        foreach (var stop in members.SelectMany(map => map.BtrStops ?? []))
+        {
+            if (stop is not { X: { } x, Z: { } z })
+            {
+                continue;
+            }
+
+            var position = new MapPoint(x, stop.Y ?? 0, z);
+            if (!stops.Any(other => Near(other.Position, position, 10)))
+            {
+                stops.Add(new MapStop(Words.Find(raw.MapsEn, stop.Name) ?? "BTR stop", position));
+            }
+        }
+
+        return stops;
     }
 
     private static List<MapLock> Locks(List<MapDto> members)

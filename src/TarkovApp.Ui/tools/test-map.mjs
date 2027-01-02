@@ -2,6 +2,8 @@
 // popup and hover card say, and where the arrow keys lead from a pin.
 // Run: node src/TarkovApp.Ui/tools/test-map.mjs
 import assert from 'node:assert/strict';
+import { bringNotes, bringRows } from '../wwwroot/js/map/bring.js';
+import { fromYou, nearStops, wayTo } from '../wwwroot/js/map/btr.js';
 import { FILTERS, filtersNow, questShown, raidChanged, shownBy, switched } from '../wwwroot/js/map/filters.js';
 import { pinAfter } from '../wwwroot/js/map/keys.js';
 import { renderLists } from '../wwwroot/js/map/lists.js';
@@ -116,7 +118,7 @@ console.log('ok  pin popup and hover card');
 
 /* ---- the list beside the map --------------------------------------------------------------------- */
 
-const beside = (hidden, hide = () => {}) => {
+const beside = (hidden, hide = () => {}, more = {}) => {
   const box = document.createElement('div');
   renderLists(box, {
     detail: {
@@ -129,7 +131,10 @@ const beside = (hidden, hide = () => {}) => {
     selection: { quest: null, focus: null, pinIds: new Set() },
     anyOpen: false,
     hidden: new Set(hidden),
-    actions: { hide, focus() {}, open() {}, showObjective() {}, anyToggled() {}, typeIcon: type => type },
+    bringOpen: true,
+    mapName: map => map,
+    actions: { hide, focus() {}, open() {}, showObjective() {}, anyToggled() {}, bringToggled() {}, typeIcon: type => type },
+    ...more,
   });
   return box;
 };
@@ -150,6 +155,60 @@ press(beside(['q2', 'elsewhere'], (ids, on) => calls.push([ids, on])), 'eyes-sho
 press(beside(['q2'], (ids, on) => calls.push([ids, on])), 'eyes-hide');
 assert.deepEqual(calls, [[['q2'], true], [['q2'], false], [['q2'], false], [['q1', 'q2'], true]], 'all means those of this map');
 console.log('ok  quests shown and hidden one by one');
+
+/* ---- what to bring ------------------------------------------------------------------------------- */
+
+const need = (questId, objectiveId, type, count, ids, more) => ({
+  questId, questName: `Quest ${questId}`, objectiveId, type, text: 'Do it', count, foundInRaid: false, questItem: false,
+  findOn: null, anyMap: false, items: ids.map(id => ({ id, name: `Item ${id}`, iconUrl: null, count })), ...more,
+});
+const bring = {
+  lines: [
+    need('q1', 'o1', 'plantItem', 2, ['a'], { foundInRaid: true }), need('q2', 'o2', 'mark', 1, ['a']),
+    need('q1', 'o1b', 'plantItem', 1, ['a']), need('q2', 'o4', 'useItem', 1, ['c', 'b', 'd', 'e']),
+    need('q1', 'o5', 'plantQuestItem', 1, ['Aa'], { questItem: true, findOn: ['Woods'] }),
+  ],
+  owned: { a: { have: 1, haveFir: 1 } },
+};
+const say = { questName: () => null, mapName: map => map, map: 'customs' };
+const rowsFor = (...off) => bringRows(bring, line => !off.includes(line.questId));
+assert.deepEqual(rowsFor().map(row => [row.name, row.count]), [
+  ['Any of: Item c, Item b, Item d and 1 more', 1], ['Item a', 4], ['Item Aa', 1],
+], 'one row for an item, whatever needs it; quest items last');
+assert.deepEqual(rowsFor().map(row => bringNotes(row, say)), [
+  ['Use: Quest q2'],
+  ['Plant (3): Quest q1', 'Mark a spot: Quest q2', '2 must be found in raid', 'You have 2, which is not enough'],
+  ['Plant: Quest q1', 'Quest item: find it first, on Woods'],
+]);
+assert.deepEqual(rowsFor('q1').map(row => [row.name, row.count, row.enough]).slice(1), [['Item a', 1, true]], 'a hidden quest asks for nothing');
+assert.deepEqual(rowsFor('q1', 'q2'), []);
+const beforeQuests = beside([], undefined, { bring }).textContent;
+assert.match(beforeQuests, /Bring to this map \(3\).*Item a x4.*Pinned here/);
+assert.ok(!/Bring to this map/.test(beside(['q1', 'q2'], undefined, { bring }).textContent), 'nothing to bring, no heading');
+const pointedAt = { quest: null, focus: 'q1', pinIds: new Set() };
+assert.match(beside(['q1', 'q2'], undefined, { bring, selection: pointedAt }).textContent, /Bring to this map \(2\)/);
+const shownPins = [];
+press(beside([], undefined, { bring, actions: { hide() {}, focus: (pins, quest) => shownPins.push([pins.map(p => p.id), quest]), typeIcon: type => type } }), 'bring:a');
+assert.deepEqual(shownPins, [[['p1', 'p2'], null]], 'a line shows where its items go');
+assert.match(beside([], undefined, { bring: { error: 'no data' } }).textContent, /Could not load what to bring: no data/);
+console.log('ok  what to bring to a map');
+
+/* ---- the BTR's stops ----------------------------------------------------------------------------- */
+
+const me = { x: 100, z: 100, yaw: 90 }; // looking along +x
+const stop = (id, x, z) => ({ id, kind: 'btr', title: id, subtitle: 'BTR stop', x, y: 0, z });
+assert.equal(wayTo(me, stop('s', 300, 100)), 'ahead');
+assert.equal(wayTo(me, stop('s', 100, 0)), 'to your right');
+assert.equal(wayTo(me, stop('s', 0, 100)), 'behind you');
+assert.equal(wayTo(me, stop('s', 200, 200)), 'ahead to the left');
+assert.equal(wayTo({ ...me, yaw: 350 }, stop('s', 100, 300)), 'ahead', 'north is north on both sides of 0');
+assert.equal(fromYou(me, stop('s', 100, -44)), '140 m, to your right');
+assert.equal(fromYou(me, stop('s', 103, 104)), 'you are at it');
+const stops = [stop('far', 900, 100), stop('near', 150, 100), stop('next', 100, 300), { ...stop('exit', 101, 100), kind: 'extract' }];
+assert.deepEqual(nearStops(me, stops).map(({ pin, metres }) => [pin.id, metres]), [['near', 50], ['next', 200]]);
+assert.deepEqual(nearStops(null, stops), [], 'no screenshot, no guess');
+assert.match(lines(pinCard(stops[1], detail, { ...answers, fromYou: pin => fromYou(me, pin) })).join('|'), /^BTR stop\|near\|From your last screenshot: 50 m, ahead\|.*not known/);
+console.log('ok  the stops of the BTR near you');
 
 /* ---- the arrow keys on pins ------------------------------------------------------------------ */
 

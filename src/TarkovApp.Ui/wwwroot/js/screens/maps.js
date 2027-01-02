@@ -8,6 +8,7 @@ import { go } from '../router.js';
 import { floorsOf } from '../projection.js';
 import { createMapView, pinFace } from '../map/view.js';
 import { createHoverCard } from '../map/hover.js';
+import { fromYou, nearStops } from '../map/btr.js';
 import { renderLists, upperFloors } from '../map/lists.js';
 import { FILTERS, SIDE_WORDS, filtersNow, questShown, raidChanged, shownBy, switched } from '../map/filters.js';
 import { pinCard, pinPopup } from '../map/popups.js';
@@ -39,6 +40,8 @@ export function createMapsScreen(app) {
     listError: null,
     map: null,
     detail: null,
+    bring: null, // what to take along there: the maps.bring answer, or { error }
+    bringOpen: recall('map-bring-open', true),
     error: null,
     view: null,
     drawing: 'loading',
@@ -123,11 +126,12 @@ export function createMapsScreen(app) {
     const mine = ++token;
     destroyView();
     Object.assign(ui, {
-      map: name, detail: null, error: null, drawing: 'loading', floor: 'all', floorDrawn: true,
+      map: name, detail: null, bring: null, error: null, drawing: 'loading', floor: 'all', floorDrawn: true,
       playerFloor: null, selection: noSelection(), anyOpen: false, extra: null,
     });
     lists.scrollTop = 0;
     renderAll();
+    loadBring();
     try {
       const detail = await app.call('maps.get', { map: name });
       if (mine !== token) return;
@@ -145,6 +149,16 @@ export function createMapsScreen(app) {
     if (blank()) applyPending();
   }
 
+  // Beside the map, in its own time: the pins do not wait for it.
+  let bringToken = 0;
+  async function loadBring() {
+    const mine = ++bringToken;
+    const answer = await app.call('maps.bring', { map: ui.map }).catch(error => ({ error: error.message }));
+    if (mine !== bringToken) return;
+    ui.bring = answer;
+    renderSide();
+  }
+
   // A map with no drawing and no extent has nothing to draw; only its lists are shown.
   const blank = () => ui.detail?.projection.kind === 'none' && !ui.detail.projection.bounds;
 
@@ -156,7 +170,7 @@ export function createMapsScreen(app) {
     ui.view = createMapView(canvas, ui.detail, {
       popupFor,
       hover,
-      hidden: () => ({ right: tools.offsetWidth ? tools.offsetWidth + 10 : 0, bottom: status.offsetHeight }),
+      hidden: () => ({ right: tools.offsetWidth ? tools.offsetWidth + 10 : 0, bottom: status.offsetHeight + roomForStops() }),
       panels: () => [...tools.children, ...notes.children, status, credit].map(node => node.getBoundingClientRect()).filter(box => box.width),
       onDrawing: state => {
         ui.drawing = state;
@@ -211,12 +225,20 @@ export function createMapsScreen(app) {
     renderFilters();
   }
 
+  // Before a screenshot the line about the BTR's stops is not there yet; its place is kept free.
+  const roomForStops = () => (!positionHere() && ui.detail.pins.some(pin => pin.kind === 'btr') ? 30 : 0);
+  const positionHere = () => (app.state.position?.map === ui.map ? app.state.position : null);
+
   function drawPins() {
     const on = filtersInForce();
     ui.drawnFilters = JSON.stringify(on);
     const byKind = shownBy(on);
     const byQuest = questShown(ui.hiddenQuests, ui.selection.pinIds);
-    ui.view?.setPins(ui.extra ? [...ui.detail.pins, ui.extra] : ui.detail.pins, { shown: pin => byKind(pin) && byQuest(pin), names: ui.extractNames });
+    ui.view?.setPins(ui.extra ? [...ui.detail.pins, ui.extra] : ui.detail.pins, {
+      shown: pin => byKind(pin) && byQuest(pin),
+      names: ui.extractNames,
+      said: new Map(nearStops(positionHere(), ui.detail.pins).map(({ pin, metres }) => [pin.id, `BTR: ${pin.title}, ${metres} m`])),
+    });
     ui.view?.setLabels(ui.placeNames ? ui.detail.labels ?? [] : []);
     ui.view?.select(ui.selection);
   }
@@ -262,7 +284,7 @@ export function createMapsScreen(app) {
 
   // What the popup of a resting pointer says.
   function cardFor(pin) {
-    return pinCard(pin, ui.detail, { questDetail, traderOf: id => ui.quests.get(id)?.trader.name });
+    return pinCard(pin, ui.detail, { questDetail, traderOf: id => ui.quests.get(id)?.trader.name, fromYou: stop => (positionHere() ? fromYou(positionHere(), stop) : null) });
   }
 
   /** Shows these pins: their kinds switched on, their floor chosen, the map moved to them. */
@@ -459,6 +481,7 @@ export function createMapsScreen(app) {
           switchFilter(filter.id, input.checked);
           drawPins();
           renderNotes();
+          renderStatus();
         });
         return h('label', { class: 'check' }, input, legend(filter.sample), h('span', null, filter.label), h('span', { class: 'count' }, count));
       }), explain('shared', 'Shared: PMC and Scav'), explain(null, 'Extract, side not known'), workLegend(pins, legend),
@@ -484,7 +507,10 @@ export function createMapsScreen(app) {
       }
       renderLists(lists, {
         detail: ui.detail,
+        bring: ui.bring,
+        bringOpen: ui.bringOpen,
         questName,
+        mapName: map => app.state.mapNames.get(map) ?? map,
         selection: ui.selection,
         anyOpen: ui.anyOpen,
         hidden: ui.hiddenQuests,
@@ -493,6 +519,7 @@ export function createMapsScreen(app) {
           focus: focusPins,
           showObjective: showQuest,
           open: id => go('quests', '', { quest: id }),
+          bringToggled: isOpen => { ui.bringOpen = isOpen; remember('map-bring-open', isOpen); },
           anyToggled: isOpen => { ui.anyOpen = isOpen; },
           typeIcon: typeKey,
         },
@@ -575,6 +602,10 @@ export function createMapsScreen(app) {
         out.push(note(pinned ? 'maps' : 'question', pinned ? `Showing: ${label}` : `${label} has no pinned position on this map.`,
           noteButton('focus-open', 'Open quest', () => go('quests', '', { quest })),
           noteButton('focus-clear', 'Show all', clearSelection)));
+      } else if (ui.selection.pinIds.size) {
+        const pins = detail.pins.filter(p => ui.selection.pinIds.has(p.id));
+        out.push(note('maps', `Showing: ${pins.length === 1 ? pins[0].title : plural(pins.length, 'place')}`,
+          noteButton('focus-clear', 'Show all', clearSelection)));
       }
       const raid = raidNow();
       if (raid && raid.map !== ui.map && isMap(raid.map)) {
@@ -603,10 +634,17 @@ export function createMapsScreen(app) {
         fill(status);
         return;
       }
-      const position = app.state.position;
-      if (position && position.map === ui.map) {
+      const position = positionHere();
+      const stops = filtersInForce().btr ? nearStops(position, ui.detail.pins) : [];
+      status.classList.toggle('two', stops.length > 0);
+      if (position) {
         const floor = upperFloors(position, ui.detail.floors)[0];
-        fill(status, icon('position'), h('span', null, `You were here${floor ? `, ${floor}` : ''} (screenshot ${ago(position.takenAt)})`));
+        fill(status, icon('position'), h('span', null, `You were here${floor ? `, ${floor}` : ''} (screenshot ${ago(position.takenAt)})`),
+          stops.length
+            ? h('div', { class: 'near-stops' }, icon('btr'), h('span', null, 'BTR stops near you:'),
+              stops.map(({ pin }) => h('button', { type: 'button', class: 'link', title: 'Show this stop', dataset: { focus: pin.id }, onclick: () => focusPins([pin], null) },
+                `${pin.title} (${fromYou(position, pin)})`)))
+            : null);
       } else if (app.state.appState?.readScreenshots === false) {
         fill(status, icon('camera'), h('span', null, 'Positions from screenshots are off.'),
           h('button', { type: 'button', class: 'link', dataset: { focus: 'to-settings' }, onclick: () => go('settings') }, 'Settings'));
@@ -673,6 +711,7 @@ export function createMapsScreen(app) {
     loadQuestNames();
     await refresh();
   });
+  app.on('items', () => { if (ui.loaded && ui.map) loadBring(); }); // comes with every change of a quest, too
   app.on('story', () => { if (ui.loaded) refresh(); }); // a begun chapter takes its start pins with it
   app.on('state', ({ state, previous }) => {
     if (!ui.loaded) return;
@@ -701,6 +740,7 @@ export function createMapsScreen(app) {
       go('maps', position.map, undefined, { replace: true });
       return;
     }
+    if (ui.detail?.pins.some(pin => pin.kind === 'btr')) drawPins(); // other stops may be the near ones now
     showPosition({ pan: true });
     renderStatus();
   });

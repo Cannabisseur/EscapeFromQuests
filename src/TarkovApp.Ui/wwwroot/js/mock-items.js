@@ -1,7 +1,7 @@
 // The mock's answers for the items screen, from mock/items.json (tools/make-mock-items.mjs). A simple
 // sum: what the app counts when quests exclude each other is not imitated, only shown.
 
-export function createItemMethods({ load, scenario, statusOf, objectiveOf, taint, changed }) {
+export function createItemMethods({ load, scenario, statusOf, objectiveOf, openSteps, taint, changed }) {
   let pending = null;
   const data = () => (pending ??= load('items.json').catch(error => { pending = null; throw error; }));
   const named = item => ({ ...item, name: taint(item.name) });
@@ -82,7 +82,31 @@ export function createItemMethods({ load, scenario, statusOf, objectiveOf, taint
     };
   }
 
+  // What the open steps of a map need taken there.
+  async function bring(map) {
+    const { owned } = await data();
+    const taken = { plantItem: true, plantQuestItem: true, mark: true, useItem: true };
+    const left = step => (step.done ? 0 : Math.max(0, (step.target ?? 1) - (step.count ?? 0)));
+    const lines = (scenario === 'empty' ? [] : openSteps()).flatMap(({ quest, steps }) => steps
+      .filter(step => taken[step.type] && !step.optional && left(step) && (!step.maps.length || step.maps.includes(map)))
+      .map(step => {
+        const questItem = step.type === 'plantQuestItem';
+        const finds = questItem
+          ? steps.filter(s => s.type === 'findQuestItem' && left(s) && s.items.some(i => step.items.some(own => own.id === i.id)))
+          : [];
+        return {
+          questId: quest.id, questName: taint(quest.name), objectiveId: step.id, type: step.type, text: taint(step.text),
+          count: left(step), foundInRaid: step.foundInRaid, questItem,
+          findOn: finds.length ? [...new Set(finds.flatMap(find => find.maps))] : null,
+          anyMap: !step.maps.length, items: step.items.map(named),
+        };
+      }));
+    const ids = new Set(lines.flatMap(line => line.items.map(item => item.id)));
+    return { lines, owned: Object.fromEntries(Object.entries(owned).filter(([id]) => ids.has(id))) };
+  }
+
   return {
+    'maps.bring': ({ map }) => bring(map),
     'items.needed': ({ scope }) => needed(scope),
     'items.setHave': async ({ id, have, haveFir }) => {
       const file = await data();

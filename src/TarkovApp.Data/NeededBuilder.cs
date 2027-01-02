@@ -116,6 +116,13 @@ public static class NeededBuilder
             Rows(entries, CurrencyList, Clash));
     }
 
+    /// <summary>Whether a step takes its item into a raid: to plant it, to mark a place with it or to use it.</summary>
+    internal static bool TakenIntoRaid(string type) => type is "plantItem" or "mark" or "useItem";
+
+    /// <summary>How many a step still asks for; 0 once it is done.</summary>
+    internal static int Left(Objective step, ObjectiveMark? mark) =>
+        mark?.Done == true ? 0 : Math.Max(0, (step.Target ?? 1) - (mark?.Count ?? 0));
+
     private static bool Mine(Quest quest, string? faction) =>
         faction is null || quest.Faction == "Any" || quest.Faction == faction;
 
@@ -208,11 +215,11 @@ public static class NeededBuilder
                 WantKeys(group, objective.Text);
             }
 
-            var left = (objective.Target ?? 1) - (mark?.Count ?? 0);
+            var left = Left(objective, mark);
             var list = objective.Type switch
             {
                 "giveItem" => ItemsList,
-                "plantItem" or "mark" or "useItem" => IntoRaidList,
+                var type when TakenIntoRaid(type) => IntoRaidList,
                 _ => null,
             };
             if (list is null || objective.Optional || left <= 0 || objective.Items.Count == 0)

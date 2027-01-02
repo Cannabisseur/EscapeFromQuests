@@ -31,6 +31,7 @@ Request `{ "id": 1, "method": "quests.list", "params": {} }`, answer `{ "id": 1,
 | `quests.suggestions` | none | `[{ id, name, reason }]`: probably finished, not confirmed |
 | `maps.list` | none | `MapRow[]` |
 | `maps.get` | `{ map }` normalized name | `MapDetail` |
+| `maps.bring` | `{ map }`: what the open steps there need taken along; ask again on `items.changed` | `MapBring` |
 
 Events: `state.changed` (`AppState`), `quests.changed` (none), `raid.changed` (`Raid` or null), `position.changed` (`Position`).
 
@@ -56,10 +57,18 @@ MapDetail   { map, name, projection: { kind: "svg"|"tiles"|"none", url, rotation
               floors: [{ id, name, svgLayer|null, tileUrl|null, extents }],
               labels: [{ text, x, z, rotation, size|null, top|null, bottom|null }],   // place names
               pins: Pin[], unplaced: [{ questId, questName, objectiveId, text, type, hint|null, anyMap }] }
-Pin         { id, kind: "objective"|"extract"|"transit"|"key"|"boss"|"story", x, y, z, top|null, bottom|null,
+Pin         { id, kind: "objective"|"extract"|"transit"|"btr"|"key"|"boss"|"story", x, y, z, top|null, bottom|null,
               outline: [{ x, z }]|null, title, subtitle|null, questId|null, objectiveId|null,
               objectiveType|null, faction|null }                       // objectiveType: the Objective's type
 ```
+
+```
+MapBring    { lines: [{ questId, questName, objectiveId, type, text, count, foundInRaid, questItem, findOn: string[]|null,
+                        anyMap, items: Item[] }],                    // one per step; any of several items will do
+              owned: { [itemId]: { have, haveFir } } }               // only items with a count
+```
+
+`findOn` is for a quest item that is not found yet: the maps it lies on.
 
 `target` is the required amount. An `unplaced` entry that counts on any map has `anyMap: true`.
 

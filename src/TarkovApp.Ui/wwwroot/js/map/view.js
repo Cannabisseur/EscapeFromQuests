@@ -8,8 +8,8 @@ import { loadDrawing } from './drawing.js';
 import { PIN_KEYS, pinAfter } from './keys.js';
 import { SHAPES, workOf } from './work.js';
 
-const COLOURS = { objective: '#e7c65a', story: '#d9bcff', key: '#ff9f45', extract: '#8de736', transit: '#54c1ff', boss: '#ff6f61' };
-const ORDER = ['objective', 'story', 'key', 'boss', 'extract', 'transit']; // what matters most first
+const COLOURS = { objective: '#e7c65a', story: '#d9bcff', key: '#ff9f45', extract: '#8de736', transit: '#54c1ff', btr: '#4fe0c0', boss: '#ff6f61' };
+const ORDER = ['objective', 'story', 'key', 'boss', 'extract', 'transit', 'btr']; // what matters most first
 const rank = pin => ORDER.indexOf(pin.kind);
 const STEP = 24; // pixels a covered pin moves aside, and where it may go
 // In steps, and in order of preference: positive is towards the middle of the map.
@@ -405,7 +405,8 @@ export function createMapView(element, detail, { onDrawing, popupFor, hover, hid
   draw();
 
   return {
-    setPins(pins, { shown, names }) {
+    /** `names` writes the exits' names; `said` is what to write under other pins, by id. */
+    setPins(pins, { shown, names, said = new Map() }) {
       const open = [...markers.values()].find(entry => entry.marker.isPopupOpen())?.pin.id;
       hover?.close();
       pinLayer.clearLayers();
@@ -428,6 +429,7 @@ export function createMapView(element, detail, { onDrawing, popupFor, hover, hid
           labelled.push(pin);
           marker.bindTooltip(h('span', null, exitName(pin, pins, visible)), { permanent: true, direction: 'bottom', offset: [0, 14], className: 'pin-label' });
         }
+        if (said.has(pin.id)) marker.bindTooltip(h('span', null, said.get(pin.id)), { permanent: true, direction: 'bottom', offset: [0, 14], className: 'pin-label' });
         marker.addTo(pinLayer);
         markers.set(pin.id, { pin, marker });
         const node = marker.getElement();

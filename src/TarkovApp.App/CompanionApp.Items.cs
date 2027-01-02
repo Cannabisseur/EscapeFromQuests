@@ -16,6 +16,12 @@ public sealed record NeededItems(
     IReadOnlyList<NeededItem> Currency,
     string? Faction);
 
+/// <summary>What the player says they have of an item; <paramref name="Have"/> leaves out found-in-raid ones.</summary>
+public sealed record OwnedCount(int Have, int HaveFir);
+
+/// <summary>The contract's MapBring: what to take to one map, and what is owned of it, by item id.</summary>
+public sealed record MapBring(IReadOnlyList<BringLine> Lines, IReadOnlyDictionary<string, OwnedCount> Owned);
+
 /// <summary>A station and its built level; <paramref name="MinLevel"/> is 1 for the stash, which everyone starts with.</summary>
 public sealed record HideoutRow(string Id, string Name, string? ImageUrl, int Level, int MinLevel, int MaxLevel);
 
@@ -58,6 +64,21 @@ public sealed partial class CompanionApp
         var all = Needed(await PlayerAsync(cancellationToken).ConfigureAwait(false), NeededScope.All);
         return all.Items.Concat(all.IntoRaid).Concat(all.Keys).Concat(all.Currency).FirstOrDefault(n => n.Item.Id == id)
             ?? new NeededItem(player.Data.Items.Get(item.Id, 0), 0, 0, have, haveFir, []);
+    }
+
+    private async Task<MapBring> BringAsync(string map, CancellationToken cancellationToken)
+    {
+        var player = await PlayerAsync(cancellationToken).ConfigureAwait(false);
+        var lines = player.View.Bring(map) ?? throw new ContractException("There is no such map.");
+        var owned = lines.SelectMany(line => line.Items)
+            .Select(item => item.Id)
+            .Distinct(StringComparer.Ordinal)
+            .Where(player.Stash.Items.ContainsKey)
+            .ToDictionary(
+                id => id,
+                id => new OwnedCount(player.Stash.Items[id].Have, player.Stash.Items[id].HaveFir),
+                StringComparer.Ordinal);
+        return new MapBring(lines, owned);
     }
 
     private async Task<IReadOnlyList<HideoutRow>> HideoutAsync(CancellationToken cancellationToken) =>

@@ -39,7 +39,7 @@ export function pinPopup(pin, detail, openQuest, removeSpot) {
  * Everything about an objective, a short form otherwise. `questDetail(id)` gives the answer of
  * quests.get, or null while it is asked for; `traderOf(id)` gives the trader's name.
  */
-export function pinCard(pin, detail, { questDetail, traderOf }) {
+export function pinCard(pin, detail, { questDetail, traderOf, fromYou = () => null }) {
   const floors = detail.floors;
   const on = pin.kind === 'objective' && floors.length > 1
     ? floorsOf(pin, floors).map(id => floors.find(f => f.id === id).name)
@@ -50,6 +50,7 @@ export function pinCard(pin, detail, { questDetail, traderOf }) {
     const [, ...conditions] = (pin.subtitle ?? '').split(' · ');
     return [head(pin), line('Used by', SIDE_WORDS[pin.faction] ?? 'side not known'), conditions.map(plain), floor];
   }
+  if (pin.kind === 'btr') return [head(pin), line('From your last screenshot', fromYou(pin)), plain('The BTR stops here on its round. Where it is now is not known.')];
   if (pin.kind !== 'objective') return [head(pin), pin.subtitle === 'Transit' ? null : plain(pin.subtitle), floor];
 
   const quest = questDetail(pin.questId);
